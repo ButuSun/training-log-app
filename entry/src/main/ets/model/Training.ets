@@ -35,3 +35,35 @@ export const PLAN_B: PlanItem[] = [
 export function volume(session: Session): number {
   return session.exercises.reduce((sum: number, e: Exercise) => sum + e.weight * e.reps * e.sets, 0)
 }
+
+export function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
+}
+export function monthCells(y: number, m: number): number[] {
+  const offset = (new Date(y,m,1).getDay()+6)%7
+  const count = new Date(y,m+1,0).getDate()
+  const result: number[] = []
+  for(let i=0;i<offset;i++) result.push(0)
+  for(let i=1;i<=count;i++) result.push(i)
+  while(result.length%7!==0) result.push(0)
+  return result
+}
+export interface CoachItem {
+  name: string
+  suggestedWeight: number | null
+  reps: number
+  sets: number
+  technicalNote: string
+}
+export interface CoachPlan {
+  date: string
+  headline?: string
+  summary: string
+  items: CoachItem[]
+  version: number
+}
+export interface CoachFeed { plans: CoachPlan[] }
+export function mergeHistory(remote: Session[], local: Session[]): Session[] {
+  const all: Session[] = remote.filter((s: Session): boolean => !local.some((l: Session): boolean => l.date === s.date))
+  return all.concat(local).sort((a: Session,b: Session): number => a.date.localeCompare(b.date))
+}

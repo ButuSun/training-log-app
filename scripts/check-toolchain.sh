@@ -13,3 +13,4 @@ hvigorw -v
 ohpm -v
 test -d "${DEVECO_SDK_HOME:?Set DEVECO_SDK_HOME}"
 echo "Toolchain preflight passed; this is not a build."
+

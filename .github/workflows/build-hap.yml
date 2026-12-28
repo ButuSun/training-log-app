@@ -1,0 +1,54 @@
+name: Build unsigned HarmonyOS HAP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'AppScope/**'
+      - 'entry/**'
+      - 'hvigor/**'
+      - 'build-profile.json5'
+      - 'oh-package.json5'
+      - 'hvigorfile.ts'
+      - 'scripts/build-hap.sh'
+      - '.github/workflows/build-hap.yml'
+permissions:
+  contents: read
+concurrency:
+  group: build-hap-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unsigned-hap:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Retrieve official Huawei Cloud toolchain and verify checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://repo.huaweicloud.com/harmonyos/ohpm/5.1.0/commandline-tools-linux-x64-5.1.0.840.zip
+          mkdir -p "$RUNNER_TEMP/harmony"
+          cd "$RUNNER_TEMP/harmony"
+          curl --fail --location --retry 3 "$base.sha256" -o expected.sha256
+          expected=$(tr -d '[:space:]' < expected.sha256)
+          [[ "$expected" =~ ^[0-9a-fA-F]{64}$ ]]
+          curl --fail --location --retry 3 "$base" -o tools.zip
+          printf '%s  tools.zip\n' "$expected" | sha256sum --check
+          unzip -q tools.zip
+          rm tools.zip
+          test -f command-line-tools/bin/hvigorw
+          echo "COMMANDLINE_TOOL_DIR=$RUNNER_TEMP/harmony/command-line-tools" >> "$GITHUB_ENV"
+      - name: Build unsigned HAP
+        run: bash scripts/build-hap.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: training-log-unsigned-hap
+          path: artifacts/
+          if-no-files-found: error
