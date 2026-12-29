@@ -63,6 +63,7 @@ struct Index {
   }
 
   private async refresh(): Promise<void> {
+    if (this.network === '正在读取云端…') return
     this.network = '正在读取云端…'
     let historyOk: boolean = false
     let coachOk: boolean = false
@@ -160,7 +161,7 @@ struct Index {
       Row() {
         Text('训练日历').fontSize(32).fontWeight(FontWeight.Bold)
         Blank()
-        Button('刷新').fontColor(GREEN).backgroundColor('#E7F1ED').onClick(() => { if (this.ready) this.refresh() })
+        Button('刷新').enabled(this.network !== '正在读取云端…').fontColor(GREEN).backgroundColor('#E7F1ED').onClick(() => { if (this.ready) this.refresh() })
       }.width('100%')
       Text(this.network).fontSize(12).fontColor(GRAY).width('100%')
       Column({space: 8}) {
@@ -239,7 +240,9 @@ struct Index {
             if (item.rpe !== null) { Text('RPE '+item.rpe).fontSize(12).fontColor(GRAY).width('100%') }
           }.layoutWeight(1).onClick(()=>this.openExercise(index))
           Button('编辑').fontColor(GREEN).backgroundColor('#E7F1ED').onClick(()=>this.openExercise(index))
-          Button('删除').fontColor('#A53232').backgroundColor('#F7E9E9').onClick(()=>{this.entries=this.entries.filter((_:Exercise,i:number):boolean=>i!==index)})
+          Button('删除').fontColor('#A53232').backgroundColor('#F7E9E9').onClick(()=>{
+            AlertDialog.show({title:'删除动作',message:'确定删除 '+item.name+'？保存训练后才会生效。',primaryButton:{value:'取消',action:()=>{}},secondaryButton:{value:'删除',action:()=>{this.entries=this.entries.filter((_:Exercise,i:number):boolean=>i!==index)}}})
+          })
         }.padding(14).width('100%').backgroundColor(Color.White).borderRadius(14)
       }, (item: Exercise,index: number):string=>String(index)+JSON.stringify(item))
       Button('＋ 添加动作').width('100%').height(46).backgroundColor('#E4EFE9').fontColor(GREEN).onClick(()=>this.openExercise(-1))
