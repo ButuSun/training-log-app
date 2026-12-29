@@ -12,3 +12,9 @@
 - Retrieved artifact 18015807071; archive SHA-256 matched GitHub digest. Extracted HAP checked against SHA256SUMS and inspected ZIP: module.json, resources.index, ets/modules.abc, pack.info.
 - Unsigned HAP is 123703 bytes, SHA-256 04dc85d4cb0a096f94ebfeb10f56ded61b4f22b180d450c3995ce4f8659c5fad; compiled on HarmonyOS 5.1.0.125, target API 18, minimum API 12. Bundle com.butusun.traininglog, debug version 0.1.0.
 - User deliverable is unsigned, not ready for installation. Next: Huawei developer-account authorization and device UDID, trusted debug certificate/profile, sign and verify; then Mate X6 test. Do not publish signing keys or UDID.
+
+## 2026-12-29
+- Re-read current website, private history and coach feed; no source data changed.
+- User has completed Huawei personal developer identity verification. Device registration, debug certificate and profile remain outstanding; no credentials collected.
+- Commit 693fc1b8950b5fc048395e2585ce8b712dbacaf8 adds deletion confirmation and prevents overlapping refresh requests. New CI build requires verification; previous unsigned artifact remains available.
+- Official signing overview: https://developer.huawei.com/consumer/cn/doc/app/agc-help-debug-overview-0000001955332054/ . Manual signing requires a registered device, debug certificate and profile. No signed package or hardware test yet.
