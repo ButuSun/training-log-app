@@ -18,3 +18,9 @@
 - User has completed Huawei personal developer identity verification. Device registration, debug certificate and profile remain outstanding; no credentials collected.
 - Commit 693fc1b8950b5fc048395e2585ce8b712dbacaf8 adds deletion confirmation and prevents overlapping refresh requests. New CI build requires verification; previous unsigned artifact remains available.
 - Official signing overview: https://developer.huawei.com/consumer/cn/doc/app/agc-help-debug-overview-0000001955332054/ . Manual signing requires a registered device, debug certificate and profile. No signed package or hardware test yet.
+
+## 2026-12-30
+- Verified Dec 29 CI run 52426633131 succeeded, including official SDK checksum, HAP build and artifact upload. Artifact 18103829035 is unsigned; archive digest sha256:5867b9317824b9a7fe0d4cf93407ef7a133e8770463b5fbdfb7bf404653aa8d4.
+- Re-read website, history schema and coach feed; no source writes. Commit bc81926fae42c9f3548da8f237e5114a06b7fd8f adds confirmation before leaving the workout editor and blocks header exit while saving. Confirmation is conservative even for unchanged drafts. System back gesture and device behavior remain untested.
+- New CI status at check: [{"id":52652377167,"status":"queued","conclusion":null}].
+- Debug certificate issuance reported by user; matching CER, private key custody, registered device and P7B still need verification. Repository is public: no signing materials or device identifiers may be committed. Official command-line signing: https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/ide-hmos-command-line-building-app/ . No signed HAP or device test yet.
