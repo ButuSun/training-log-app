@@ -150,7 +150,10 @@ struct Index {
     Row({space: 12}) {
       Button('返回').height(38).backgroundColor('#E5EAE7').fontColor(GREEN).onClick(() => {
         if (this.page === 'exercise') this.page = 'session'
-        else this.page = 'calendar'
+        else if (this.page === 'session') {
+          if (this.saving) return
+          AlertDialog.show({title:'退出训练记录',message:'未保存的修改将丢失，确定返回？',primaryButton:{value:'继续编辑',action:()=>{}},secondaryButton:{value:'返回日历',action:()=>{this.page='calendar'}}})
+        } else this.page = 'calendar'
       })
       Text(label).fontSize(25).fontWeight(FontWeight.Bold)
       Blank()
