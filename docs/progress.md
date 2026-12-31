@@ -24,3 +24,9 @@
 - Re-read website, history schema and coach feed; no source writes. Commit bc81926fae42c9f3548da8f237e5114a06b7fd8f adds confirmation before leaving the workout editor and blocks header exit while saving. Confirmation is conservative even for unchanged drafts. System back gesture and device behavior remain untested.
 - New CI status at check: [{"id":52652377167,"status":"queued","conclusion":null}].
 - Debug certificate issuance reported by user; matching CER, private key custody, registered device and P7B still need verification. Repository is public: no signing materials or device identifiers may be committed. Official command-line signing: https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/ide-hmos-command-line-building-app/ . No signed HAP or device test yet.
+
+## 2026-12-31
+- Re-read website index, history and coach feed; no source writes.
+- Dec 30 run 52652377167 completed successfully (SDK checksum, build, upload); unsigned artifact 18199612678, archive digest sha256:da6abf6c3d83061eb6d2115390e09901ba78d5cb8c703ad71bd60ddc3e8f4d33 (GitHub metadata, archive not independently downloaded today).
+- Commit acf79867eff2fcde49f77a59a571effbae1edd26 centralizes header and system back handling; confirms leaving an unconfirmed exercise or session, consumes back while saving, preserves default calendar back. Conservative confirmation also applies to unchanged drafts. Source change verified; device gesture behavior not tested.
+- New CI status: []. No new signed HAP. Next verify build and preserve plan metadata when editing existing records; device registration and matching signing materials still outstanding.
