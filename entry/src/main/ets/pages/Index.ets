@@ -143,17 +143,28 @@ struct Index {
   }
   private plan(): PlanItem[] { return this.selectedPlan === 'A' ? PLAN_A : PLAN_B }
 
+  private leavePage(): void {
+    if (this.saving) return
+    if (this.page === 'exercise') {
+      AlertDialog.show({title:'退出动作编辑',message:'当前动作未确认的修改将丢失。',primaryButton:{value:'继续编辑',action:()=>{}},secondaryButton:{value:'返回记录',action:()=>{this.page='session'}}})
+    } else if (this.page === 'session') {
+      AlertDialog.show({title:'退出训练记录',message:'未保存的修改将丢失，确定返回？',primaryButton:{value:'继续编辑',action:()=>{}},secondaryButton:{value:'返回日历',action:()=>{this.page='calendar'}}})
+    } else this.page = 'calendar'
+  }
+
+  onBackPress(): boolean {
+    if (this.page === 'calendar') return false
+    this.leavePage()
+    return true
+  }
+
   @Builder action(label: string, onTap: () => void) {
     Button(label).fontSize(15).height(44).backgroundColor(GREEN).fontColor(Color.White).onClick(onTap)
   }
   @Builder header(label: string) {
     Row({space: 12}) {
       Button('返回').height(38).backgroundColor('#E5EAE7').fontColor(GREEN).onClick(() => {
-        if (this.page === 'exercise') this.page = 'session'
-        else if (this.page === 'session') {
-          if (this.saving) return
-          AlertDialog.show({title:'退出训练记录',message:'未保存的修改将丢失，确定返回？',primaryButton:{value:'继续编辑',action:()=>{}},secondaryButton:{value:'返回日历',action:()=>{this.page='calendar'}}})
-        } else this.page = 'calendar'
+        this.leavePage()
       })
       Text(label).fontSize(25).fontWeight(FontWeight.Bold)
       Blank()
