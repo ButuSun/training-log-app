@@ -5,7 +5,7 @@ import { pasteboard } from '@kit.BasicServicesKit'
 import { Session, Exercise } from '../model/Training'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.6'
+const APP_URL: string = ROOT + '?appVersion=0.1.7'
 
 @Entry
 @Component
@@ -16,7 +16,6 @@ struct Index {
   @State legacyVisible: boolean = false
   @State legacyStatus: string = ''
   @State backupCopied: boolean = false
-  @State launchUrl: string = ''
   @State loading: boolean = true
   @State failed: boolean = false
   @State promptVisible: boolean = false
@@ -26,28 +25,6 @@ struct Index {
 
   aboutToAppear(): void {
     this.readLegacy()
-    this.prepareLaunchUrl()
-  }
-
-  private async prepareLaunchUrl(): Promise<void> {
-    let target: string = APP_URL
-    try {
-      const context = this.getUIContext().getHostContext() as common.UIAbilityContext
-      const bytes: Uint8Array = await context.resourceManager.getRawFileContent('enrollment.txt')
-      if (bytes.length === 64) {
-        let code: string = ''
-        for (let i: number = 0; i < bytes.length; i++) {
-          code += String.fromCharCode(bytes[i])
-        }
-        if (/^[a-fA-F0-9]{64}$/.test(code) && !/^0{64}$/.test(code)) {
-          // Fragment is interpreted only by the trusted training page, never sent in the HTTP page request.
-          target += '#enroll=' + code.toLowerCase()
-        }
-      }
-    } catch {
-      // An unsigned public build has only the inert placeholder; missing data also falls back safely.
-    }
-    this.launchUrl = target
   }
 
   private async readLegacy(): Promise<void> {
@@ -149,10 +126,10 @@ struct Index {
     Stack() {
       Column() {
         // The same website fills the app; legacy preferences remain untouched.
-        if (this.launchUrl.length > 0) {
-          Web({ src: this.launchUrl, controller: this.controller })
+        Web({ src: APP_URL, controller: this.controller })
           .javaScriptAccess(true)
           .domStorageAccess(true)
+          .cacheMode(CacheMode.Online)
           .fileAccess(false)
           .zoomAccess(false)
           .onLoadIntercept((event) => {
@@ -196,8 +173,7 @@ struct Index {
             this.promptVisible = true
             return true
           })
-            .width('100%').layoutWeight(1)
-        }
+          .width('100%').layoutWeight(1)
       }.width('100%').height('100%').backgroundColor(Color.White)
       if (this.loading && !this.failed) {
         Column({ space: 10 }) {
@@ -212,7 +188,7 @@ struct Index {
           Button('重新加载').backgroundColor('#171717').onClick(() => {
             this.failed = false
             this.loading = true
-            this.controller.loadUrl(this.launchUrl || APP_URL)
+            this.controller.loadUrl(APP_URL)
           })
         }.padding(24).width('90%').backgroundColor(Color.White).borderRadius(14)
       }
