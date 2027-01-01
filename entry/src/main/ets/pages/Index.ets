@@ -123,12 +123,7 @@ struct Index {
   build() {
     Stack() {
       Column() {
-        // An ordinary fresh install has no extra UI; it is the user's live website.
-        if (this.legacy.length > 0 || this.legacyStatus.length > 0) {
-          Button('旧版未上传记录 · 查看 / 备份').fontSize(13).height(35).width('100%')
-            .backgroundColor('#F5F5F5').fontColor('#171717').borderRadius(0)
-            .onClick(() => { this.legacyVisible = true })
-        }
+        // The same website fills the app; legacy preferences remain untouched.
         Web({ src: ROOT, controller: this.controller })
           .javaScriptAccess(true)
           .domStorageAccess(true)
