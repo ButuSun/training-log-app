@@ -35,3 +35,4 @@
 - Verified the Dec 31 unsigned HAP build (run 52881281161, source commit acf79867eff2fcde49f77a59a571effbae1edd26).
 - Completed developer-center debug certificate and device-specific provisioning. Signed the verified unsigned HAP locally, then verified the HAP digests, permission signature, embedded profile, bundle name, debug build mode and compiled ArkTS bytecode using the official OpenHarmony signing tool. Signed HAP delivered privately to the owner; actual physical-device installation and interaction remain unverified.
 - Signing material and device-specific HAP are not committed or published. Keep the existing website and workout data unchanged.
+- Owner confirmed physical Mate X6 installation at 15:23 Beijing time: HDC reported `install bundle successfully`. Launch, interaction, and foldable layout tests still await owner feedback. Reuse the existing authorized debug signing identity for updates.
