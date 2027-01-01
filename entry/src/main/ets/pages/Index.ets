@@ -6,7 +6,7 @@ import { Session, Exercise } from '../model/Training'
 import { GitHubBridge } from '../model/GitHubBridge'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.10&_local=1'
+const APP_URL: string = ROOT + '?appVersion=0.1.11&_local=1'
 
 @Entry
 @Component
@@ -94,13 +94,21 @@ struct Index {
       this.legacyVisible = false
       return true
     }
+    if (this.loading || this.failed) return false
+    this.handlePageBack()
+    return true
+  }
+
+  private async handlePageBack(): Promise<void> {
     try {
-      if (this.controller.accessBackward()) {
-        this.controller.backward()
-        return true
+      const handled: string = await this.controller.runJavaScript('window.trainingBack?.()')
+      if (handled === 'false') {
+        const context = this.getUIContext().getHostContext() as common.UIAbilityContext
+        await context.moveAbilityToBackground()
       }
-    } catch {}
-    return false
+    } catch {
+      // A page reload can detach the controller during the gesture.
+    }
   }
 
   @Builder
