@@ -1612,6 +1612,7 @@ function saveLocalEdit(record) {
   }
   localEdits = next;
   localEditBases=nextBases;
+  if(record.date===selected){editorBaseKnown=true;editorBase=structuredClone(record);}
   setCloudStatus('pending','训练记录已保存在本机，等待上传。');
   sessions = {...sessions,[record.date]:record};
   hasChanges = false;
