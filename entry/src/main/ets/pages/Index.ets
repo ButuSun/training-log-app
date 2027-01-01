@@ -5,6 +5,7 @@ import { pasteboard } from '@kit.BasicServicesKit'
 import { Session, Exercise } from '../model/Training'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
+const APP_URL: string = ROOT + '?appVersion=0.1.5'
 
 @Entry
 @Component
@@ -21,7 +22,6 @@ struct Index {
   @State promptMessage: string = ''
   @State promptValue: string = ''
   private promptResult: JsResult | null = null
-  private startupLoginChecked: boolean = false
 
   aboutToAppear(): void {
     this.readLegacy()
@@ -54,14 +54,8 @@ struct Index {
   }
 
   private allowed(url: string): boolean {
-    return url === ROOT.slice(0, -1) || url.startsWith(ROOT)
-  }
-
-  private checkStartupLogin(url: string): void {
-    if (this.startupLoginChecked || this.failed || (url !== ROOT && url !== ROOT + 'index.html')) return
-    this.startupLoginChecked = true
-    // Never read credentials into native code; reuse the website's existing login and storage.
-    this.controller.runJavaScript("void (async function () {\n  if (location.origin !== 'https://butusun.github.io' ||\n      !['/training-log-pages/','/training-log-pages/index.html'].includes(location.pathname) ||\n      typeof connectCloud !== 'function' || typeof cloudPassword !== 'string') return;\n  if (window.__trainingAppStartupLogin) return;\n  window.__trainingAppStartupLogin = true;\n  if (!navigator.onLine || document.hidden || cloudBusy && !cloudSyncPromise) return;\n  if (!cloudPassword) { if (!cloudBusy) await connectCloud(); return; }\n  // Existing site startup already syncs. Await it; do not ask on valid credentials.\n  if (cloudSyncPromise) {\n    if (await cloudSyncPromise) return;\n  }\n  const confirmed = document.getElementById('sync-confirmed');\n  if (confirmed && !confirmed.hidden) return;\n  if (!navigator.onLine || document.hidden || cloudBusy ||\n      typeof cloudRequest !== 'function') return;\n  const prior = cloudPassword;\n  // Only a confirmed unauthorized response from the original authenticated GET\n  // can make saved login credentials unusable. Network and server errors do not.\n  try { await cloudRequest('/api/history'); }\n  catch (e) {\n    if (e && e.status === 401 && navigator.onLine && !document.hidden &&\n        !cloudBusy && cloudPassword === prior) await connectCloud();\n  }\n})().catch(function () {});").catch(() => {})
+    const page: string = url.split('#')[0].split('?')[0]
+    return page === ROOT || page === ROOT.slice(0, -1) || page === ROOT + 'index.html'
   }
 
   private finishPrompt(accept: boolean): void {
@@ -132,7 +126,7 @@ struct Index {
     Stack() {
       Column() {
         // The same website fills the app; legacy preferences remain untouched.
-        Web({ src: ROOT, controller: this.controller })
+        Web({ src: APP_URL, controller: this.controller })
           .javaScriptAccess(true)
           .domStorageAccess(true)
           .fileAccess(false)
@@ -142,7 +136,7 @@ struct Index {
             return false
           })
           .onPageBegin(() => { this.loading = true; this.failed = false })
-          .onPageEnd((event) => { this.loading = false; if (event) this.checkStartupLogin(event.url) })
+          .onPageEnd(() => { this.loading = false })
           .onErrorReceive((event) => {
             if (event && event.request.isMainFrame()) { this.failed = true; this.loading = false }
           })
@@ -193,7 +187,7 @@ struct Index {
           Button('重新加载').backgroundColor('#171717').onClick(() => {
             this.failed = false
             this.loading = true
-            this.controller.loadUrl(ROOT)
+            this.controller.loadUrl(APP_URL)
           })
         }.padding(24).width('90%').backgroundColor(Color.White).borderRadius(14)
       }
