@@ -176,6 +176,18 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 }
 
 .illustration{filter:grayscale(1)}
+
+.photo-toolbar{display:flex;align-items:center;gap:8px;margin:8px 0;color:#555;font-size:13px}
+#photo-add{width:38px;min-height:38px;padding:2px;border-radius:50%;font-size:22px;background:#f6f6f6}
+#photo-options{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+#photo-options button{min-height:40px;border-radius:12px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:10px}
+.photo-tile{position:relative;aspect-ratio:1;border-radius:12px;background:#f3f3f3;overflow:hidden;display:grid;place-items:center;font-size:12px;color:#777}
+.photo-tile img{width:100%;height:100%;object-fit:cover}
+.photo-tile button.photo-remove{position:absolute;right:4px;top:4px;min-height:28px;width:28px;border:0;border-radius:50%;padding:0;background:#151515cc;color:#fff;font-size:16px;line-height:1}
+#photo-detail-status{font-size:12px;color:#666;margin-top:4px}
+
+.illustration-c{background-image:url(data:image/webp;base64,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);background-size:200% 100%;background-repeat:no-repeat}
 #draft-swipe{--draft-action-width:72px;position:relative;overflow:hidden;margin-top:10px;border-radius:10px}
 #resume-draft{position:relative;width:100%;background:#f5f5f5;border:0;touch-action:pan-y;transition:transform .2s ease}
 #draft-swipe[data-revealed] #resume-draft{transform:translateX(calc(-1 * var(--draft-action-width)))}
@@ -187,6 +199,8 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 #log-page{padding-bottom:24px}
 #entry-sheet{width:min(calc(100% - 16px),510px);margin:auto auto max(8px,env(safe-area-inset-bottom));padding:0 18px 18px;border-radius:25px;max-height:88dvh;overflow:auto}
 #entry-sheet[open]{animation:none}
+#entry-sheet{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));border-radius:0;overflow:auto}
+#log-page.inline-recording{margin-top:16px;grid-column:1/-1}
 #entry-sheet>.line{margin:0 0 14px}
 #entry-sheet button,#compose{-webkit-tap-highlight-color:transparent}
 #entry-sheet .wheel{height:120px;padding:40px 0}
@@ -354,6 +368,7 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
   <small id="wide-day-date"></small>
   <ul id="wide-day-exercises"></ul>
   <p id="wide-day-note" class="muted" hidden></p>
+   <div id="wide-day-photos" class="photo-grid" hidden></div>
   <p id="wide-day-empty" hidden>选择日期查看当天训练</p>
   <button type="button" class="dark" id="wide-day-edit" hidden>记录训练</button>
 </aside>
@@ -363,7 +378,7 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 <div id="coach-editor" hidden></div>
 <ul id="entries"></ul>
 <p id="empty-log">今天还没有动作记录</p>
-<details id="session-note"><summary>本次备注</summary><textarea id="note" aria-label="本次备注" rows="2" maxlength="2000" placeholder="训练感受、降重原因等"></textarea></details>
+<details id="session-note"><summary>本次备注</summary><textarea id="note" aria-label="本次备注" rows="2" maxlength="2000" placeholder="训练感受、降重原因等"></textarea><div class="photo-toolbar"><button type="button" id="photo-add" aria-label="添加照片" aria-expanded="false" aria-controls="photo-options">＋</button><span>今日照片 · 仅自己可见</span></div><div id="photo-options" hidden><button type="button" id="photo-album">从相册选择</button><button type="button" id="photo-camera">拍照</button></div><div id="editor-photos" class="photo-grid" hidden></div><p id="photo-detail-status" role="status" aria-live="polite"></p></details>
 <button type="button" class="dark" id="save">保存当天训练</button>
 <p id="draft-status" role="status"></p>
 <p id="status" class="muted" role="status"></p>
@@ -419,6 +434,7 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 <div class="form-actions"><button type="button" id="app-login-cancel">暂不连接</button><button type="submit" class="dark" id="app-login-submit">连接 GitHub</button></div>
 </form>
 </section>
+<dialog id="photo-viewer" class="sheet" aria-label="训练照片"><div class="line"><h2>训练照片</h2><button type="button" id="photo-viewer-close">关闭</button></div><img id="photo-viewer-image" alt="训练照片" style="width:100%;max-height:70vh;object-fit:contain;margin-top:12px"></dialog>
 <dialog id="sync-dialog" class="sheet" aria-labelledby="sync-title" aria-describedby="sync-detail">
 <div class="line"><h2 id="sync-title">云端同步</h2><button type="button" id="close-sync" autofocus>关闭</button></div>
 <p id="sync-detail" class="muted" role="status">连接云端后，可同步保存的训练记录。</p>
@@ -455,6 +471,7 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 <div id="day-summary">
   <ul id="day-exercises"></ul>
   <p id="day-note" class="muted" hidden></p>
+   <div id="day-photos" class="photo-grid" hidden></div>
   <p id="day-empty" class="muted" hidden>当天暂无记录</p>
   <button type="button" class="dark" id="edit-date">编辑训练</button>
 </div>
@@ -589,6 +606,8 @@ const key = 'strength-log-v2';
 const publicCacheKey = 'strength-log-public-cache';
 const editsKey = 'strength-log-web-edits';
 const editBasesKey = 'strength-log-web-edit-bases-v1';
+const photoIndexCacheKey='strength-log-photo-index-cache-v1';
+const photoEditsKey='strength-log-photo-edits-v1';
 const legacyQueueKey = 'strength-log-github-pending';
 const appVersionQuery=new URLSearchParams(location.search).get('appVersion')||'';
 const appVersion=/^\d+\.\d+\.\d+$/.test(appVersionQuery)?appVersionQuery:'0.1.9';
@@ -617,6 +636,7 @@ let needsMigration = false;
 let draft = [];
 let editorBaseKnown=false;
 let editorBase=null;
+let photoIndexCache={},photoEdits={},editorPhotos=[],editorPhotoBase=[],editorPhotoBaseKnown=false,editorPhotosDirty=false,editorGeneration=0;
 let hasChanges = false;
 let editing = -1;
 try {
@@ -634,6 +654,8 @@ try {
   sessions = {...sessions,...localEdits};
 } 
 catch { $('status').textContent = '无法读取浏览器记录。'; }
+try{photoIndexCache=JSON.parse(localStorage.getItem(photoIndexCacheKey)||'{}');if(!photoIndexCache||typeof photoIndexCache!=='object'||Array.isArray(photoIndexCache))photoIndexCache={};}catch{photoIndexCache={};}
+try{photoEdits=JSON.parse(localStorage.getItem(photoEditsKey)||'{}');if(!photoEdits||typeof photoEdits!=='object'||Array.isArray(photoEdits))photoEdits={};}catch{photoEdits={};}
 function text(tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -662,7 +684,7 @@ function renderCalendar() {
   $('month').textContent = year + ' 年 ' + number + ' 月';
   $('this-month').hidden = month === today.slice(0,7);
   if (!$('checkin-page').hidden) {
-    if(Object.keys(localEdits).length) $('calendar-draft-status').textContent = Object.keys(localEdits).sort().at(-1)+' 本机已保存 · 待同步';
+    if(Object.keys(localEdits).length||Object.keys(photoEdits).length) $('calendar-draft-status').textContent = [...Object.keys(localEdits),...Object.keys(photoEdits)].sort().at(-1)+' 本机已保存 · 待同步';
     else if($('calendar-draft-status').textContent.includes('待同步') || $('calendar-draft-status').textContent.includes('训练签到成功') && !hasTraining(sessions[calendarDate])) $('calendar-draft-status').textContent='';
   }
   const count = Object.values(sessions).filter(record =>
@@ -714,23 +736,81 @@ function scheduleWheelDraft() {
 }
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const wideDayMedia = matchMedia('(min-width:740px) and (max-width:1100px) and (min-aspect-ratio:4/5)');
+// Original, quiet detent click. No music or external sound resource.
+let wheelAudioContext=null,wheelTickBuffer=null,lastWheelTick=-1;
+function primeWheelAudio(){
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    if(!wheelAudioContext){
+      wheelAudioContext=new Audio();
+      const rate=wheelAudioContext.sampleRate;
+      wheelTickBuffer=wheelAudioContext.createBuffer(1,Math.ceil(rate*.022),rate);
+      const samples=wheelTickBuffer.getChannelData(0);
+      let prev=0,seed=125879;
+      for(let i=0;i<samples.length;i++){
+        const t=i/rate;
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const noise=seed/2147483648-1;
+        const high=(noise-prev)*.33;prev=noise;
+        const attack=Math.min(1,t/.0008);
+        const envelope=attack*Math.exp(-t*260);
+        samples[i]=.14*envelope*(high+.32*Math.sin(2*Math.PI*1750*t)+.18*Math.sin(2*Math.PI*3250*t));
+      }
+    }
+    if(wheelAudioContext.state==='suspended')wheelAudioContext.resume().catch(()=>{});
+  }catch{}
+}
+function playWheelTick(){
+  try{
+    const ctx=wheelAudioContext;
+    if(!ctx||!wheelTickBuffer||ctx.state!=='running')return;
+    const time=ctx.currentTime;
+    if(lastWheelTick>=0&&time-lastWheelTick<.034)return;
+    lastWheelTick=time;
+    const source=ctx.createBufferSource();
+    source.buffer=wheelTickBuffer;
+    source.connect(ctx.destination);
+    source.start();
+  }catch{}
+}
 function createWheel(id, values, format = String) {
   const wheel = $(id);
   const rowHeight = 40;
   let index = 0;
-  function select(next) {
+  let userScrolling=false,idleTimer=null;
+  function stopUserScroll(){
+    userScrolling=false;
+    if(idleTimer!==null)clearTimeout(idleTimer);
+    idleTimer=null;
+  }
+  function prolongUserScroll(){
+    if(idleTimer!==null)clearTimeout(idleTimer);
+    idleTimer=setTimeout(stopUserScroll,240);
+  }
+  function startUserScroll(){
+    primeWheelAudio();
+    userScrolling=true;
+    prolongUserScroll();
+  }
+  function select(next,audible=false) {
+    const bounded=Math.max(0, Math.min(values.length - 1, next));
+    const changed=bounded!==index;
     wheel.children[index].setAttribute('aria-selected','false');
-    index = Math.max(0, Math.min(values.length - 1, next));
+    index=bounded;
     wheel.children[index].setAttribute('aria-selected','true');
     wheel.setAttribute('aria-activedescendant',wheel.children[index].id);
+    if(changed&&audible)playWheelTick();
     if (draftsReady && movement) scheduleWheelDraft();
   }
   function align(smooth = false) {
+    stopUserScroll();
     wheel.scrollTo({top:index * rowHeight,behavior:smooth && !motionPreference.matches ? 'smooth' : 'instant'});
   }
   function set(value) {
     const next = values.indexOf(value);
     if (next < 0) return;
+    stopUserScroll();
     select(next);
     align();
   }
@@ -740,20 +820,30 @@ function createWheel(id, values, format = String) {
     item.setAttribute('role','option');
     item.setAttribute('aria-selected','false');
     item.onclick = () => {
-      select(position);
+      primeWheelAudio();
+      stopUserScroll();
+      select(position,true);
       align(true);
     };
     return item;
   });
   wheel.append(...options);
+  wheel.addEventListener('pointerdown',startUserScroll,{passive:true});
+  wheel.addEventListener('touchstart',startUserScroll,{passive:true});
+  wheel.addEventListener('wheel',startUserScroll,{passive:true});
   wheel.addEventListener('scroll', () => {
-    if (wheel.clientHeight) select(Math.round(wheel.scrollTop / rowHeight));
+    if (wheel.clientHeight){
+      select(Math.round(wheel.scrollTop / rowHeight),userScrolling);
+      if(userScrolling)prolongUserScroll();
+    }
   },{passive:true});
   wheel.addEventListener('keydown',event => {
     const step = {ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[event.key];
     if (step === undefined && !['Home','End'].includes(event.key)) return;
     event.preventDefault();
-    select({Home:0,End:values.length - 1}[event.key] ?? index + step);
+    primeWheelAudio();
+    stopUserScroll();
+    select({Home:0,End:values.length - 1}[event.key] ?? index + step,true);
     align();
   });
   return {set, align, value:() => values[index]};
@@ -782,7 +872,22 @@ function setMovement(name) {
 }
 const entrySheet = $('entry-sheet');
 const compose = $('compose');
+let recordingArmed=false, inlineSessionVisible=false;
 let closingEntry = false;
+function updateComposeMode(){
+  const active=recordingArmed||!$('log-page').hidden;
+  $('compose-label').textContent=active?'记录动作':'记录训练';
+  compose.setAttribute('aria-controls',active?'entry-sheet':'log-page');
+  if(active)compose.setAttribute('aria-haspopup','dialog');else compose.removeAttribute('aria-haspopup');
+}
+function revealInlineSession(){
+  if(recordingArmed&&!$('checkin-page').hidden){
+    inlineSessionVisible=true;
+    $('log-page').hidden=false;
+    $('log-page').classList.add('inline-recording');
+    renderHeaderDate();updateComposeMode();
+  }
+}
 function openComposer(origin) {
   if (entrySheet.open) return;
   const start = origin || compose.getBoundingClientRect();
@@ -791,12 +896,13 @@ function openComposer(origin) {
   wheels.forEach(wheel => wheel.align());
   if (!motionPreference.matches && start.width) {
     const end = entrySheet.getBoundingClientRect();
-    const dx = start.left + start.width / 2 - end.left - end.width / 2;
-    const dy = start.top + start.height / 2 - end.top - end.height / 2;
-    entrySheet.animate([
-      {transform:'translate('+dx+'px,'+dy+'px) scale(.62,.24)',opacity:.35},
-      {transform:'none',opacity:1}
-    ],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+    const x=start.left+start.width/2-end.left, y=start.top+start.height/2-end.top;
+    const from=Math.max(12,Math.min(start.width,start.height)/2);
+    const to=Math.hypot(Math.max(Math.abs(x),Math.abs(end.width-x)),Math.max(Math.abs(y),Math.abs(end.height-y)))+8;
+    try{entrySheet.animate([
+      {clipPath:'circle('+from+'px at '+x+'px '+y+'px)',opacity:.82},
+      {clipPath:'circle('+to+'px at '+x+'px '+y+'px)',opacity:1}
+    ],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}catch{}
   }
 }
 function foldComposer(offset = 0) {
@@ -815,8 +921,13 @@ function foldComposer(offset = 0) {
   ],{duration:170,easing:'ease-in',fill:'backwards'}).finished.then(finish,finish);
 }
 compose.onclick = () => {
-  if ($('log-page').hidden) openPage('log');
-  else openComposer();
+  if(recordingArmed||!$('log-page').hidden){
+    if(recordingArmed&&!inlineSessionVisible&&selected!==today&&!choose(today,false))return;
+    openComposer();return;
+  }
+  if($('checkin-page').hidden)openPage('checkins');
+  recordingArmed=true;inlineSessionVisible=false;
+  updateComposeMode();
 };
 $('fold-entry').onclick = () => foldComposer();
 entrySheet.addEventListener('cancel',event => {
@@ -877,8 +988,8 @@ function renderHomeState() {
   $('empty-log').textContent = selected === today ? '今天还没有动作记录' : '当天还没有动作记录';
   $('entry-title').textContent = editing < 0 ? '记录动作' : '编辑记录';
   let state = '';
-  if (hasChanges || movement) state = '未保存';
-  else if (Object.hasOwn(localEdits,selected)) state = '本机已保存 · 待同步';
+  if (hasChanges || movement || editorPhotosDirty) state = '未保存';
+  else if (Object.hasOwn(localEdits,selected)||Object.hasOwn(photoEdits,selected)) state = '本机已保存 · 待同步';
   else if (hasTraining(sessions[selected]) || sessions[selected]?.note) state = '已保存';
   $('home-save-state').textContent = state;
   if (!$('save').disabled) $('save').textContent = movement ? '继续填写后保存' : '保存当天训练';
@@ -1137,7 +1248,7 @@ function resetForm() {
   rpeWheel.set(null);
 }
 function editorDirty() {
-  return Boolean(hasChanges || movement || $('exercise-note').value);
+  return Boolean(hasChanges || movement || editorPhotosDirty || $('exercise-note').value);
 }
 function choose(iso, moveMonth = true) {
   if (!persistEditorDraft()) return false;
@@ -1153,17 +1264,21 @@ function loadEditorDate(iso, moveMonth = false) {
   const record = sessions[iso];
   editorBaseKnown=true;
   editorBase=record?structuredClone(record):null;
+  editorGeneration++;
+  loadEditorPhotos(iso);
   activeCoach = coachVersions.find(p => p.date === iso && p.planId === record?.planId) || null;
   draft = (record?.exercises || []).slice();
   $('note').value = record?.note || '';
-  $('session-note').open = Boolean($('note').value);
+  $('session-note').open = Boolean($('note').value || editorPhotos.length);
   hasChanges = false;
   $('status').textContent = '';
   renderHeaderDate();
   resetForm();
   restoreEditorDraft(iso);
   renderDraft();
+  renderEditorPhotos();
   renderCalendar();
+  if(cloudPassword)void refreshPhotoIndex(iso);
 }
 function renderHeaderDate() {
   const logIsOpen = !$('log-page').hidden;
@@ -1195,10 +1310,8 @@ function planItems(type, onPick, showHistory = false) {
     icon.className = 'illustration';
     icon.setAttribute('aria-hidden','true');
     if (type === 'C') {
-      icon.style.backgroundImage = 'none';
-      icon.style.display = 'grid';
-      icon.style.placeItems = 'center';
-      icon.textContent = '💪';
+      icon.classList.add('illustration-c');
+      icon.style.backgroundPosition = (index ? 100 : 0)+'% 50%';
     } else {
       icon.style.backgroundPosition = (index*100/3) + '% ' + (type === 'A' ? 0 : 100) + '%';
     }
@@ -1486,13 +1599,214 @@ const daySheet = $('day-sheet');
 const wheels = [weightWheel,repsWheel,setsWheel,rpeWheel];
 
 
+const photoPreviewMemory=new Map(),photoPreviewPending=new Map(),photoRefreshes=new Map(),photoCacheEpoch=new Map();
+let photoPickBusy=false;
+function validPhotoPath(date,path){
+  return typeof path==='string'&&path.startsWith('training-photos/'+date+'/')&&
+    /^training-photos\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.jpg$/.test(path);
+}
+function validPhotoList(date,paths){
+  return Array.isArray(paths)?[...new Set(paths.filter(p=>validPhotoPath(date,p)))].slice(0,6):[];
+}
+function photoPathsFor(date){
+  return validPhotoList(date,photoEdits[date]?.paths??photoIndexCache[date]??[]);
+}
+function samePhotoList(a,b){return JSON.stringify(a||[])===JSON.stringify(b||[]);}
+function loadEditorPhotos(date){
+  editorPhotos=photoPathsFor(date);
+  editorPhotoBaseKnown=Object.hasOwn(photoIndexCache,date);
+  editorPhotoBase=validPhotoList(date,photoIndexCache[date]);
+  editorPhotosDirty=false;
+}
+function rememberPreview(path,base64){
+  if(typeof base64!=='string'||!base64.startsWith('data:image/jpeg;base64,')||base64.length>700000)return;
+  photoPreviewMemory.delete(path);photoPreviewMemory.set(path,base64);
+  if(photoPreviewMemory.size>12)photoPreviewMemory.delete(photoPreviewMemory.keys().next().value);
+}
+async function photoPreview(path){
+  if(photoPreviewMemory.has(path))return photoPreviewMemory.get(path);
+  if(photoPreviewPending.has(path))return photoPreviewPending.get(path);
+  const task=(async()=>{
+    const data=await bridgeRequest('photoPreview',path);
+    if(typeof data!=='string'||data.length>682668||!/^[A-Za-z0-9+/=]+$/.test(data))throw Error('照片无法读取');
+    const url='data:image/jpeg;base64,'+data;rememberPreview(path,url);return url;
+  })();
+  photoPreviewPending.set(path,task);
+  try{return await task}finally{if(photoPreviewPending.get(path)===task)photoPreviewPending.delete(path)}
+}
+function openPhotoViewer(src){
+  if(!src.startsWith('data:image/jpeg;base64,'))return;
+  $('photo-viewer-image').src=src;
+  if(!$('photo-viewer').open)$('photo-viewer').showModal();
+}
+function renderPhotoGrid(container,paths,editable){
+  container.hidden=!paths.length;
+  container.replaceChildren(...paths.map((path,index)=>{
+    const tile=text('div','');tile.className='photo-tile';
+    const placeholder=text('span','读取照片…');tile.append(placeholder);
+    photoPreview(path).then(src=>{
+      if(!tile.isConnected)return;
+      const img=document.createElement('img');img.src=src;img.alt='训练照片 '+(index+1);
+      img.tabIndex=0;img.onclick=()=>openPhotoViewer(src);
+      img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhotoViewer(src)}};
+      placeholder.replaceWith(img);
+    }).catch(()=>{if(tile.isConnected)placeholder.textContent='照片暂不可读取'});
+    if(editable){
+      const remove=button('×',()=>{
+        if(photoPickBusy)return;
+        editorPhotos=editorPhotos.filter(p=>p!==path);
+        editorPhotosDirty=true;hasChanges=true;renderEditorPhotos();renderHomeState();persistEditorDraft();
+        $('photo-detail-status').textContent='已移除当天关联；已上传照片的私有历史备份不会自动删除。';
+      },'移除当天照片关联');
+      remove.className='photo-remove';tile.append(remove);
+    }
+    return tile;
+  }));
+}
+function renderEditorPhotos(){
+  renderPhotoGrid($('editor-photos'),editorPhotos,true);
+  $('photo-add').disabled=photoPickBusy||editorPhotos.length>=6||selected>today;
+  $('photo-album').disabled=photoPickBusy;$('photo-camera').disabled=photoPickBusy;
+}
+async function pickTrainingPhoto(mode){
+  if(photoPickBusy||editorPhotos.length>=6||selected>today)return;
+  const date=selected,generation=editorGeneration;
+  photoPickBusy=true;renderEditorPhotos();
+  $('photo-options').hidden=true;$('photo-add').setAttribute('aria-expanded','false');
+  $('photo-detail-status').textContent='正在选择照片…';
+  try{
+    const result=JSON.parse(await bridgeRequest('photoPick',JSON.stringify({mode,date})));
+    if(result.status===204){$('photo-detail-status').textContent='';return}
+    if(result.status!==200||!validPhotoPath(date,result.path))throw Error(result.error||'照片处理失败');
+    if(generation!==editorGeneration||date!==selected){
+      $('photo-detail-status').textContent='日期已切换，照片仍保留在本机，未附加到其他日期。';return;
+    }
+    if(editorPhotos.length>=6)return;
+    rememberPreview(result.path,result.preview||'');
+    editorPhotos=[...editorPhotos,result.path];editorPhotosDirty=true;hasChanges=true;
+    $('session-note').open=true;renderEditorPhotos();renderHomeState();
+    if(persistEditorDraft())$('photo-detail-status').textContent='已保留本机，保存训练后同步到私有 GitHub。';
+  }catch(e){$('photo-detail-status').textContent=e.message||'照片选择失败'}
+  finally{photoPickBusy=false;renderEditorPhotos()}
+}
+function queueEditorPhotos(){
+  if(!editorPhotosDirty)return true;
+  const next={...photoEdits};
+  const previous=photoEdits[selected];
+  const paths=validPhotoList(selected,editorPhotos);
+  next[selected]={paths,baseKnown:previous?!!previous.baseKnown:editorPhotoBaseKnown,
+    base:previous?validPhotoList(selected,previous.base):editorPhotoBase.slice()};
+  try{localStorage.setItem(photoEditsKey,JSON.stringify(next))}
+  catch{$('status').textContent='照片待同步队列保存失败，请重试。';return false;}
+  photoEdits=next;editorPhotosDirty=false;
+  editorPhotoBaseKnown=true;editorPhotoBase=paths.slice();
+  return true;
+}
+async function readPhotoIndex(date){
+  try{
+    const remote=decodeFile(await bridgeRequest('photoIndexRead',date));
+    const doc=remote.document;
+    if(!doc||doc.version!==1||!Array.isArray(doc.photos)||doc.photos.length>6)throw Error('照片索引格式无效');
+    const paths=doc.photos.map(id=>'training-photos/'+date+'/'+id);
+    if(!paths.every(p=>validPhotoPath(date,p))||new Set(paths).size!==paths.length)throw Error('照片索引包含无效路径');
+    return {sha:remote.sha,paths};
+  }catch(e){if(e.status===404&&cloudPassword)return {sha:'',paths:[]};throw e}
+}
+function cachePhotoDate(date,paths){
+  photoIndexCache={...photoIndexCache,[date]:paths.slice()};
+  photoCacheEpoch.set(date,(photoCacheEpoch.get(date)||0)+1);
+  try{localStorage.setItem(photoIndexCacheKey,JSON.stringify(photoIndexCache))}catch{}
+  if(selected===date&&!editorPhotosDirty){
+    editorPhotos=photoPathsFor(date);
+    editorPhotoBaseKnown=true;editorPhotoBase=paths.slice();
+    renderEditorPhotos();
+  }
+  if(calendarDate===date){
+    if(daySheet.open)renderDaySummary();
+    renderWideDay();
+  }
+}
+async function refreshPhotoIndex(date){
+  if(!cloudPassword||cloudBusy||!date||photoRefreshes.has(date))return;
+  const epoch=photoCacheEpoch.get(date)||0;
+  photoRefreshes.set(date,true);
+  try{const result=await readPhotoIndex(date);if((photoCacheEpoch.get(date)||0)===epoch)cachePhotoDate(date,result.paths)}
+  catch(e){if(selected===date&&!Object.hasOwn(photoIndexCache,date)&&!editorPhotosDirty)$('photo-detail-status').textContent='暂时无法读取云端照片，本机照片仍保留。'}
+  finally{photoRefreshes.delete(date)}
+}
+async function preparePendingPhotos(){
+  const ready=new Map(),failures=[];
+  for(const date of Object.keys(photoEdits)){
+    const paths=validPhotoList(date,photoEdits[date]?.paths);
+    try{
+      for(const path of paths)await bridgeRequest('photoEnsure',path);
+      ready.set(date,paths);
+    }catch(e){
+      if(e.status===401)throw e;
+      failures.push(date+' 照片待上传');
+    }
+  }
+  return {ready,failures};
+}
+async function syncPhotoIndex(date,entry){
+  for(let attempt=0;attempt<3;attempt++){
+    const remote=await readPhotoIndex(date);
+    const desired=validPhotoList(date,entry.paths);
+    if(samePhotoList(remote.paths,desired))return remote.paths;
+    if((entry.baseKnown&&!samePhotoList(remote.paths,entry.base))||(!entry.baseKnown&&remote.paths.length)){
+      const error=Error(date+' 照片索引冲突，本机修改保留');error.photoConflict=true;throw error;
+    }
+    const doc={version:1,photos:desired.map(p=>p.split('/').at(-1))};
+    try{await bridgeRequest('photoIndexWrite',JSON.stringify({date,sha:remote.sha,content:encodeDocument(doc)}))}
+    catch(e){if((e.status!==409&&!(e.status===422&&!remote.sha))||attempt===2)throw e;continue}
+    const confirmed=await readPhotoIndex(date);
+    if(!samePhotoList(confirmed.paths,desired))throw Error('照片索引回读不一致');
+    return confirmed.paths;
+  }
+  throw Error('照片索引更新冲突');
+}
+async function finishPendingPhotos(ready){
+  const failures=[];
+  for(const [date,prepared] of ready.entries()){
+    const entry=photoEdits[date];
+    if(!entry||!samePhotoList(entry.paths,prepared))continue;
+    if(Object.hasOwn(localEdits,date)){failures.push(date+' 照片随训练待同步');continue;}
+    try{
+      const confirmed=await syncPhotoIndex(date,entry);
+      if(photoEdits[date]===entry||samePhotoList(photoEdits[date]?.paths,entry.paths)){
+        const next={...photoEdits};delete next[date];
+        localStorage.setItem(photoEditsKey,JSON.stringify(next));photoEdits=next;
+      }else if(photoEdits[date]){
+        photoEdits[date]={...photoEdits[date],baseKnown:true,base:confirmed.slice()};
+        localStorage.setItem(photoEditsKey,JSON.stringify(photoEdits));
+      }
+      cachePhotoDate(date,confirmed);
+      if(selected===date&&!editorPhotosDirty)$('photo-detail-status').textContent='私有照片已同步。';
+    }catch(e){
+      if(e.status===401)throw e;
+      failures.push(date+' '+(e.photoConflict?'照片冲突，本机已保留':'照片待同步'));
+    }
+  }
+  return failures;
+}
+$('photo-add').onclick=()=>{
+  if(photoPickBusy||editorPhotos.length>=6)return;
+  $('photo-options').hidden=!$('photo-options').hidden;
+  $('photo-add').setAttribute('aria-expanded',String(!$('photo-options').hidden));
+};
+$('photo-album').onclick=()=>void pickTrainingPhoto('album');
+$('photo-camera').onclick=()=>void pickTrainingPhoto('camera');
+$('photo-viewer-close').onclick=()=>{$('photo-viewer').close();$('photo-viewer-image').removeAttribute('src')};
+$('photo-viewer').addEventListener('close',()=>$('photo-viewer-image').removeAttribute('src'));
+
 function renderDaySummary() {
   const record = sessions[calendarDate];
   const exercises = record?.exercises || [];
   $('day-exercises').replaceChildren(...exercises.map(exerciseRow));
   $('day-note').textContent = record?.note || '';
   $('day-note').hidden = !record?.note;
-  $('day-empty').hidden = Boolean(exercises.length || record?.note);
+  renderPhotoGrid($('day-photos'),photoPathsFor(calendarDate),false);
+  $('day-empty').hidden = Boolean(exercises.length || record?.note || photoPathsFor(calendarDate).length);
   $('edit-date').hidden = calendarDate > today;
   $('edit-date').textContent = (exercises.length || record?.note) ? '编辑训练' : '记录训练';
 }
@@ -1507,7 +1821,8 @@ function renderWideDay(){
   $('wide-day-exercises').replaceChildren(...exercises.map(exerciseRow));
   $('wide-day-note').textContent=record?.note||'';
   $('wide-day-note').hidden=!record?.note;
-  $('wide-day-empty').hidden=Boolean(exercises.length||record?.note);
+  renderPhotoGrid($('wide-day-photos'),shown?photoPathsFor(calendarDate):[],false);
+  $('wide-day-empty').hidden=Boolean(exercises.length||record?.note||(shown&&photoPathsFor(calendarDate).length));
   $('wide-day-empty').textContent=shown?'当天暂无记录':'选择日期查看当天训练';
   $('wide-day-edit').hidden=!shown||calendarDate>today;
   $('wide-day-edit').textContent=(exercises.length || record?.note)?'编辑训练':'记录训练';
@@ -1521,6 +1836,7 @@ function openDay(iso) {
   $('calendar').querySelector('[data-selected]')?.removeAttribute('data-selected');
   $('calendar').querySelector('[data-date="' + iso + '"]').setAttribute('data-selected','');
   calendarDate = iso;
+  if(cloudPassword)void refreshPhotoIndex(iso);
   if(wideDayMedia.matches){renderWideDay();return;}
   $('day-title').textContent = '当天训练';
   $('day-date').textContent = iso + ' 周' + days[dateAt(iso).getUTCDay()];
@@ -1590,6 +1906,7 @@ $('exercise-form').onsubmit = event => {
   const index = editing < 0 ? draft.length : editing;
   stageExercise();
   entrySheet.close();
+  revealInlineSession();
   const target = $('entries').querySelector('[data-entry="' + index + '"]');
   target.scrollIntoView({block:'nearest',behavior:'instant'});
   animateArrival(source,target);
@@ -1627,9 +1944,12 @@ $('save').onclick = async () => {
   if (selected > today) { $('status').textContent = '训练完成后才可保存到日历。'; return; }
   const record = {...(editorBaseKnown?editorBase:undefined),date:selected,exercises:draft.slice(),note:$('note').value.trim()};
   if (activeCoach) record.planId = activeCoach.planId;
+  if(photoPickBusy){$('status').textContent='正在选择照片，请稍后保存。';return;}
+  if(!queueEditorPhotos())return;
   if (!saveLocalEdit(record)) return;
   calendarDate = record.date;
   month = record.date.slice(0,7);
+  recordingArmed=false;inlineSessionVisible=false;
   openPage('checkins');
   $('calendar-draft-status').textContent = '本机已保存 · 待同步';
   $('save').disabled = true;
@@ -1645,7 +1965,7 @@ $('save').onclick = async () => {
       }
     }
     const success = await syncPendingEdits();
-    if (success && !Object.hasOwn(localEdits,record.date)) {
+    if (success && !Object.hasOwn(localEdits,record.date) && !Object.hasOwn(photoEdits,record.date)) {
       $('status').textContent = editorDirty() ? '上次保存已同步，当前修改待保存。' : '✓ 已保存并同步到 GitHub';
     } else {
       $('status').textContent = '已保存到本机，云端同步待重试。';
@@ -1666,7 +1986,7 @@ async function bridgeRequest(op,input=''){
   if(!proxy||typeof proxy.request!=='function')throw Error('原生 GitHub 连接未就绪');
   const result=await new Promise((resolve,reject)=>{
     let settled=false;
-    const timer=setTimeout(()=>{settled=true;reject(Error('GitHub 请求超时，记录仍保留'))},45000);
+    const timer=setTimeout(()=>{settled=true;reject(Error('GitHub 请求超时，记录仍保留'))},op==='photoPick'?300000:45000);
     try{proxy.request(op,input,raw=>{if(settled)return;settled=true;clearTimeout(timer);try{resolve(JSON.parse(raw))}catch{reject(Error('原生请求结果格式错误'))}})}
     catch(e){settled=true;clearTimeout(timer);reject(e)}
   });
@@ -1751,7 +2071,7 @@ async function syncPendingEdits(){
   // 等正在执行的同步完成，避免点击保存时被自动刷新跳过。
   if(cloudSyncPromise) {
     const previous = await cloudSyncPromise;
-    if(!Object.keys(localEdits).length)return previous;
+    if(!Object.keys(localEdits).length&&!Object.keys(photoEdits).length)return previous;
     if(!previous)return false;
     return syncPendingEdits();
   }
@@ -1761,11 +2081,13 @@ async function syncPendingEdits(){
       const remote=await cloudRequest('/api/history');
       mergeCloudRecords(remote);
       // 逐条写入，避免覆盖其他设备的历史记录。
+      const preparedPhotos=await preparePendingPhotos();
       const confirmed = [], conflicts=[];
       let updated = remote;
       // Each queued day is attempted once per round, a conflicting date cannot block other dates.
       for(const date of Object.keys(localEdits)){
         const record=localEdits[date];if(!record)continue;
+        if(Object.hasOwn(photoEdits,date)&&!preparedPhotos.ready.has(date))continue;
         try{await cloudRequest('/api/session',{method:'PUT',body:JSON.stringify(record)})}
         catch(e){if(e.trainingConflict){conflicts.push(date);continue}throw e}
         updated=await cloudRequest('/api/history');
@@ -1787,8 +2109,10 @@ async function syncPendingEdits(){
       }
       mergeCloudRecords(updated);
       for (const date of confirmed) showReceipt(date);
+      const photoFailures=[...preparedPhotos.failures,...await finishPendingPhotos(preparedPhotos.ready)];
+      if(photoFailures.length){setCloudStatus('failed',photoFailures.join('；')+'。本机记录保留。');return false;}
       if(conflicts.length){setCloudStatus('failed','同日记录冲突：'+conflicts.join('、')+'，本机修改保留，其他日期可继续同步。');return false;}
-      if(Object.keys(localEdits).length){setCloudStatus('pending','新修改已保存在本机，等待下轮同步。');return true;}
+      if(Object.keys(localEdits).length||Object.keys(photoEdits).length){setCloudStatus('pending','新修改已保存在本机，等待下轮同步。');return true;}
       setCloudStatus('synced','云端已同步。');
       return true;
     }catch(e){
@@ -1799,7 +2123,7 @@ async function syncPendingEdits(){
         showAppLogin();
       }
       return false;
-    }finally{cloudBusy=false}
+    }finally{cloudBusy=false;if(cloudPassword){void refreshPhotoIndex(selected);if(calendarDate!==selected)void refreshPhotoIndex(calendarDate)}}
   })();
   cloudSyncPromise=operation;
   try{return await operation}
@@ -1911,23 +2235,23 @@ function openPage(page, fromHistory = false) {
   }
   $('coach-banner').hidden = page !== 'checkins';
   persistEditorDraft();
+  if(page!=='checkins'){recordingArmed=false;inlineSessionVisible=false;}
   const logIsOpen = page === 'log';
+  const inlineOpen=page==='checkins'&&recordingArmed&&inlineSessionVisible;
   $('coach-page').hidden = page !== 'coach';
   if (page === 'coach') renderCoach();
   $('checkin-page').hidden = page !== 'checkins';
   renderWideDay();
   if (page !== 'checkins') revealDraftCancel(false);
-  $('log-page').hidden = !logIsOpen;
-  $('sync-status').hidden = !logIsOpen;
+  $('log-page').hidden = !(logIsOpen||inlineOpen);
+  $('log-page').classList.toggle('inline-recording',inlineOpen);
+  $('sync-status').hidden = page !== 'checkins';
   $('plan-page').hidden = page !== 'plans';
   $('exercise-page').hidden = page !== 'exercise';
   for (const name of ['plans','checkins']) {
     $('open-' + name).setAttribute('aria-pressed',String(page === name || (name === 'plans' && page === 'exercise')));
   }
-  $('compose-label').textContent = logIsOpen ? '记录动作' : '记录训练';
-  compose.setAttribute('aria-controls',logIsOpen ? 'entry-sheet' : 'log-page');
-  if (logIsOpen) compose.setAttribute('aria-haspopup','dialog');
-  else compose.removeAttribute('aria-haspopup');
+  updateComposeMode();
   renderHeaderDate();
   if (page === 'plans') renderPlan();
   if (page === 'exercise') renderExerciseDetail();
@@ -1942,6 +2266,7 @@ function editorSnapshot() {
   return {
     date:selected, coach:activeCoach, draft:structuredClone(draft), hasChanges, editing, movement,
     editorBaseKnown, editorBase:editorBase?structuredClone(editorBase):null,
+    editorPhotos:editorPhotos.slice(),editorPhotoBase:editorPhotoBase.slice(),editorPhotoBaseKnown,editorPhotosDirty,
     note:$('note').value, noteOpen:$('session-note').open,
     exerciseNote:$('exercise-note').value,
     wheelValues:wheels.map(wheel => wheel.value()), updatedAt:Date.now()
@@ -2044,12 +2369,18 @@ function restoreEditorDraft(iso) {
   draft = structuredClone(saved.draft);
   editorBaseKnown=saved.editorBaseKnown===true&&Object.hasOwn(saved,'editorBase');
   editorBase=editorBaseKnown&&saved.editorBase?structuredClone(saved.editorBase):null;
+  if(Array.isArray(saved.editorPhotos)){
+    editorPhotos=validPhotoList(iso,saved.editorPhotos);
+    editorPhotoBaseKnown=saved.editorPhotoBaseKnown===true&&Array.isArray(saved.editorPhotoBase);
+    editorPhotoBase=editorPhotoBaseKnown?validPhotoList(iso,saved.editorPhotoBase):[];
+    editorPhotosDirty=Boolean(saved.editorPhotosDirty);
+  }
   hasChanges = Boolean(saved.hasChanges);
   editing = Number.isInteger(saved.editing) && saved.editing >= 0 && saved.editing < draft.length ? saved.editing : -1;
   setMovement(typeof saved.movement === 'string' ? saved.movement : '');
   wheels.forEach((wheel,index) => wheel.set(saved.wheelValues[index]));
   $('note').value = saved.note || '';
-  $('session-note').open = Boolean(saved.noteOpen || saved.note);
+  $('session-note').open = Boolean(saved.noteOpen || saved.note || editorPhotos.length);
   $('exercise-note').value = saved.exerciseNote || '';
   $('add-entry').textContent = editing < 0 ? '记入当天' : '更新记录';
   $('draft-status').textContent = '已恢复未保存的草稿，可以继续填写。';
@@ -2124,7 +2455,7 @@ function setupAppPullRefresh(){
   }
   function refresh(){
     if(reloading||!available())return;
-    if(cloudBusy||$('save').disabled){briefly('正在同步，稍后再刷新');return;}
+    if(cloudBusy||photoPickBusy||$('save').disabled){briefly('正在处理记录，稍后再刷新');return;}
     if(!$('app-login-dialog').hidden && $('app-login-password').value){briefly('请先完成当前登录');return;}
     if(!persistEditorDraft()){briefly('草稿未保存，请稍后重试');return;}
     reloading=true;

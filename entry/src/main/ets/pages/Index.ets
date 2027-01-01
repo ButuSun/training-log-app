@@ -6,7 +6,7 @@ import { Session, Exercise } from '../model/Training'
 import { GitHubBridge } from '../model/GitHubBridge'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.9&_local=1'
+const APP_URL: string = ROOT + '?appVersion=0.1.10&_local=1'
 
 @Entry
 @Component
@@ -28,6 +28,7 @@ struct Index {
   private promptResult: JsResult | null = null
 
   aboutToAppear(): void {
+    this.githubBridge.setContext(this.getUIContext().getHostContext() as common.UIAbilityContext)
     this.readLegacy()
   }
 

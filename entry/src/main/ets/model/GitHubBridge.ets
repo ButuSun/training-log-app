@@ -2,9 +2,13 @@ import { http } from '@kit.NetworkKit'
 import { asset } from '@kit.AssetStoreKit'
 import { util } from '@kit.ArkTS'
 import { BusinessError } from '@kit.BasicServicesKit'
+import { common } from '@kit.AbilityKit'
+import { TrainingPhotos, isTrainingPhotoPath } from './TrainingPhotos'
+
 
 const ALIAS: string = 'training-log-github-token-v1'
 const HISTORY: string = 'https://api.github.com/repos/ButuSun/training-log/contents/training-history.json'
+const PRIVATE_CONTENTS: string = 'https://api.github.com/repos/ButuSun/training-log/contents/'
 const COACH: string = 'https://api.github.com/repos/ButuSun/training-log-pages/contents/daily-coach.json'
 
 interface BridgeReply {
@@ -20,6 +24,9 @@ interface GitHubContent {
   encoding: string
   content: string
 }
+interface PhotoPickRequest { mode: string; date: string }
+interface PhotoIndexWrite { date: string; sha: string; content: string }
+interface PhotoCreateBody { message: string; branch: string; content: string }
 interface PutBody {
   message: string
   branch: string
@@ -28,6 +35,8 @@ interface PutBody {
 }
 
 export class GitHubBridge {
+  private photos: TrainingPhotos = new TrainingPhotos()
+  setContext(context: common.UIAbilityContext): void { this.photos.setContext(context) }
   private encode(value: string): Uint8Array {
     return new util.TextEncoder().encodeInto(value)
   }
@@ -90,7 +99,81 @@ export class GitHubBridge {
     }
   }
 
+  private validDay(day: string): boolean {
+    return /^\d{4}-\d{2}-\d{2}$/.test(day) && !isNaN(Date.parse(day))
+  }
+
+  private validPhoto(path: string): boolean { return isTrainingPhotoPath(path) }
+
+  private validBase64(data: string): boolean {
+    return typeof data === 'string' && data.length > 0 && data.length <= 682668 && /^[A-Za-z0-9+/=]+$/.test(data)
+  }
+
+  private async photoRemote(path: string, token: string): Promise<BridgeReply> {
+    return this.network(PRIVATE_CONTENTS + path + '?ref=main',token,http.RequestMethod.GET)
+  }
+
+  private photoContent(reply: BridgeReply): string {
+    if (reply.status !== 200) return ''
+    const file: GitHubContent = JSON.parse(reply.body) as GitHubContent
+    if (file.encoding !== 'base64' || typeof file.content !== 'string') return ''
+    const data: string = file.content.replace(/\s/g,'')
+    return this.validBase64(data) ? data : ''
+  }
+
+  private async ensurePhoto(path: string, token: string): Promise<BridgeReply> {
+    if (!this.validPhoto(path)) return this.reply(400,'照片路径无效')
+    const local: string = await this.photos.readLocalPhoto(path)
+    let remote: BridgeReply = await this.photoRemote(path,token)
+    if (remote.status === 200) {
+      const actual: string = this.photoContent(remote)
+      if (!actual || (local && actual !== local)) return this.reply(409,'照片内容冲突，未覆盖已有图片')
+      return this.reply(200,'verified')
+    }
+    if (remote.status !== 404) return remote
+    if (!this.validBase64(local)) return this.reply(404,'本机照片不存在或过大，记录仍保留')
+    const body: PhotoCreateBody = {message:'Add private training photo',branch:'main',content:local}
+    const put = await this.network(PRIVATE_CONTENTS + path,token,http.RequestMethod.PUT,JSON.stringify(body))
+    if (put.status !== 200 && put.status !== 201 && put.status !== 409 && put.status !== 422) return put
+    remote=await this.photoRemote(path,token)
+    if (remote.status !== 200 || this.photoContent(remote) !== local) return this.reply(409,'照片上传回读不一致，未提交照片索引')
+    return this.reply(200,'verified')
+  }
+
+  private async indexWrite(input: string, token: string): Promise<BridgeReply> {
+    const data: PhotoIndexWrite = JSON.parse(input) as PhotoIndexWrite
+    if(!data || !this.validDay(data.date) || (data.sha!=='' && !/^[a-f0-9]{40}$/.test(data.sha)) ||
+        !this.validBase64(data.content) || data.content.length>20000) return this.reply(400,'照片索引格式无效')
+    const endpoint: string = PRIVATE_CONTENTS+'training-photos/'+data.date+'/index.json'
+    if(data.sha===''){
+      const create: PhotoCreateBody={message:'Create private training photo index',branch:'main',content:data.content}
+      return this.network(endpoint,token,http.RequestMethod.PUT,JSON.stringify(create))
+    }
+    const replace: PutBody={message:'Update private training photo index',branch:'main',sha:data.sha,content:data.content}
+    return this.network(endpoint,token,http.RequestMethod.PUT,JSON.stringify(replace))
+  }
+
   private async execute(op: string, input: string): Promise<BridgeReply> {
+    if(op==='photoPick'){
+      const p: PhotoPickRequest=JSON.parse(input) as PhotoPickRequest
+      if(!p||!this.validDay(p.date)||!['album','camera'].includes(p.mode))return this.reply(400,'照片选择参数无效')
+      const selected=await this.photos.pick(p.mode,p.date)
+      return this.reply(200,JSON.stringify(selected))
+    }
+    if(op==='photoPreview'){
+      if(!this.validPhoto(input))return this.reply(400,'照片路径无效')
+      const local=await this.photos.readLocalPhoto(input)
+      if(this.validBase64(local))return this.reply(200,local)
+      const photoToken=await this.token()
+      if(!photoToken)return this.reply(401,'未连接 GitHub')
+      const remote=await this.photoRemote(input,photoToken)
+      if(remote.status!==200)return remote
+      const content=this.photoContent(remote)
+      if(!content)return this.reply(502,'照片内容无法读取')
+      if(!await this.photos.cacheRemotePhoto(input,content))return this.reply(502,'照片格式无效或无法缓存')
+      const safe=await this.photos.readLocalPhoto(input)
+      return safe?this.reply(200,safe):this.reply(502,'照片缓存无法读取')
+    }
     if (op === 'authorize') {
       const proposed: string = input.trim()
       if (!proposed.startsWith('github_pat_') || proposed.length > 512 || proposed.length < 35 || /\s/.test(proposed)) {
@@ -108,6 +191,12 @@ export class GitHubBridge {
     const token: string = await this.token()
     if (op === 'status') return this.reply(200, token ? 'connected' : 'disconnected')
     if (!token) return this.reply(401, '请先连接 GitHub')
+    if(op==='photoIndexRead'){
+      if(!this.validDay(input))return this.reply(400,'照片日期无效')
+      return this.photoRemote('training-photos/'+input+'/index.json',token)
+    }
+    if(op==='photoIndexWrite')return this.indexWrite(input,token)
+    if(op==='photoEnsure')return this.ensurePhoto(input,token)
     if (op === 'read') return this.network(HISTORY + '?ref=main', token, http.RequestMethod.GET)
     if (op === 'coach') return this.network(COACH + '?ref=main', token, http.RequestMethod.GET)
     if (op === 'write') {
