@@ -146,6 +146,7 @@ struct Index {
           .cacheMode(CacheMode.Online)
           .javaScriptProxy({
             object: this.githubBridge,
+            controller: this.controller,
             name: 'TrainingGitHub',
             methodList: ['request'],
             permission: '{"javascriptProxyPermission":{"urlPermissionList":[{"scheme":"https","host":"butusun.github.io","port":"","path":"/training-log-pages/"}]}}'

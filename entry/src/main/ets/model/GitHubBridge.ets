@@ -44,7 +44,7 @@ export class GitHubBridge {
     } catch (err) {
       const e = err as BusinessError
       if (e.code === 24000002) return ''
-      throw e
+      throw new Error('安全存储错误 ' + e.code.toString())
     }
   }
 
