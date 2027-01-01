@@ -5,7 +5,8 @@ import { pasteboard } from '@kit.BasicServicesKit'
 import { Session, Exercise } from '../model/Training'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.7'
+const APP_URL: string = ROOT + '?appVersion=0.1.8'
+const LOCAL_URL: string = APP_URL + '&_local=1'
 
 @Entry
 @Component
@@ -18,6 +19,9 @@ struct Index {
   @State backupCopied: boolean = false
   @State loading: boolean = true
   @State failed: boolean = false
+  @State pageFailure: string = ''
+  private pageTimer: number = -1
+  private fallbackRequested: boolean = false
   @State promptVisible: boolean = false
   @State promptMessage: string = ''
   @State promptValue: string = ''
@@ -56,6 +60,42 @@ struct Index {
   private allowed(url: string): boolean {
     const page: string = url.split('#')[0].split('?')[0]
     return page === ROOT || page === ROOT.slice(0, -1) || page === ROOT + 'index.html'
+  }
+
+  private clearPageTimer(): void {
+    if (this.pageTimer >= 0) {
+      clearTimeout(this.pageTimer)
+      this.pageTimer = -1
+    }
+  }
+
+  private isLocalPage(url: string): boolean {
+    return this.allowed(url) && (url === LOCAL_URL || url.startsWith(LOCAL_URL + '&'))
+  }
+
+  private showLocalPage(reason: string): void {
+    this.clearPageTimer()
+    if (this.fallbackRequested) return
+    this.fallbackRequested = true
+    this.pageFailure = reason
+    this.failed = false
+    this.loading = true
+    setTimeout(() => {
+      try {
+        this.controller.loadUrl(LOCAL_URL + '&netError=' + encodeURIComponent(reason))
+      } catch {
+        this.failed = true
+        this.loading = false
+      }
+    }, 50)
+  }
+
+  private retryOnline(): void {
+    this.clearPageTimer()
+    this.failed = false
+    this.loading = true
+    this.fallbackRequested = false
+    this.controller.loadUrl(APP_URL + '&retry=' + Date.now().toString())
   }
 
   private finishPrompt(accept: boolean): void {
@@ -136,13 +176,62 @@ struct Index {
             if (event && event.data.isMainFrame()) return !this.allowed(event.data.getRequestUrl())
             return false
           })
-          .onPageBegin(() => { this.loading = true; this.failed = false })
-          .onPageEnd(() => { this.loading = false })
+          .onInterceptRequest((event) => {
+            if (event && event.request.isMainFrame() && this.isLocalPage(event.request.getRequestUrl())) {
+              const response: WebResourceResponse = new WebResourceResponse()
+              response.setResponseHeader([{ headerKey: 'Content-Type', headerValue: 'text/html; charset=utf-8' },
+                { headerKey: 'Cache-Control', headerValue: 'no-store' }])
+              response.setResponseData($rawfile('training-fallback.html'))
+              response.setResponseEncoding('utf-8')
+              response.setResponseMimeType('text/html')
+              response.setResponseCode(200)
+              response.setReasonMessage('OK')
+              return response
+            }
+            return null
+          })
+          .onControllerAttached(() => {
+            this.pageTimer = setTimeout(() => { this.showLocalPage('页面连接超时') }, 5000)
+          })
+          .onPageBegin((event) => {
+            this.clearPageTimer()
+            this.loading = true
+            this.failed = false
+            this.fallbackRequested = event ? this.isLocalPage(event.url) : false
+            if (!this.fallbackRequested) {
+              this.pageTimer = setTimeout(() => { this.showLocalPage('页面连接超时') }, 5000)
+            }
+          })
+          .onPageEnd((event) => {
+            if (this.fallbackRequested && event && !this.isLocalPage(event.url)) return
+            this.clearPageTimer()
+            this.loading = false
+          })
           .onErrorReceive((event) => {
-            if (event && event.request.isMainFrame()) { this.failed = true; this.loading = false }
+            if (!event) return
+            const url: string = event.request.getRequestUrl()
+            if (!event.request.isMainFrame() && !url.startsWith(ROOT + 'coach.js') && !url.startsWith(ROOT + 'coach.css')) return
+            const reason: string = '网络错误 ' + event.error.getErrorCode()
+            if (this.isLocalPage(url)) {
+              this.pageFailure = reason
+              this.failed = true
+              this.loading = false
+            } else {
+              this.showLocalPage(reason)
+            }
           })
           .onHttpErrorReceive((event) => {
-            if (event && event.request.isMainFrame()) { this.failed = true; this.loading = false }
+            if (!event) return
+            const url: string = event.request.getRequestUrl()
+            if (!event.request.isMainFrame() && !url.startsWith(ROOT + 'coach.js') && !url.startsWith(ROOT + 'coach.css')) return
+            const reason: string = 'HTTP ' + event.response.getResponseCode()
+            if (this.isLocalPage(url)) {
+              this.pageFailure = reason
+              this.failed = true
+              this.loading = false
+            } else {
+              this.showLocalPage(reason)
+            }
           })
           .onAlert((event) => {
             if (!event) return false
@@ -185,10 +274,11 @@ struct Index {
         Column({ space: 12 }) {
           Text('暂时无法打开训练网站').fontSize(19).fontWeight(FontWeight.Bold)
           Text('请检查网络。已保存的本机数据不会因此被删除。').fontSize(14).fontColor('#595959').textAlign(TextAlign.Center)
-          Button('重新加载').backgroundColor('#171717').onClick(() => {
-            this.failed = false
-            this.loading = true
-            this.controller.loadUrl(APP_URL)
+          Text(this.pageFailure).fontSize(13).fontColor('#595959')
+          Button('重新加载').backgroundColor('#171717').onClick(() => { this.retryOnline() })
+          Button('打开本机页面').backgroundColor('#EDEDED').fontColor('#171717').onClick(() => {
+            this.fallbackRequested = false
+            this.showLocalPage(this.pageFailure)
           })
         }.padding(24).width('90%').backgroundColor(Color.White).borderRadius(14)
       }

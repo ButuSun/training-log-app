@@ -1,0 +1,2141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>力量训练记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3f3;color:#151515;font:16px/1.5 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:26px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:20px}small,.muted{color:#5c5c5c}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #ccc;border-radius:8px;background:white}button{min-height:40px;padding:6px 12px;cursor:pointer}button:hover{border-color:#111}.dark{background:#151515;color:white;border-color:#151515}section{padding:18px;background:#fff;border:1px solid #ddd;border-radius:14px;min-width:0}.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.24fr);gap:16px;align-items:start}.line{display:flex;align-items:center;justify-content:space-between;gap:8px}.legend{margin:8px 0 12px;font-size:13px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.calendar small{padding:4px 0}.calendar button{height:45px;min-height:0;padding:0;border-color:transparent;border-radius:7px}.calendar button[data-selected]{background:#ededed;border-color:#555}.calendar button[aria-current=date]{box-shadow:inset 0 0 0 2px #151515;font-weight:bold}.mark{display:block;height:15px;font-size:11px}.form-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:12px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:block;font-size:14px}input,select,textarea{display:block;width:100%;min-width:0;padding:8px}textarea{resize:vertical;margin:4px 0 10px}.wheel-shell{position:relative;margin-top:4px;border:1px solid #ccc;border-radius:10px;overflow:hidden}.wheel-shell::before{content:"";position:absolute;inset:40px 0;background:#ebebeb;pointer-events:none}.wheel{position:relative;height:120px;overflow:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:40px 0;mask-image:linear-gradient(transparent,#000 38%,#000 62%,transparent)}.wheel::-webkit-scrollbar{display:none}.wheel div{height:40px;display:grid;place-items:center;scroll-snap-align:center;cursor:pointer;font-size:18px;font-variant-numeric:tabular-nums}.wheel [aria-selected=true]{font-weight:750}.plan{margin-top:16px}.plan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.plan-item{display:flex;align-items:center;gap:10px;text-align:left}.illustration{width:54px;height:46px;flex:none;background-repeat:no-repeat;background-size:400% 200%}.plan-item span:last-child{min-width:0}.plan-item small{display:block}details{margin-top:16px}summary{cursor:pointer}#status{min-height:25px;margin-top:8px;overflow-wrap:anywhere}#entries{padding-left:20px;margin:8px 0}#entries li{margin:5px 0;overflow-wrap:anywhere}#entries button{min-height:30px;margin-left:6px;padding:1px 8px}#month{font-size:17px}.note{white-space:pre-wrap}button:focus-visible,.wheel:focus-visible{outline:2px solid #111;outline-offset:2px}@media(max-width:720px){.layout{display:flex;flex-direction:column}.layout section{width:100%}.editor{order:-1}section{padding:14px}main{padding-top:16px}}@media(max-width:410px){.plan-list{grid-template-columns:1fr}.illustration{width:44px;height:38px}}
+.illustration{background-image:url(data:image/webp;base64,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)}
+[hidden]{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:16px}.layout{display:block}.calendar{gap:5px}.calendar button{height:54px}.calendar button.done{background:#171717;color:white}.calendar button.done[aria-current=date]{outline:2px solid #151515;outline-offset:2px}.calendar button.done[data-selected]{border-color:#fff}.legend{margin:14px 0}.legend strong{font-size:26px;margin:0 4px}
+
+body{background:#fff}main{max-width:880px;padding:30px 28px 120px}header{margin-bottom:32px}section{border:0;border-radius:0;padding:0;background:transparent}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;background:rgba(255,255,255,.97);border-top:1px solid #eee;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{width:160px;display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:0;color:#999;background:none;font-size:13px}
+.tabs button span[aria-hidden=true]{font-size:27px;line-height:32px}.tabs button[aria-pressed=true]{color:#111;font-weight:700}
+.quick-actions{margin:18px 0}.quick-actions button{background:#f3f3f3;border:0;border-radius:24px;padding:10px 18px}
+#movement{font-size:23px;font-weight:650;border:0;border-bottom:1px solid #eee;border-radius:0;padding:12px 0}
+.form-grid{margin:26px 0;gap:40px}.wheel-shell{border:0}.wheel-shell::before{border-radius:10px;background:#f3f3f3}.wheel div{font-size:23px}
+.fields{gap:14px}input,select,textarea{border:0;background:#f5f5f5;border-radius:10px;padding:12px}
+#exercise-form>button{width:100%;border:0;background:#eee;padding:12px}#entries{padding:0;list-style:none;margin:24px 0}
+#entries li{padding:15px 0;border-bottom:1px solid #eee}#entries button{border:0;color:#666;background:#f4f4f4}
+#save{width:100%;padding:13px;min-height:50px;border-radius:12px;margin-top:8px}#note{min-height:85px;margin-top:8px}
+.plan-list{grid-template-columns:1fr;margin-top:25px;gap:0}.plan-item{border:0;border-bottom:1px solid #eee;border-radius:0;padding:20px 0;gap:20px}.plan-item::after{content:'记录 ›';margin-left:auto;font-size:14px;color:#777}.illustration{width:72px;height:65px}.plan-item small{margin-top:5px}#schedule{font-size:14px}
+.calendar{gap:12px 6px;margin:24px 0}.calendar small{color:#aaa}.calendar button{height:70px;border:0;border-radius:0;font-size:19px;background:none!important;box-shadow:none!important;position:relative}.calendar button.done{color:#222}.calendar button.done .mark{display:grid;place-items:center;width:30px;height:30px;margin:auto;border:1px solid #bbb;border-radius:50%;font-size:17px;color:#333}.calendar button[data-selected]{outline:1px solid #bbb;border-radius:12px}.calendar button[aria-current=date]{font-weight:800;text-decoration:underline;text-underline-offset:6px}.calendar button.done[aria-current=date]{outline:none}.calendar .mark{height:26px}.legend{padding:12px 0;color:#777}#github-settings{margin-top:36px;font-size:14px;color:#777}#github-form{margin-top:16px}#github-form button{margin:10px 0}
+@media(min-width:721px){#exercise-form{max-width:650px;margin:auto}#training-editor>label,#entries,#save,#status,.quick-actions{max-width:650px;margin-left:auto;margin-right:auto}#save{display:block}.calendar{gap:16px}.calendar button{height:80px}}
+@media(max-width:720px){main{padding:20px 20px 110px}header{margin-bottom:24px}h1{font-size:25px}h2{font-size:20px}header small{font-size:12px}section{padding:0}.line button{font-size:13px;border:0;background:#f5f5f5}.form-grid{grid-template-columns:1fr;gap:22px;margin:20px 0}.fields{grid-template-columns:1fr 1fr 1.2fr;gap:10px}.fields label[style]{grid-column:auto!important}.fields input,.fields select{font-size:18px;min-height:49px;padding:10px}.fields label{font-size:13px;color:#666}.wheel-shell{max-width:100%;margin-top:7px}.wheel{height:160px;padding:60px 0}.wheel-shell::before{inset:60px 0}.wheel div{font-size:25px}#weight-label{font-size:13px;color:#666}.calendar{gap:8px 0;margin:20px -7px}.calendar button{height:65px;font-size:17px}.calendar button.done .mark{width:26px;height:26px;font-size:15px}.plan-list{grid-template-columns:1fr}.tabs button{flex:1;max-width:180px;min-height:52px}#status{font-size:13px}.plan{margin-top:0}}
+.form-grid{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,14px);margin:20px 0}
+.wheel-label{display:block;font-size:13px;color:#555}
+.wheel div{font-size:clamp(14px,4.5vw,23px);white-space:nowrap}
+#exercise-form>#movement{width:100%;text-align:left;background:transparent;border-bottom:1px solid #eee;padding-right:38px;position:relative}
+#movement::after{content:'⌄';position:absolute;right:12px;color:#666}
+#exercise-form>button#add-entry{margin-top:2px}
+.entry-meta{color:#555;font-size:14px;margin:3px 0}
+.entry-note{white-space:pre-wrap;font-size:14px;margin-top:5px}
+.entry-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#entries .entry-actions button{margin:0;min-height:36px;padding:4px 10px}
+#entries button:disabled{opacity:.4;cursor:default}
+#entries button.remove{color:#333}
+.sheet{box-sizing:border-box;width:min(100%,540px);max-height:88dvh;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));color:inherit;box-shadow:0 12px 48px #0003;overscroll-behavior:contain}
+.sheet::backdrop{background:#0005}
+.sheet[open]{animation:sheet-in .25s cubic-bezier(.22,1,.36,1) both}
+.sheet[open]::backdrop{animation:fade-in .22s ease both}
+.sheet.closing{animation:sheet-out .19s ease-in both;pointer-events:none}
+.sheet.closing::backdrop{animation:fade-in .19s ease reverse both}
+@keyframes sheet-in{from{transform:translateY(32px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes sheet-out{to{transform:translateY(26px);opacity:0}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media(min-width:721px){.sheet{margin:auto;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.sheet[open],.sheet[open]::backdrop{animation:none}}
+body:has(.sheet[open]){overflow:hidden}
+.sheet .line button{background:#f5f5f5;border:0}
+.sheet .plan-list{margin:8px 0 16px}
+.sheet .plan-item{padding:12px 0;gap:12px}
+.sheet .plan-item::after{content:'选择 ›'}
+.sheet .plan-preview::after{content:none}
+.sheet .plan-preview{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.sheet .plan-preview small{display:block}
+.sheet .dark{margin-top:10px}
+#day-sheet:not([data-editing]){width:min(calc(100% - 28px),420px)}
+#day-sheet .day-header{position:sticky;top:-20px;z-index:1;margin:-20px -20px 0;padding:16px 20px 12px;background:#fff;align-items:flex-start}
+#day-sheet .day-header h2{line-height:1.3}
+#day-sheet .day-header small{display:block;margin-top:4px}
+#day-sheet #day-exercises{list-style:none;margin:0;padding:0}
+#day-exercises li{padding:10px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+#day-exercises .entry-meta{margin-bottom:0}
+#day-note{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#day-empty{padding:8px 0}
+#edit-date{width:100%;min-height:44px;margin-top:14px}
+#day-sheet #training-editor{display:flex;flex-direction:column}
+#day-sheet #entries{order:-1;margin:0 0 10px}
+#day-sheet #entries:empty{margin:0}
+#day-sheet .wheel{height:120px;padding:40px 0}
+#day-sheet .wheel-shell::before{inset:40px 0}
+@media(max-width:720px){#day-sheet:not([data-editing]){margin:auto;border-radius:20px}}
+
+#log-page{max-width:650px;margin-inline:auto}
+#log-page .home-picker{padding:16px;border-radius:16px;background:#f6f6f6}
+.home-picker .line{margin-bottom:12px}
+.home-picker select{width:auto;background:white;padding:7px 12px;font-size:14px}
+#quick-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quick-moves button{border:1px solid #e3e3e3;border-radius:10px;text-align:left;padding:10px 12px;font-weight:600}
+#quick-moves button:focus-visible,#quick-moves button:hover{border-color:#666}
+#other-move{margin-top:8px;background:transparent;border:0;padding:4px 0;color:#555}
+#log-page #training-editor:not(.has-movement) #exercise-form,
+#log-page .has-movement .home-picker{display:none}
+#log-page #exercise-form{padding:16px;border:1px solid #e1e1e1;border-radius:16px}
+#log-page #exercise-form .form-grid{margin:12px 0}
+#exercise-form .form-actions{display:flex;gap:8px;margin-top:12px}
+.form-actions button{flex:1;min-height:44px}
+#add-entry{background:#222;border-color:#222;color:#fff}
+#cancel-entry{border:0;background:#efefef}
+.page-heading{min-height:40px}
+.home-list-heading{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px}
+#home-count,#home-save-state{color:#666;font-size:14px;font-weight:400}
+#log-page #entries{margin:4px 0 12px}
+#log-page #entries:empty{display:none}
+#log-page #entries li{margin:0;padding:10px 0}
+#log-page #status{min-height:0;font-size:14px}
+#log-page details summary{font-size:14px;color:#555}
+#log-page #save:disabled{opacity:.5}
+#day-sheet .form-actions #cancel-entry{display:none}
+
+:root{color-scheme:light;accent-color:#171717;--surface:#fff;--canvas:#f5f5f5;--edge:#dedede;--ink:#202020;--accent:#171717;--soft-accent:#ebebeb}
+html{scrollbar-gutter:stable}
+body{background:var(--canvas);color:var(--ink)}
+main{max-width:860px;padding-inline:clamp(14px,3vw,30px)}
+header{align-items:center;border-bottom:1px solid var(--edge);padding:0 2px 14px;margin-bottom:18px}
+header h1{font-size:22px;letter-spacing:-.04em}
+header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-numeric:tabular-nums}
+.header-meta{display:grid;grid-template-rows:32px 20px;align-items:center;justify-items:end;gap:2px}
+.header-date{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#cloud-status{font:inherit;color:inherit;background:none;border:0;min-height:0;padding:0}
+#sync-confirmed,#cloud-status{display:inline-flex;align-items:center;gap:5px}
+#sync-confirmed::before,#cloud-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#858585}
+#sync-confirmed::before{background:#32834e}
+#go-today{min-height:32px;padding:3px 8px;font-size:13px}
+#log-page,#plan-page,#checkin-page{width:100%;max-width:none;margin:0 auto;background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:clamp(16px,3.5vw,32px)}
+#log-page #training-editor{max-width:650px;margin-inline:auto}
+#log-page .home-picker{background:var(--canvas);border:1px solid var(--edge)}
+#quick-moves button{padding:10px 14px;color:var(--ink);font-size:16px}
+#quick-moves button small{display:block;color:#595959;font-size:12px;font-weight:400;margin-top:3px}
+#quick-moves button:hover,.plan-item:hover{background:var(--soft-accent)}
+#exercise-form .wheel-shell::before{background:var(--soft-accent)}
+.wheel [aria-selected=true]{color:var(--accent)}
+#save,#add-entry,#edit-date,.sheet button.dark{background:var(--accent);border-color:var(--accent);color:white}
+#session-note{padding:9px 0;margin-block:8px;border-top:1px solid var(--edge)}
+#session-note summary{width:fit-content;cursor:pointer;padding:5px 0}
+#sync-dialog{width:min(calc(100% - 28px),400px);margin:auto;border-radius:20px}
+#sync-detail{margin:12px 0;overflow-wrap:anywhere}
+.sync-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#home-save-state:not(:empty){background:var(--canvas);border-radius:20px;padding:3px 9px}
+#plan-list{gap:10px;margin-top:18px}
+#plan-list .plan-item{border:1px solid var(--edge);border-radius:14px;padding:12px;gap:12px;min-width:0}
+#plan-list .plan-item::after{content:'›';font-size:23px;color:var(--accent)}
+#plan-list .illustration{width:62px;height:55px;border-radius:8px}
+#plan-list .last-performance{color:var(--accent);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.calendar-toolbar,.month-actions{display:flex;align-items:center;gap:6px}
+.calendar-toolbar{justify-content:space-between;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+#count{padding:0;margin:2px 0 0;font-size:13px}
+#count strong{font-size:15px;color:var(--accent)}
+#month{font-size:19px}.month-actions button,#calendar-plan{border:1px solid var(--edge);border-radius:10px;background:var(--surface);min-width:40px}
+.calendar{gap:5px;margin:18px 0 0}
+.calendar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;border-radius:10px;font-variant-numeric:tabular-nums}
+.calendar button[data-selected]{outline:1px solid var(--accent);outline-offset:-1px}
+.calendar button.done{background:var(--accent)!important;color:white;font-weight:650}
+.calendar button[aria-current=date]{text-underline-offset:3px}
+.calendar button.done .mark{width:auto;height:12px;font-size:11px;border:0;color:inherit;line-height:1;margin:0}
+.calendar .mark:empty{display:none}
+.calendar button.swim-day .mark{display:flex;align-items:center;gap:3px;height:14px;font-size:12px;line-height:1}
+#day-exercises li:last-child{border-bottom:0}
+.tabs button[aria-pressed=true]{background:var(--accent);color:white;border-radius:12px}
+.tabs button{color:#595959}
+#compose{flex:0 0 auto;justify-content:center;width:114px;color:#404040;border-radius:28px;white-space:nowrap;transition:width .28s cubic-bezier(.22,1,.36,1),min-height .28s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,box-shadow .2s}
+#compose[aria-haspopup=dialog]{width:164px;min-height:44px;background:var(--accent);color:white;font-size:16px;font-weight:650;box-shadow:0 4px 12px #15151526}
+@media(prefers-reduced-motion:reduce){#compose{transition:none}}
+@media(min-width:721px){
+ main{padding-top:24px;padding-bottom:48px}
+ header{margin:0 0 22px;padding:0 0 10px;min-height:54px;gap:18px}
+ .tabs{position:static;align-items:center;justify-content:center;gap:3px;margin:0;min-height:54px;padding:4px;background:#fff;border:1px solid var(--edge);border-radius:14px}
+ .tabs button{width:auto;flex-direction:row;gap:5px;padding:5px 13px;min-height:34px}
+ .tabs button span[aria-hidden=true]{font-size:17px;line-height:1}
+ #plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ main{padding-top:15px;padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ .tabs{align-items:center;gap:8px;margin:0;min-height:calc(70px + env(safe-area-inset-bottom));padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-color:var(--edge)}
+ .tabs button{min-height:47px;min-width:0}
+ .tabs button span[aria-hidden=true]{font-size:20px;line-height:22px}
+ #compose{width:min(37%,144px);padding:3px 8px}
+ #compose[aria-haspopup=dialog]{flex-direction:row;gap:5px;width:min(54%,220px);max-width:none;min-height:54px}
+ #quick-moves{gap:7px}
+ #log-page .home-picker,#log-page #exercise-form{padding:12px}
+ .calendar{gap:4px 2px}
+ .calendar button{font-size:16px;height:48px}
+}
+
+.illustration{filter:grayscale(1)}
+#draft-swipe{--draft-action-width:72px;position:relative;overflow:hidden;margin-top:10px;border-radius:10px}
+#resume-draft{position:relative;width:100%;background:#f5f5f5;border:0;touch-action:pan-y;transition:transform .2s ease}
+#draft-swipe[data-revealed] #resume-draft{transform:translateX(calc(-1 * var(--draft-action-width)))}
+#cancel-draft{position:absolute;inset:0 0 0 auto;width:var(--draft-action-width);border:0;border-radius:0;background:#a03232;color:#fff}
+#draft-swipe button:focus-visible{outline-offset:-3px}
+#calendar-draft-status:not(:empty){margin-top:8px;font-size:14px}
+@media(prefers-reduced-motion:reduce){#resume-draft{transition:none}}
+#draft-status{font-size:14px;margin:8px 0;color:#555}
+#log-page{padding-bottom:24px}
+#entry-sheet{width:min(calc(100% - 16px),510px);margin:auto auto max(8px,env(safe-area-inset-bottom));padding:0 18px 18px;border-radius:25px;max-height:88dvh;overflow:auto}
+#entry-sheet[open]{animation:none}
+#entry-sheet>.line{margin:0 0 14px}
+#entry-sheet button,#compose{-webkit-tap-highlight-color:transparent}
+#entry-sheet .wheel{height:120px;padding:40px 0}
+#entry-sheet .wheel-shell::before{inset:40px 0}
+#entry-sheet .wheel-shell{margin-top:4px}
+#entry-sheet .form-grid{margin:12px 0 8px}
+#entry-sheet #exercise-note{min-height:44px;margin-bottom:0}
+#entry-sheet #movement{font-size:20px;padding-top:0}
+#entry-sheet #other-move{margin-top:10px}
+#sheet-grip{touch-action:none;cursor:grab;display:grid;place-items:center;height:30px}
+#sheet-grip i{width:36px;height:5px;border-radius:6px;background:#c6c6c6}
+#empty-log{margin:18px 0;padding:26px 12px;text-align:center;color:#666;background:#f7f7f7;border-radius:16px}
+#log-page #entries{display:grid;gap:12px;margin:14px 0}
+#log-page #entries>.exercise-card{border:1px solid var(--edge);padding:14px;border-radius:16px}
+.exercise-card>.line{gap:8px}
+.exercise-card h4{font-size:17px;margin:0;min-width:0}
+.group-tools{display:flex;gap:5px}
+#entries .group-tools button{margin:0;min-height:38px;padding:3px 10px;border-radius:12px}
+.exercise-card small{font-size:13px;color:#676767}
+.work-row{--row-actions-width:112px;position:relative;overflow:hidden;border-top:1px solid #eee;margin-top:8px;scroll-margin:15px 0 155px}
+.work-row .entry-meta{font-size:15px;color:#222;line-height:1.6}
+.work-row .entry-note{color:#555}
+.exercise-card>.line,.row-surface{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.row-surface{position:relative;min-height:44px;padding:8px 0;background:var(--surface);transition:transform .2s ease}
+.work-row[data-revealed] .row-surface{transform:translateX(calc(-1 * var(--row-actions-width)))}
+.row-controls{position:absolute;inset:0 0 0 auto;display:flex;width:var(--row-actions-width)}
+#entries .row-controls button{flex:1;min-height:38px;margin:0;padding:4px;border-radius:0;color:#333}
+#entries .row-controls .remove{background:#a03232;color:#fff}
+.row-surface:focus-visible,.exercise-card>.line:focus-visible{outline:2px solid #151515;outline-offset:-2px}
+.work-row button:focus-visible{outline-offset:-3px}
+.workout-dragging{opacity:.55;cursor:grabbing}
+#entries .workout-drop-target{box-shadow:inset 0 0 0 2px #737373}
+@media(prefers-reduced-motion:reduce){.row-surface{transition:none}}
+.entry-flight{position:fixed;z-index:30;pointer-events:none;box-sizing:border-box;border-radius:14px;background:#242424;color:white;padding:8px 12px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:14px;transform-origin:center}
+@media(min-width:721px){#entry-sheet{margin:auto}}
+
+
+#exercise-page{width:100%;max-width:none;margin:0 auto;background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:clamp(16px,3.5vw,32px)}
+#exercise-page .exercise-detail-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#exercise-page .exercise-detail-nav button{border:0;background:var(--canvas);border-radius:10px}
+#exercise-page .exercise-detail-nav small{color:#777}
+#exercise-page h2{font-size:24px;letter-spacing:-.03em}
+#exercise-page .exercise-subtitle{margin-top:5px;color:#777;font-size:13px}
+.exercise-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.exercise-metric{min-width:0;padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--canvas)}
+.exercise-metric small{display:block;color:#777;font-size:12px;line-height:1.4}
+.exercise-metric strong{display:block;margin-top:5px;font-size:clamp(17px,4.8vw,23px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.exercise-panel{margin-top:12px;padding:16px;border:1px solid var(--edge);border-radius:16px;background:#fff;min-width:0}
+.exercise-panel h3{margin:0;font-size:17px}
+.exercise-panel .line>div small{display:block;margin-top:3px;color:#777;font-size:12px}
+#exercise-range{width:auto;min-width:86px;padding:7px 9px;border:1px solid var(--edge);border-radius:9px;background:var(--canvas);font-size:13px}
+#exercise-chart{display:block;width:100%;height:auto;max-height:300px;margin-top:12px;overflow:visible;color:var(--ink)}
+#exercise-chart .chart-gridline{stroke:#e8e8e8;stroke-width:1}
+#exercise-chart .chart-axis-label{fill:#888;font-size:12px}
+#exercise-chart .chart-line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#exercise-chart .chart-point{fill:currentColor;stroke:#fff;stroke-width:3;cursor:pointer;outline:none}
+#exercise-chart .chart-point:focus{stroke:#999;stroke-width:4}
+#exercise-chart .chart-point[aria-pressed=true]{fill:#555;stroke:currentColor;stroke-width:3}
+#exercise-chart-empty{padding:24px 12px;margin:10px 0 0;text-align:center;color:#777;background:var(--canvas);border-radius:12px;font-size:14px}
+#exercise-session-detail{margin-top:12px;padding:12px;background:var(--canvas);border-radius:12px}
+#exercise-session-detail h4{margin:0 0 8px;font-size:14px}
+.exercise-set-row{padding:8px 0;border-top:1px solid var(--edge)}
+.exercise-set-row strong{font-size:14px;font-weight:650}
+.exercise-set-row small{display:block;margin-top:3px;color:#777;font-size:12px}
+.exercise-set-row p{margin-top:4px;color:#666;font-size:13px;white-space:pre-wrap}
+#exercise-session-detail .session-note{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge);color:#666;font-size:13px;white-space:pre-wrap}
+#exercise-history-list{display:grid;gap:6px;margin-top:12px}
+.exercise-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:9px 11px;border:1px solid transparent;border-radius:11px;background:var(--canvas);text-align:left}
+.exercise-history-row[aria-pressed=true]{border-color:#777;background:#f0f0f0}
+.exercise-history-row strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.exercise-history-row small{color:#777;font-size:12px;text-align:right}
+#exercise-history-list .history-empty{padding:18px 0;color:#777;font-size:14px;text-align:center}
+@media(max-width:420px){.exercise-metrics{gap:6px}.exercise-metric{padding:10px 8px}.exercise-panel{padding:12px}.exercise-history-row{align-items:flex-start;flex-direction:column;gap:2px}.exercise-history-row small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.exercise-history-row{transition:none}}
+
+
+/* Two-pane calendar for a near-square, unfolded handset or compact tablet. */
+#wide-day-panel{display:none}
+@media (min-width:740px) and (max-width:1100px) and (min-aspect-ratio:4/5){
+  .layout:has(#checkin-page:not([hidden])){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;align-items:start}
+  .layout:has(#checkin-page:not([hidden])) #coach-banner{grid-column:1/-1;margin-bottom:0}
+  .layout:has(#checkin-page:not([hidden])) #checkin-page{padding:18px;min-width:0}
+  #wide-day-panel:not([hidden]){display:block;width:100%;min-width:0;padding:18px;background:var(--surface);border:1px solid var(--edge);border-radius:20px}
+  #wide-day-panel .line{align-items:flex-start;gap:8px}
+  #wide-day-panel h2{font-size:18px}
+  #wide-day-date{display:block;font-size:13px;margin:4px 0 12px;color:#666}
+  #wide-day-panel ul{list-style:none;margin:0;padding:0}
+  #wide-day-panel li{padding:10px 0;border-top:1px solid #eee;overflow-wrap:anywhere}
+  #wide-day-note{margin-top:10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  #wide-day-empty{padding:22px 10px;background:var(--canvas);border-radius:12px;text-align:center;font-size:14px;color:#666}
+  #wide-day-edit{width:100%;min-height:44px;margin-top:12px}
+  #calendar-plan{min-height:36px;padding:4px 8px;font-size:13px}
+  .calendar-toolbar{gap:6px;flex-wrap:wrap}
+  .month-actions button{min-width:34px;padding:3px 6px}
+  .calendar button{height:47px;font-size:16px}
+  .calendar{gap:4px 2px}
+}
+
+
+.app-brand{min-width:0}
+
+#app-pull-status{position:fixed;z-index:10001;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:#222;color:#fff;font-size:13px;white-space:nowrap;box-shadow:0 3px 12px #0002;pointer-events:none}
+#app-version-label[role=button]{cursor:pointer}
+#app-version-label:not([hidden]){display:block;font-size:11px;line-height:1.3;color:#777;font-weight:400;margin-top:3px;white-space:nowrap}
+#app-login-dialog{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:24px;background:#f3f3f3;color:#151515}
+#app-login-form{width:min(100%,400px);padding:30px 22px;border:1px solid #e5e5e5;border-radius:20px;background:#fff}
+#app-login-form .login-brand{font-size:13px;letter-spacing:.12em;color:#777;margin-bottom:16px}
+#app-login-form h2{font-size:28px;margin-bottom:8px}
+#app-login-dialog h2{font-size:20px;letter-spacing:-.02em}
+#app-login-dialog p{margin:9px 0 15px;color:#666;font-size:14px;line-height:1.6}
+#app-login-dialog label{display:block;margin:6px 0;font-size:13px;color:#555}
+#app-login-password{margin-top:5px;background:#f5f5f5;border:1px solid #dedede;border-radius:10px;min-height:46px}
+#app-login-dialog .form-actions{display:flex;gap:8px;margin-top:14px}
+#app-login-dialog .form-actions button{flex:1;min-height:44px;border-radius:12px}
+#app-login-error:not(:empty){color:#9b3030;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<style>
+#coach-banner{display:block;overflow:hidden;width:100%;margin:0 0 14px;padding:3px 12px;min-height:32px;text-align:left;background:#f5f6f4;border:0;color:#44564a;font-size:.875rem}
+#coach-banner-label{display:inline-block;animation:coach-scroll 12s ease-in-out infinite alternate}
+@keyframes coach-scroll{from{transform:translateX(0)}to{transform:translateX(22px)}}
+#coach-page{background:white;border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,4vw,36px)}
+#coach-page header{display:flex;align-items:center;justify-content:space-between}
+#coach-page h2{margin:.35em 0}
+#coach-items article{padding:18px 0;border-top:1px solid var(--edge)}
+#coach-items h3{margin:0 0 6px}
+#coach-date{font-size:.84rem;color:#59635c}
+#coach-summary{margin-bottom:18px;white-space:pre-line}
+#coach-start{width:100%}
+#coach-editor{display:grid;gap:6px;padding:12px 0}
+#coach-editor button{text-align:left}
+#coach-editor[hidden],#coach-page[hidden]{display:none}
+#calendar .pending-day .mark{color:#666;background:transparent}
+@media(prefers-reduced-motion:reduce){#coach-banner-label{animation:none}}
+
+</style>
+<div id="app-pull-status" hidden role="status" aria-live="polite"></div>
+<main>
+<header>
+<div class="app-brand"><h1>力量训练</h1><small id="app-version-label" hidden></small></div>
+<nav class="tabs" aria-label="主导航">
+<button id="open-checkins" aria-pressed="true"><span aria-hidden="true">▦</span>日历</button>
+<button type="button" id="compose" aria-controls="log-page"><span aria-hidden="true">＋</span><span id="compose-label">记录训练</span></button>
+<button id="open-plans" aria-pressed="false"><span aria-hidden="true">☷</span>计划</button>
+</nav>
+<div class="header-meta">
+<div class="header-date"><button type="button" id="go-today" hidden>回到今天</button><small id="header-date"></small></div>
+<small id="sync-status" role="status" hidden><span id="sync-confirmed" hidden>云端已同步</span><button type="button" id="cloud-status" aria-haspopup="dialog" aria-controls="sync-dialog">云端未连接</button></small>
+</div>
+</header>
+<div class="layout">
+<button id="coach-banner" aria-controls="coach-page"><span id="coach-banner-label">今日训练 · 读取中</span></button>
+<section id="checkin-page" aria-labelledby="cal-title">
+<div class="line page-heading"><h2 id="cal-title">训练日历</h2><button type="button" id="calendar-plan">查看计划</button></div>
+<div class="calendar-toolbar"><div><strong id="month"></strong><p class="legend" id="count"></p></div>
+<div class="month-actions"><button id="this-month" hidden>本月</button><button id="prev" aria-label="上个月">‹</button><button id="next" aria-label="下个月">›</button></div></div>
+<div class="calendar" id="calendar"></div>
+<div id="draft-swipe" hidden>
+<button type="button" id="cancel-draft" inert>取消</button>
+<button type="button" id="resume-draft" aria-keyshortcuts="ArrowLeft" aria-controls="cancel-draft" aria-expanded="false"></button>
+</div>
+<p id="calendar-draft-status" class="muted" role="status"></p>
+</section>
+<aside id="wide-day-panel" aria-labelledby="wide-day-title" hidden>
+  <div class="line"><h2 id="wide-day-title">当天训练</h2></div>
+  <small id="wide-day-date"></small>
+  <ul id="wide-day-exercises"></ul>
+  <p id="wide-day-note" class="muted" hidden></p>
+  <p id="wide-day-empty" hidden>选择日期查看当天训练</p>
+  <button type="button" class="dark" id="wide-day-edit" hidden>记录训练</button>
+</aside>
+<section id="log-page" class="editor" aria-label="记录训练" hidden>
+<div class="line page-heading"><div class="home-list-heading"><h2>记录当天</h2><span id="home-count"></span></div><span id="home-save-state" role="status"></span></div>
+<div id="training-editor">
+<div id="coach-editor" hidden></div>
+<ul id="entries"></ul>
+<p id="empty-log">今天还没有动作记录</p>
+<details id="session-note"><summary>本次备注</summary><textarea id="note" aria-label="本次备注" rows="2" maxlength="2000" placeholder="训练感受、降重原因等"></textarea></details>
+<button type="button" class="dark" id="save">保存当天训练</button>
+<p id="draft-status" role="status"></p>
+<p id="status" class="muted" role="status"></p>
+</div>
+</section>
+</div>
+<section class="plan" id="plan-page" hidden>
+<div class="line"><h2>训练计划</h2><select id="plan" aria-label="查看计划" style="width:auto"><option value="A">A 计划</option><option value="B">B 计划</option><option value="C">C 手臂专项</option></select></div>
+<div id="plan-list" class="plan-list"></div>
+</section>
+<section id="exercise-page" aria-labelledby="exercise-title" hidden>
+  <div class="exercise-detail-nav">
+    <button type="button" id="exercise-back">‹ 返回计划</button>
+    <small>动作数据</small>
+  </div>
+  <h2 id="exercise-title"></h2>
+  <p class="exercise-subtitle">基于实际训练记录 · 不包含计划建议重量</p>
+  <div class="exercise-metrics">
+    <div class="exercise-metric"><small>最近一次最高重量</small><strong id="exercise-latest">—</strong></div>
+    <div class="exercise-metric"><small>历史最高重量</small><strong id="exercise-best">—</strong></div>
+    <div class="exercise-metric"><small>训练次数</small><strong id="exercise-count">0 次</strong></div>
+  </div>
+  <div class="exercise-panel">
+    <div class="line">
+      <div><h3>重量趋势</h3><small>每次训练取当日最高记录重量</small></div>
+      <select id="exercise-range" aria-label="重量曲线时间范围">
+        <option value="all">全部</option><option value="6">近半年</option><option value="3">近三月</option>
+      </select>
+    </div>
+    <svg id="exercise-chart" viewBox="0 0 640 260" role="img" aria-label="动作重量变化折线图"></svg>
+    <p id="exercise-chart-empty" hidden></p>
+    <div id="exercise-session-detail" aria-live="polite"></div>
+  </div>
+  <div class="exercise-panel">
+    <div class="line"><h3>历史训练记录</h3><small id="exercise-history-count"></small></div>
+    <div id="exercise-history-list"></div>
+  </div>
+</section>
+<section id="coach-page" aria-labelledby="coach-title" hidden>
+<header><div><small id="coach-date"></small><h2 id="coach-title">今日训练</h2></div></header>
+<p id="coach-summary"></p><div id="coach-items"></div><button id="coach-retry" hidden>重新读取</button>
+<button id="coach-start" class="dark" hidden>开始今天训练</button>
+</section>
+</main>
+<section id="app-login-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="app-login-title">
+<form id="app-login-form">
+<p class="login-brand">力量训练 · TRAINING LOG</p>
+<h2 id="app-login-title">连接云端</h2>
+<p>首次验证后在此 App 保持登录，训练保存后自动同步。</p>
+<label for="app-login-password">云端访问密码</label>
+<input id="app-login-password" type="password" autocomplete="current-password" placeholder="请输入云端访问密码" required>
+<p id="app-login-error" role="status"></p>
+<div class="form-actions"><button type="button" id="app-login-cancel">暂不连接</button><button type="submit" class="dark" id="app-login-submit">连接云端</button></div>
+</form>
+</section>
+<dialog id="sync-dialog" class="sheet" aria-labelledby="sync-title" aria-describedby="sync-detail">
+<div class="line"><h2 id="sync-title">云端同步</h2><button type="button" id="close-sync" autofocus>关闭</button></div>
+<p id="sync-detail" class="muted" role="status">连接云端后，可同步保存的训练记录。</p>
+<div class="sync-actions" id="sync-actions">
+<button type="button" id="cloud-connect">连接云端</button>
+<button type="button" id="cloud-sync" hidden>重试同步</button>
+</div>
+</dialog>
+<dialog id="entry-sheet" class="sheet" aria-labelledby="entry-title">
+<div id="sheet-grip" aria-hidden="true"><i></i></div>
+<div class="line"><h2 id="entry-title">记录动作</h2><button id="fold-entry" type="button" autofocus>收起</button></div>
+<div class="home-picker" id="pick-movement">
+  <div class="line"><strong>选择动作</strong><select id="quick-plan" aria-label="快捷动作计划"><option value="A">A 计划</option><option value="B">B 计划</option><option value="C">C 手臂专项</option></select></div>
+  <div id="quick-moves"></div>
+  <button type="button" id="other-move" aria-haspopup="dialog">更多动作或自定义</button>
+</div>
+<form id="exercise-form">
+<button type="button" id="movement" aria-haspopup="dialog">选择动作</button>
+<div class="form-grid">
+<div><span class="wheel-label" id="weight-label">重量（kg）</span><div class="wheel-shell"><div id="wheel" class="wheel" role="listbox" tabindex="0" aria-labelledby="weight-label"></div></div></div>
+<div><span class="wheel-label" id="reps-label">次数</span><div class="wheel-shell"><div id="reps" class="wheel" role="listbox" tabindex="0" aria-labelledby="reps-label"></div></div></div>
+<div><span class="wheel-label" id="sets-label">组数</span><div class="wheel-shell"><div id="sets" class="wheel" role="listbox" tabindex="0" aria-labelledby="sets-label"></div></div></div>
+<div><span class="wheel-label" id="rpe-label">RPE</span><div class="wheel-shell"><div id="rpe" class="wheel" role="listbox" tabindex="0" aria-labelledby="rpe-label"></div></div></div>
+</div>
+<label style="margin-top:10px">动作备注<textarea id="exercise-note" rows="2" maxlength="2000" placeholder="记录这个动作的感受或调整"></textarea></label>
+<div class="form-actions"><button type="button" id="cancel-entry">放弃填写</button><button type="submit" id="add-entry" disabled>记入当天</button></div>
+</form>
+</dialog>
+<dialog class="sheet" id="day-sheet" aria-labelledby="day-title">
+<div class="line day-header">
+  <div><h2 id="day-title">当天训练</h2><small id="day-date"></small></div>
+  <button type="button" id="close-day" autofocus>关闭</button>
+</div>
+<div id="day-summary">
+  <ul id="day-exercises"></ul>
+  <p id="day-note" class="muted" hidden></p>
+  <p id="day-empty" class="muted" hidden>当天暂无记录</p>
+  <button type="button" class="dark" id="edit-date">编辑训练</button>
+</div>
+</dialog>
+<dialog class="sheet" id="plan-sheet" aria-labelledby="sheet-title">
+<div class="line"><h2 id="sheet-title"></h2><button type="button" id="close-plan">关闭</button></div>
+<label style="margin-top:10px">计划<select id="sheet-type" style="width:auto"><option>A</option><option>B</option><option value="C">C 手臂专项</option></select></label>
+<div id="sheet-list" class="plan-list"></div>
+<form id="custom-form">
+<label>自定义动作<input id="custom-movement" required maxlength="60" placeholder="输入动作名称"></label>
+<button type="submit" class="dark">使用这个动作</button>
+</form>
+</dialog>
+<script>
+// Daily recommendations stay in the editor snapshot until an exercise is confirmed.
+let coachVersions = [];
+let publishedCoach = null;
+let activeCoach = null;
+let coachLoadError = false;
+let coachRequest = 0;
+
+function currentCoach() {
+  return (selected === today && activeCoach) || editorDrafts[today]?.coach || coachVersions.find(p=>p.date===today && p.planId===sessions[today]?.planId) || publishedCoach;
+}
+
+async function fetchCoach() {
+  const request = ++coachRequest;
+  const date = today;
+  try {
+    const res = await (typeof requestWithTimeout==='function' ? requestWithTimeout('./daily-coach.json',{cache:'no-store'},15000) : fetch('./daily-coach.json',{cache:'no-store'}));
+    if (!res.ok) throw Error('计划暂不可用');
+    const data = await res.json();
+    const plan = data.plans.filter(p => p.date === date).at(-1);
+    if (request !== coachRequest || today !== date) return;
+    coachVersions = data.plans;
+    if (!activeCoach && sessions[selected]?.planId) {
+      activeCoach = coachVersions.find(p=>p.date === selected && p.planId === sessions[selected].planId) || null;
+      renderCoachEditor();
+    }
+    publishedCoach = plan || null;
+    coachLoadError = false;
+  } catch {
+    if (request !== coachRequest) return;
+    coachLoadError = true;
+  }
+  renderCoach();
+}
+
+function renderCoach() {
+  const current = currentCoach();
+  const tomorrow = new Date(dateAt(today).getTime() + 86400000).toISOString().slice(0,10);
+  const preview = (!current || current.status === 'completed') && coachVersions.filter(p => p.date === tomorrow).at(-1);
+  const p = preview || current;
+  const ready = p?.status === 'training';
+  const title = p?.headline || (ready ? p.type+' 组训练' : p?.status === 'recovery' ? '按原安排恢复' : '训练建议');
+  const day = preview ? '明日建议' : '今日建议';
+  const fallback = coachLoadError ? '暂时无法读取，点开重试' : '等待发布';
+  $('coach-banner-label').textContent = day+'　·　'+(p ? p.headline || p.summary.split(/[。！？\\n]/)[0] || title : fallback);
+  $('coach-date').textContent = day+' · '+(p?.date || today);
+  $('coach-title').textContent = title;
+  $('coach-summary').textContent = p?.summary || fallback;
+  $('coach-items').replaceChildren();
+  for (const item of p?.items || []) {
+    const row = text('article','');
+    row.append(text('h3',item.name),text('strong',(item.suggestedWeight == null ? '重量现场确认' : weightLabel(item.suggestedWeight))+' × '+item.reps+' 次 × '+item.sets+' 组'),text('p',item.technicalNote));
+    $('coach-items').append(row);
+  }
+  $('coach-start').hidden = !ready || p.date !== today;
+  $('coach-retry').hidden = !coachLoadError;
+  $('coach-start').textContent = editorDrafts[today]?.coach || sessions[today]?.planId ? '继续记录今天训练' : '开始今天训练';
+}
+
+function startCoach() {
+  const plan = currentCoach();
+  if (!plan || plan.date !== today || plan.status !== 'training' || !choose(today)) return;
+  activeCoach ||= structuredClone(plan);
+  hasChanges = true;
+  openPage('log');
+  renderDraft();
+}
+
+function renderCoachEditor() {
+  const box = $('coach-editor');
+  box.replaceChildren();
+  box.hidden = !activeCoach;
+  if (!activeCoach) return;
+  box.append(text('strong',activeCoach.type+' 训练 · 点击动作填写实绩'));
+  for (const item of activeCoach.items) {
+    const done = draft.some(e => e.planItemId === item.id);
+    const el = button((done ? '✓ ' : '')+item.name+'　'+(item.suggestedWeight == null ? '重量自选' : weightLabel(item.suggestedWeight))+' × '+item.reps+' × '+item.sets, () => {
+      if (movement && !confirm('替换正在填写的动作？')) return;
+      resetForm();
+      applyPlan([item.name,'',item.suggestedWeight,item.reps,item.sets]);
+      openComposer(el.getBoundingClientRect());
+    });
+    box.append(el);
+  }
+}
+
+function showReceipt(date) {
+  if ($('checkin-page').hidden || month !== date.slice(0,7)) return;
+  const cell = $('calendar').querySelector('[data-date="'+date+'"] .mark');
+  if (!cell || !hasTraining(sessions[date])) return;
+  const message = date.slice(5)+' 训练签到成功';
+  $('calendar-draft-status').textContent = message;
+  const feedback = () => { if (!localEdits[date] && hasTraining(sessions[date])) $('calendar-draft-status').textContent = message; };
+  if (motionPreference.matches) { feedback(); return; }
+  cell.animate([{transform:'translateY(-14px) scale(.45)',opacity:0},{transform:'translateY(2px) scale(1.35)',offset:.65},{transform:'translateY(-2px) scale(.95)',offset:.85},{transform:'scale(1)'}],{duration:520}).finished.then(feedback,feedback);
+}
+
+function matchesSavedRecord(record,saved) {
+  if (!saved || (saved.note || '') !== (record.note || '') ||
+      record.planId && saved.planId !== record.planId ||
+      saved.exercises?.length !== record.exercises.length) return false;
+  return record.exercises.every((entry,i) => {
+    const actual = saved.exercises[i];
+    return ['name','weight','sets','reps','rpe','note','planId','planItemId','suggestedWeight']
+      .every(key => !(key in entry) || (entry[key] ?? null) === (actual[key] ?? null));
+  });
+}
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const plans = {
+  A: [['深蹲','3 × 8',47.5,8,3],['卧推','3 × 8',42.5,8,3],['杠铃划船','3 × 10',30,10,3],['山羊挺身','2 × 12 · 自重',0,12,2]],
+  B: [['硬拉','3 × 6–8',null,6,3],['实力举','4 × 8',null,8,4],['分腿蹲','3 × 每侧 8–10',null,8,3],['高位下拉','3 × 8–10',null,8,3]],
+  C: [['哑铃二头弯举','3 × 10–12 · 单手8kg，后两组6kg',8,12,3],['绳索下压','3 × 12 · RPE 6–7',5,12,3]]
+};
+const days = ['日','一','二','三','四','五','六'];
+const key = 'strength-log-v2';
+const publicCacheKey = 'strength-log-public-cache';
+const editsKey = 'strength-log-web-edits';
+const legacyQueueKey = 'strength-log-github-pending';
+const workerApi = 'https://butusun-training-api.sunburgerbo.workers.dev';
+const workerPasswordKey = 'strength-log-cloud-password-session';
+const persistentPasswordKey = 'strength-log-cloud-password';
+const appLoginConfirmedKey = 'strength-log-app-login-confirmed-v2';
+const appVersionQuery=new URLSearchParams(location.search).get('appVersion')||'';
+const appVersion=/^\d+\.\d+\.\d+$/.test(appVersionQuery)?appVersionQuery:'';
+let cloudPassword = '';
+try {
+  cloudPassword = localStorage.getItem(persistentPasswordKey) || sessionStorage.getItem(workerPasswordKey) || '';
+  if (cloudPassword) localStorage.setItem(persistentPasswordKey,cloudPassword);
+} catch {
+  try { cloudPassword = sessionStorage.getItem(workerPasswordKey) || ''; } catch {}
+}
+// Older app installs may have an unverified cached password. Ask once without deleting training data.
+if(appVersion){
+  let confirmed=false;
+  try { confirmed=localStorage.getItem(appLoginConfirmedKey)==='1'; } catch {}
+  if(!confirmed) cloudPassword='';
+}
+const draftKey = 'strength-log-editor-drafts-v1';
+let editorDrafts = {};
+let draftsReady = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(draftKey) || '{}');
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) editorDrafts = saved;
+} catch {}
+let cloudBusy = false;
+let cloudSyncPromise = null;
+const chinaDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+const dateAt = iso => new Date(iso + 'T00:00:00Z');
+let today = chinaDate.format(new Date());
+let selected = today;
+let month = selected.slice(0,7);
+let calendarDate = selected;
+let movement = '';
+let sessions = {};
+let localEdits = {};
+let needsMigration = false;
+let draft = [];
+let hasChanges = false;
+let editing = -1;
+try {
+  const cached = localStorage.getItem(publicCacheKey);
+  needsMigration = cached === null;
+  sessions = JSON.parse(cached ?? localStorage.getItem(key) ?? '{}');
+  localEdits = JSON.parse(localStorage.getItem(editsKey) || '{}');
+  if (needsMigration) {
+    const queue = JSON.parse(localStorage.getItem(legacyQueueKey) || '{}');
+    for (const [date, entry] of Object.entries(queue)) {
+      if (entry?.record && !Object.hasOwn(localEdits,date)) localEdits[date] = entry.record;
+    }
+  }
+  sessions = {...sessions,...localEdits};
+} 
+catch { $('status').textContent = '无法读取浏览器记录。'; }
+function text(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+function weightLabel(value) { return value === 0 ? '自重' : value + ' kg'; }
+function exerciseRow({name,weight,reps,sets,rpe,note}) {
+  const row = text('li','');
+  const meta = text('p',weightLabel(weight) + ' × ' + reps + ' 次 × ' + sets + ' 组' +
+    (rpe == null ? '' : ' · RPE ' + rpe));
+  meta.className = 'entry-meta';
+  row.append(text('strong',name),meta);
+  if (note) {
+    const remark = text('p',note);
+    remark.className = 'entry-note';
+    row.append(remark);
+  }
+  return row;
+}
+function hasTraining(record) {
+  return Boolean(record?.exercises?.length || (record?.type === 'recovery' && record.note));
+}
+function renderCalendar() {
+  renderHomeState();
+  const [year, number] = month.split('-').map(Number);
+  $('month').textContent = year + ' 年 ' + number + ' 月';
+  $('this-month').hidden = month === today.slice(0,7);
+  if (!$('checkin-page').hidden) {
+    if(Object.keys(localEdits).length) $('calendar-draft-status').textContent = Object.keys(localEdits).sort().at(-1)+' 本机已保存 · 待同步';
+    else if($('calendar-draft-status').textContent.includes('待同步') || $('calendar-draft-status').textContent.includes('训练签到成功') && !hasTraining(sessions[calendarDate])) $('calendar-draft-status').textContent='';
+  }
+  const count = Object.values(sessions).filter(record =>
+    !Object.hasOwn(localEdits,record.date) && record.date.startsWith(month + '-') && hasTraining(record)
+  ).length;
+  $('count').replaceChildren(
+    month === today.slice(0,7) ? '本月打卡' : '当月打卡',
+    text('strong',String(count)), '次'
+  );
+  const grid = $('calendar');
+  grid.replaceChildren(...['一','二','三','四','五','六','日'].map(day => text('small',day)));
+  const offset = (dateAt(month + '-01').getUTCDay() + 6) % 7;
+  for (let i = 0; i < offset; i++) grid.append(text('span',''));
+  const total = new Date(Date.UTC(year, number, 0)).getUTCDate();
+  for (let day = 1; day <= total; day++) {
+    const iso = month + '-' + String(day).padStart(2,'0');
+    const pending = Object.hasOwn(localEdits,iso);
+    const marker = hasTraining(sessions[iso]) ? (pending ? '·' : '✓') : '';
+    const swimDay = iso === '2026-11-26';
+    const button = text('button',String(day));
+    button.dataset.date = iso;
+    if (wideDayMedia.matches) button.setAttribute('aria-controls','wide-day-panel');
+    else button.setAttribute('aria-haspopup','dialog');
+    if (marker) button.classList.add(pending ? 'pending-day' : 'done');
+    if (iso === calendarDate) button.setAttribute('data-selected','');
+    if (iso === today) button.setAttribute('aria-current','date');
+    button.setAttribute('aria-label',iso + (swimDay ? ' 游泳日' : '') + (marker ? (pending ? ' 本机已保存，待同步' : ' 已打卡') : ''));
+    const mark = text('span',marker);
+    mark.className = 'mark';
+    if (swimDay) {
+      button.classList.add('swim-day');
+      const swimMark = text('span','🏊');
+      swimMark.setAttribute('aria-hidden','true');
+      mark.prepend(swimMark);
+    }
+    button.append(mark);
+    button.onclick = () => openDay(iso);
+    grid.append(button);
+  }
+  if (!$('coach-page').hidden) renderCoach();
+  if (daySheet.open) renderDaySummary();
+  renderWideDay();
+  if (!$('plan-page').hidden) renderPlan();
+}
+let wheelDraftTimer;
+function scheduleWheelDraft() {
+  clearTimeout(wheelDraftTimer);
+  wheelDraftTimer = setTimeout(persistEditorDraft,180);
+}
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const wideDayMedia = matchMedia('(min-width:740px) and (max-width:1100px) and (min-aspect-ratio:4/5)');
+function createWheel(id, values, format = String) {
+  const wheel = $(id);
+  const rowHeight = 40;
+  let index = 0;
+  function select(next) {
+    wheel.children[index].setAttribute('aria-selected','false');
+    index = Math.max(0, Math.min(values.length - 1, next));
+    wheel.children[index].setAttribute('aria-selected','true');
+    wheel.setAttribute('aria-activedescendant',wheel.children[index].id);
+    if (draftsReady && movement) scheduleWheelDraft();
+  }
+  function align(smooth = false) {
+    wheel.scrollTo({top:index * rowHeight,behavior:smooth && !motionPreference.matches ? 'smooth' : 'instant'});
+  }
+  function set(value) {
+    const next = values.indexOf(value);
+    if (next < 0) return;
+    select(next);
+    align();
+  }
+  const options = values.map((value, position) => {
+    const item = text('div',format(value));
+    item.id = id + '-option-' + position;
+    item.setAttribute('role','option');
+    item.setAttribute('aria-selected','false');
+    item.onclick = () => {
+      select(position);
+      align(true);
+    };
+    return item;
+  });
+  wheel.append(...options);
+  wheel.addEventListener('scroll', () => {
+    if (wheel.clientHeight) select(Math.round(wheel.scrollTop / rowHeight));
+  },{passive:true});
+  wheel.addEventListener('keydown',event => {
+    const step = {ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[event.key];
+    if (step === undefined && !['Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    select({Home:0,End:values.length - 1}[event.key] ?? index + step);
+    align();
+  });
+  return {set, align, value:() => values[index]};
+}
+const weights = Array.from({length:401},(_,index)=>index * 1.25);
+const weightWheel = createWheel('wheel',weights,weightLabel);
+const repsWheel = createWheel('reps',Array.from({length:999},(_,index)=>index + 1));
+const setsWheel = createWheel('sets',Array.from({length:99},(_,index)=>index + 1));
+const rpeWheel = createWheel('rpe',[null,...Array.from({length:19},(_,index)=>1 + index / 2)],
+  value => value === null ? '选填' : String(value));
+function setWeight(weight) {
+  const index = Math.max(0,Math.min(weights.length - 1,Math.round(weight / 1.25)));
+  weightWheel.set(weights[index]);
+}
+function setMovement(name) {
+  movement = name;
+  $('pick-movement').hidden = Boolean(name);
+  $('exercise-form').hidden = !name;
+  if (name) {
+    for (const wheel of wheels) wheel.align();
+    $('status').textContent = '';
+  }
+  renderHomeState();
+  $('movement').textContent = name || '选择动作';
+  $('add-entry').disabled = !name;
+}
+const entrySheet = $('entry-sheet');
+const compose = $('compose');
+let closingEntry = false;
+function openComposer(origin) {
+  if (entrySheet.open) return;
+  const start = origin || compose.getBoundingClientRect();
+  entrySheet.showModal();
+  entrySheet.scrollTop = 0;
+  wheels.forEach(wheel => wheel.align());
+  if (!motionPreference.matches && start.width) {
+    const end = entrySheet.getBoundingClientRect();
+    const dx = start.left + start.width / 2 - end.left - end.width / 2;
+    const dy = start.top + start.height / 2 - end.top - end.height / 2;
+    entrySheet.animate([
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.62,.24)',opacity:.35},
+      {transform:'none',opacity:1}
+    ],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+}
+function foldComposer(offset = 0) {
+  if (closingEntry || !entrySheet.open) return;
+  closingEntry = true;
+  const finish = () => {
+    entrySheet.close();
+    entrySheet.style.transform = '';
+    closingEntry = false;
+    compose.focus({preventScroll:true});
+  };
+  if (motionPreference.matches) return finish();
+  entrySheet.animate([
+    {transform:'translateY('+offset+'px)'},
+    {transform:'translateY('+Math.max(offset+36,66)+'px) scale(.94)',opacity:0}
+  ],{duration:170,easing:'ease-in',fill:'backwards'}).finished.then(finish,finish);
+}
+compose.onclick = () => {
+  if ($('log-page').hidden) openPage('log');
+  else openComposer();
+};
+$('fold-entry').onclick = () => foldComposer();
+entrySheet.addEventListener('cancel',event => {
+  event.preventDefault();
+  foldComposer();
+});
+entrySheet.addEventListener('click',event => {
+  if (event.target !== entrySheet) return;
+  const r = entrySheet.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) foldComposer();
+});
+const grip = $('sheet-grip');
+let dragStart = null;
+grip.onpointerdown = event => {
+  if (closingEntry || !event.isPrimary) return;
+  grip.setPointerCapture(event.pointerId);
+  dragStart = event.clientY;
+};
+grip.onpointermove = event => {
+  if (dragStart !== null) entrySheet.style.transform = 'translateY('+Math.max(0,event.clientY-dragStart)+'px)';
+};
+grip.onpointerup = event => {
+  if (dragStart === null) return;
+  const offset = Math.max(0,event.clientY-dragStart);
+  dragStart = null;
+  if (offset >= 48) foldComposer(offset);
+  else entrySheet.style.transform = '';
+};
+grip.onpointercancel = () => { dragStart = null; entrySheet.style.transform = ''; };
+function animateArrival(source,target) {
+  if (motionPreference.matches) return;
+  const end = target.getBoundingClientRect();
+  const flight = text('div',target.querySelector('.entry-meta').textContent);
+  flight.className = 'entry-flight';
+  flight.setAttribute('aria-hidden','true');
+  const dx = source.left + source.width/2 - end.left - end.width/2;
+  const dy = source.top + source.height/2 - end.top - end.height/2;
+  Object.assign(flight.style,{left:end.left+'px',top:end.top+'px',width:end.width+'px',height:end.height+'px'});
+  document.body.append(flight);
+  flight.animate([
+    {transform:'translate('+dx+'px,'+dy+'px) scale(.6,.8)',opacity:.95},
+    {transform:'none',opacity:0}
+  ],{duration:390,easing:'cubic-bezier(.22,.8,.24,1)'}).finished.then(()=>flight.remove(),()=>flight.remove());
+  target.animate([{opacity:.3},{opacity:1}],{duration:390});
+}
+function groupEntries() {
+  const grouped = new Map();
+  for (const [index,item] of draft.entries()) {
+    if (!grouped.has(item.name)) grouped.set(item.name,[]);
+    grouped.get(item.name).push(index);
+  }
+  return [...grouped.values()];
+}
+function renderHomeState() {
+  const count = new Set(draft.map(item => item.name)).size;
+  $('home-count').textContent = count ? count + ' 个动作 · ' + draft.reduce((n,item)=>n+Number(item.sets),0) + ' 组' : '';
+  $('empty-log').hidden = Boolean(count);
+  $('empty-log').textContent = selected === today ? '今天还没有动作记录' : '当天还没有动作记录';
+  $('entry-title').textContent = editing < 0 ? '记录动作' : '编辑记录';
+  let state = '';
+  if (hasChanges || movement) state = '未保存';
+  else if (Object.hasOwn(localEdits,selected)) state = '本机已保存 · 待同步';
+  else if (hasTraining(sessions[selected]) || sessions[selected]?.note) state = '已保存';
+  $('home-save-state').textContent = state;
+  if (!$('save').disabled) $('save').textContent = movement ? '继续填写后保存' : '保存当天训练';
+}
+function button(label,onClick,description) {
+  const el = text('button',label);
+  el.type = 'button';
+  el.onclick = onClick;
+  if (description) el.setAttribute('aria-label',description);
+  return el;
+}
+function fillEntry(index,append,trigger) {
+  if (movement && !(editing === index && !append) && !confirm('替换尚未记入的动作？')) return;
+  if (!(movement && editing === index && !append)) {
+    const item = draft[index];
+    editing = append ? -1 : index;
+    setMovement(item.name);
+    setWeight(item.weight);
+    repsWheel.set(item.reps);
+    setsWheel.set(append ? 1 : item.sets);
+    rpeWheel.set(item.rpe == null || append ? null : Number(item.rpe));
+    $('exercise-note').value = append ? '' : item.note || '';
+    $('add-entry').textContent = append ? '记入当天' : '更新记录';
+  }
+  openComposer(trigger.getBoundingClientRect());
+}
+function reorder(indices) {
+  const reordered = indices.map(index => draft[index]);
+  editing = indices.indexOf(editing);
+  draft = reordered;
+  hasChanges = true;
+  renderDraft();
+  persistEditorDraft();
+}
+function shiftGroup(groups,from,to) {
+  const ordered = groups.slice();
+  ordered.splice(to,0,...ordered.splice(from,1));
+  reorder(ordered.flat());
+}
+function shiftRow(indices,from,to) {
+  const ordered = indices.slice();
+  ordered.splice(to,0,...ordered.splice(from,1));
+  const order = draft.map((_,index)=>index);
+  indices.forEach((index,position) => { order[index] = ordered[position]; });
+  reorder(order);
+}
+function bindWorkoutGesture(surface,item,items,position,moveItem,swipe) {
+  let gesture = null;
+  let holdTimer;
+  let dropTarget;
+  let frame;
+  const latestTarget = () => items().find(node => node.contains(document.elementFromPoint(gesture.x,gesture.y)));
+  function highlight(target) {
+    if (target === dropTarget) return;
+    dropTarget?.classList.remove('workout-drop-target');
+    dropTarget = target === item ? undefined : target;
+    dropTarget?.classList.add('workout-drop-target');
+  }
+  function trackDrag() {
+    if (!surface.isConnected) { finish(); return; }
+    const top = 56;
+    const bottom = window.innerHeight - 110;
+    if (Math.abs(gesture.y - gesture.startY) > 10) {
+      if (gesture.y < top) window.scrollBy(0,-8);
+      else if (gesture.y > bottom) window.scrollBy(0,8);
+    }
+    highlight(latestTarget());
+    frame = requestAnimationFrame(trackDrag);
+  }
+  function start(id,x,y) {
+    if (gesture) return;
+    gesture = {id,x,y,startX:x,startY:y,mode:''};
+    if (items().length < 2) return;
+    holdTimer = setTimeout(() => {
+      if (!surface.isConnected) { finish(); return; }
+      gesture.mode = 'drag';
+      swipe?.(false);
+      item.classList.add('workout-dragging');
+      trackDrag();
+    },420);
+  }
+  function update(x,y) {
+    gesture.x = x;
+    gesture.y = y;
+    const dx = Math.abs(x - gesture.startX);
+    const dy = Math.abs(y - gesture.startY);
+    if (!gesture.mode && Math.max(dx,dy) > 10) {
+      clearTimeout(holdTimer);
+      gesture.mode = swipe && dx > dy * 1.35 ? 'swipe' : 'scroll';
+    }
+    return gesture.mode === 'drag' || gesture.mode === 'swipe';
+  }
+  function finish(event) {
+    clearTimeout(holdTimer);
+    cancelAnimationFrame(frame);
+    const target = event && gesture?.mode === 'drag' ? latestTarget() : null;
+    const dx = gesture ? gesture.x - gesture.startX : 0;
+    const didSwipe = event && gesture?.mode === 'swipe' && Math.abs(dx) >= 40;
+    gesture = null;
+    item.classList.remove('workout-dragging');
+    highlight(undefined);
+    if (target && target !== item) moveItem(items().indexOf(target));
+    if (didSwipe) swipe(dx < 0);
+  }
+  surface.addEventListener('touchstart',event => {
+    if (event.target.closest('button') || event.touches.length !== 1) { finish(); return; }
+    const [touch] = event.changedTouches;
+    start(touch.identifier,touch.clientX,touch.clientY);
+  },{passive:true});
+  for (const type of ['touchmove','touchend']) {
+    surface.addEventListener(type,event => {
+      const touch = Array.from(event.changedTouches).find(point => point.identifier === gesture?.id);
+      if (!touch) return;
+      if (update(touch.clientX,touch.clientY) && event.cancelable) event.preventDefault();
+      if (type === 'touchend') finish(event);
+    },{passive:false});
+  }
+  surface.addEventListener('touchcancel',() => finish());
+  surface.addEventListener('pointerdown',event => {
+    if (event.pointerType === 'touch' || event.button !== 0 || event.target.closest('button')) return;
+    start(event.pointerId,event.clientX,event.clientY);
+    surface.setPointerCapture(event.pointerId);
+  });
+  surface.addEventListener('pointermove',event => {
+    if (event.pointerType !== 'touch' && gesture?.id === event.pointerId) update(event.clientX,event.clientY);
+  });
+  surface.addEventListener('pointerup',event => {
+    if (event.pointerType === 'touch' || gesture?.id !== event.pointerId) return;
+    update(event.clientX,event.clientY);
+    finish(event);
+  });
+  surface.addEventListener('lostpointercapture',event => {
+    if (event.pointerType !== 'touch') finish();
+  });
+  surface.oncontextmenu = event => {
+    if (!event.target.closest('button')) event.preventDefault();
+  };
+  surface.tabIndex = 0;
+  surface.setAttribute('aria-keyshortcuts',swipe ? 'ArrowLeft ArrowRight Alt+ArrowUp Alt+ArrowDown' : 'Alt+ArrowUp Alt+ArrowDown');
+  surface.addEventListener('keydown',event => {
+    if (event.target !== surface || !event.altKey) return;
+    const offset = {ArrowUp:-1,ArrowDown:1}[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    const to = position + offset;
+    if (to < 0 || to >= items().length) return;
+    moveItem(to,true);
+  });
+}
+function renderDraft() {
+  renderCoachEditor();
+  renderHomeState();
+  const groups = groupEntries();
+  $('entries').replaceChildren(...groups.map((indices,groupIndex) => {
+    const item = draft[indices[0]];
+    const card = text('li','');
+    card.className = 'exercise-card';
+    const head = text('div','');
+    head.className = 'line';
+    const label = text('div','');
+    const total = indices.reduce((sum,i)=>sum+Number(draft[i].sets),0);
+    label.append(text('h4',item.name),text('small','共 '+total+' 组'));
+    const again = button('＋ 记一组',event=>fillEntry(indices.at(-1),true,event.currentTarget),'继续记录'+item.name);
+    const tools = text('div','');
+    tools.className = 'group-tools';
+    tools.append(again);
+    head.append(label,tools);
+    card.append(head);
+    const cards = () => Array.from($('entries').children);
+    bindWorkoutGesture(head,card,cards,groupIndex,(to,focus) => {
+      shiftGroup(groups,groupIndex,to);
+      if (focus) cards()[to].querySelector('.line').focus();
+    });
+    for (const [position,index] of indices.entries()) {
+      const entry = draft[index];
+      const row = text('div','');
+      row.className = 'work-row';
+      row.dataset.entry = index;
+      const surface = text('div','');
+      surface.className = 'row-surface';
+      const meta = text('p',weightLabel(entry.weight)+' × '+entry.reps+' 次 × '+entry.sets+' 组'+
+        (entry.rpe == null ? '' : ' · RPE '+entry.rpe));
+      meta.className = 'entry-meta';
+      surface.append(meta);
+      if (entry.note) {
+        const note = text('p',entry.note);
+        note.className = 'entry-note';
+        surface.append(note);
+      }
+      const actions = text('div','');
+      actions.className = 'row-controls';
+      actions.id = 'entry-actions-' + index;
+      actions.inert = true;
+      surface.setAttribute('aria-controls',actions.id);
+      surface.setAttribute('aria-expanded','false');
+      function reveal(show) {
+        if (show) {
+          $('entries').querySelectorAll('.work-row[data-revealed]').forEach(other => {
+            if (other === row) return;
+            other.removeAttribute('data-revealed');
+            other.querySelector('.row-controls').inert = true;
+            other.querySelector('.row-surface').setAttribute('aria-expanded','false');
+          });
+        }
+        row.toggleAttribute('data-revealed',show);
+        actions.inert = !show;
+        surface.setAttribute('aria-expanded',String(show));
+      }
+      const edit = button('编辑',event=>{
+        fillEntry(index,false,event.currentTarget);
+        if (entrySheet.open) reveal(false);
+      },'编辑'+item.name+'第'+(position+1)+'条记录');
+      const remove = button('删除',()=>{
+        if (!confirm('删除「'+item.name+'」的这条记录？')) return;
+        draft.splice(index,1);
+        if (editing === index) resetForm();
+        else if (editing > index) editing--;
+        hasChanges = Boolean(draft.length || sessions[selected]?.exercises?.length || $('note').value.trim() || sessions[selected]?.note || activeCoach);
+        renderDraft();
+        persistEditorDraft();
+      },'删除'+item.name+'第'+(position+1)+'条记录');
+      remove.className = 'remove';
+      actions.append(edit,remove);
+      row.append(actions,surface);
+      const rows = () => Array.from(card.querySelectorAll('.work-row'));
+      bindWorkoutGesture(surface,row,rows,position,(to,focus) => {
+        shiftRow(indices,position,to);
+        if (focus) cards()[groupIndex].querySelectorAll('.row-surface')[to].focus();
+      },reveal);
+      row.addEventListener('keydown',event => {
+        if (event.altKey) return;
+        if (event.key === 'ArrowLeft' && event.target === surface) {
+          event.preventDefault();
+          reveal(true);
+          edit.focus();
+        } else if (event.key === 'Escape' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          reveal(false);
+          surface.focus();
+        }
+      });
+      card.append(row);
+    }
+    return card;
+  }));
+}
+
+function resetForm() {
+  editing = -1;
+  $('exercise-form').reset();
+  setMovement('');
+  $('add-entry').textContent = '记入当天';
+  setWeight(0);
+  repsWheel.set(8);
+  setsWheel.set(3);
+  rpeWheel.set(null);
+}
+function editorDirty() {
+  return Boolean(hasChanges || movement || $('exercise-note').value);
+}
+function choose(iso, moveMonth = true) {
+  if (!persistEditorDraft()) return false;
+  loadEditorDate(iso, moveMonth);
+  return true;
+}
+function loadEditorDate(iso, moveMonth = false) {
+  selected = iso;
+  if (moveMonth) {
+    month = iso.slice(0,7);
+    calendarDate = iso;
+  }
+  const record = sessions[iso];
+  activeCoach = coachVersions.find(p => p.date === iso && p.planId === record?.planId) || null;
+  draft = (record?.exercises || []).slice();
+  $('note').value = record?.note || '';
+  $('session-note').open = Boolean($('note').value);
+  hasChanges = false;
+  $('status').textContent = '';
+  renderHeaderDate();
+  resetForm();
+  restoreEditorDraft(iso);
+  renderDraft();
+  renderCalendar();
+}
+function renderHeaderDate() {
+  const logIsOpen = !$('log-page').hidden;
+  const date = logIsOpen ? selected : today;
+  $('go-today').hidden = !logIsOpen || selected === today;
+  $('header-date').textContent = date + ' 周' + days[dateAt(date).getUTCDay()];
+}
+function applyPlan([name,,weight,reps,sets]) {
+  setMovement(name);
+  repsWheel.set(reps);
+  setsWheel.set(sets);
+  setWeight(weight ?? 0);
+}
+function previousExercise(name) {
+  let latest = null;
+  for (const record of Object.values(sessions)) {
+    if (record.date > today || (latest && record.date <= latest.date)) continue;
+    const items = record.exercises.filter(item => item.name === name);
+    if (items.length) latest = {date:record.date,items};
+  }
+  return latest;
+}
+function planItems(type, onPick, showHistory = false) {
+  return plans[type].map((entry,index) => {
+    const [name,scheme] = entry;
+    const row = text(onPick ? 'button' : 'div','');
+    row.className = onPick ? 'plan-item' : 'plan-preview';
+    const icon = text('span','');
+    icon.className = 'illustration';
+    icon.setAttribute('aria-hidden','true');
+    if (type === 'C') {
+      icon.style.backgroundImage = 'none';
+      icon.style.display = 'grid';
+      icon.style.placeItems = 'center';
+      icon.textContent = '💪';
+    } else {
+      icon.style.backgroundPosition = (index*100/3) + '% ' + (type === 'A' ? 0 : 100) + '%';
+    }
+    const label = text('span',name);
+    label.append(text('small','计划 ' + scheme));
+    if (showHistory) {
+      const last = previousExercise(name);
+      if (last) {
+        const weights = [...new Set(last.items.map(item => weightLabel(item.weight)))];
+        const history = text('small','上次 ' + last.date.slice(5).replace('-','/') + ' · ' + weights.join(' / '));
+        history.className = 'last-performance';
+        label.append(history);
+      }
+    }
+    row.append(icon,label);
+    if (onPick) {
+      row.type = 'button';
+      row.onclick = () => onPick(entry);
+    }
+    return row;
+  });
+}
+function renderQuickMoves() {
+  $('quick-plan').value = $('plan').value;
+  $('quick-moves').replaceChildren(...plans[$('plan').value].map(entry => {
+    const button = text('button',entry[0]);
+    button.append(text('small',entry[1]));
+    button.type = 'button';
+    button.onclick = () => {
+      applyPlan(entry);
+      $('movement').focus({preventScroll:true});
+    };
+    return button;
+  }));
+}
+$('quick-plan').onchange = () => {
+  $('plan').value = $('quick-plan').value;
+  renderPlan();
+};
+function renderPlan() {
+  renderQuickMoves();
+  $('plan-list').replaceChildren(...planItems($('plan').value,entry => {
+    openExerciseDetail(entry[0]);
+  },true));
+}
+let activeExercise = '';
+let selectedExerciseDate = '';
+function exerciseRecords(name) {
+  return Object.values(sessions).filter(record =>
+    record && /^\d{4}-\d{2}-\d{2}$/.test(record.date) &&
+    record.date <= today && Array.isArray(record.exercises)
+  ).map(record => {
+    const items = record.exercises.filter(item => item?.name === name);
+    if (!items.length) return null;
+    const weights = items.map(item => item.weight).filter(weight =>
+      typeof weight === 'number' && Number.isFinite(weight) && weight >= 0
+    );
+    const loaded = weights.filter(weight => weight > 0);
+    const loadedPeak = loaded.length ? Math.max(...loaded) : null;
+    return {
+      date:record.date, items, note:record.note || '',
+      peak:loadedPeak ?? (weights.includes(0) ? 0 : null),
+      loadedPeak
+    };
+  }).filter(Boolean).sort((a,b) => a.date.localeCompare(b.date));
+}
+function exerciseWeightLabel(weight) {
+  if (weight == null) return '未记录重量';
+  return weight === 0 ? '自重' : weightLabel(weight);
+}
+function exerciseRecordSummary(record) {
+  if (record.loadedPeak != null) return '最高 ' + weightLabel(record.loadedPeak) + ' · ' + record.items.length + ' 条记录';
+  return (record.peak === 0 ? '自重' : '重量未记录') + ' · ' + record.items.length + ' 条记录';
+}
+function svgNode(tag, attributes = {}) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [name,value] of Object.entries(attributes)) node.setAttribute(name,String(value));
+  return node;
+}
+function selectExerciseRecord(date, records) {
+  selectedExerciseDate = date;
+  renderExerciseSelection(records);
+  $('exercise-chart').querySelectorAll('.chart-point').forEach(point => {
+    point.setAttribute('aria-pressed',String(point.dataset.date === date));
+  });
+}
+function renderExerciseSelection(records) {
+  const record = records.find(item => item.date === selectedExerciseDate) || records.at(-1);
+  const detail = $('exercise-session-detail');
+  const list = $('exercise-history-list');
+  if (!record) {
+    detail.replaceChildren(text('p','暂无该动作的训练记录。'));
+    list.replaceChildren(text('p','还没有历史训练数据。'));
+    list.firstElementChild.className = 'history-empty';
+    return;
+  }
+  selectedExerciseDate = record.date;
+  const heading = text('h4',record.date + ' · ' + exerciseRecordSummary(record));
+  detail.replaceChildren(heading);
+  for (const item of record.items) {
+    const row = text('div','');
+    row.className = 'exercise-set-row';
+    const title = text('strong',exerciseWeightLabel(item.weight) + ' × ' +
+      (item.reps ?? '—') + ' 次 × ' + (item.sets ?? '—') + ' 组');
+    row.append(title);
+    if (item.rpe != null) row.append(text('small','RPE ' + item.rpe));
+    if (item.note) row.append(text('p',item.note));
+    detail.append(row);
+  }
+  if (record.note) {
+    const note = text('p',record.note);
+    note.className = 'session-note';
+    detail.append(note);
+  }
+  list.replaceChildren(...records.slice().reverse().map(item => {
+    const button = text('button','');
+    button.type = 'button';
+    button.className = 'exercise-history-row';
+    button.setAttribute('aria-pressed',String(item.date === selectedExerciseDate));
+    button.append(text('strong',item.date),text('small',exerciseRecordSummary(item)));
+    button.onclick = () => selectExerciseRecord(item.date,records);
+    return button;
+  }));
+}
+function renderExerciseChart(records) {
+  const chart = $('exercise-chart');
+  const empty = $('exercise-chart-empty');
+  chart.replaceChildren();
+  const range = $('exercise-range').value;
+  let filtered = records;
+  if (range !== 'all') {
+    const [year,month,day] = today.split('-').map(Number);
+    const cutoff = new Date(Date.UTC(year,month - 1 - Number(range),day)).toISOString().slice(0,10);
+    filtered = records.filter(record => record.date >= cutoff);
+  }
+  const points = filtered.filter(record => record.loadedPeak != null);
+  if (!points.length) {
+    empty.hidden = false;
+    empty.textContent = records.some(record => record.loadedPeak != null)
+      ? '所选时间范围内暂无负重记录，可切换为“全部”查看历史曲线。'
+      : records.some(record => record.peak === 0)
+        ? '目前只有自重或未记录负重的数据，暂无外部负重曲线。历史训练记录仍保留在下方。'
+        : '目前还没有可绘制的负重数据。历史训练记录仍保留在下方。';
+    return;
+  }
+  empty.hidden = true;
+  const width = 640, height = 260, left = 48, right = 18, top = 18, bottom = 38;
+  const values = points.map(point => point.loadedPeak);
+  let min = Math.max(0,Math.floor(Math.min(...values) / 5) * 5 - 5);
+  let max = Math.ceil(Math.max(...values) / 5) * 5 + 5;
+  if (max <= min) max = min + 10;
+  const xAt = index => points.length === 1 ? (left + width - right) / 2 :
+    left + index * (width - left - right) / (points.length - 1);
+  const yAt = value => height - bottom - (value - min) * (height - top - bottom) / (max - min);
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = min + (max - min) * tick / 4;
+    const y = yAt(value);
+    chart.append(svgNode('line',{x1:left,y1:y,x2:width-right,y2:y,class:'chart-gridline'}));
+    const label = svgNode('text',{x:left-9,y:y+4,'text-anchor':'end',class:'chart-axis-label'});
+    label.textContent = String(Number(value.toFixed(1)));
+    chart.append(label);
+  }
+  const coordinates = points.map((point,index) => ({...point,x:xAt(index),y:yAt(point.loadedPeak)}));
+  if (coordinates.length > 1) {
+    chart.append(svgNode('polyline',{
+      points:coordinates.map(point => point.x + ',' + point.y).join(' '),
+      class:'chart-line'
+    }));
+  }
+  const labelIndexes = [...new Set([0,Math.floor((points.length - 1) / 2),points.length - 1])];
+  for (const index of labelIndexes) {
+    const point = coordinates[index];
+    const label = svgNode('text',{x:point.x,y:height-10,'text-anchor':'middle',class:'chart-axis-label'});
+    label.textContent = point.date.slice(5).replace('-','/');
+    chart.append(label);
+  }
+  for (const point of coordinates) {
+    const circle = svgNode('circle',{
+      cx:point.x,cy:point.y,r:point.date === selectedExerciseDate ? 7 : 5,
+      class:'chart-point','data-date':point.date,
+      'aria-label':point.date + '，' + weightLabel(point.loadedPeak),
+      'aria-pressed':String(point.date === selectedExerciseDate),
+      role:'button',tabindex:0
+    });
+    circle.addEventListener('click',() => selectExerciseRecord(point.date,records));
+    circle.addEventListener('keydown',event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectExerciseRecord(point.date,records);
+      }
+    });
+    chart.append(circle);
+  }
+}
+function renderExerciseDetail() {
+  $('exercise-title').textContent = activeExercise;
+  const records = exerciseRecords(activeExercise);
+  const latest = records.at(-1);
+  const loaded = records.map(record => record.loadedPeak).filter(weight => weight != null);
+  $('exercise-latest').textContent = latest ? exerciseWeightLabel(latest.peak) : '—';
+  $('exercise-best').textContent = loaded.length ? weightLabel(Math.max(...loaded)) :
+    (records.some(record => record.peak === 0) ? '自重' : '—');
+  $('exercise-count').textContent = records.length + ' 次';
+  $('exercise-history-count').textContent = records.length + ' 次训练';
+  if (!records.some(record => record.date === selectedExerciseDate)) selectedExerciseDate = latest?.date || '';
+  renderExerciseSelection(records);
+  renderExerciseChart(records);
+}
+function openExerciseDetail(name) {
+  activeExercise = name;
+  selectedExerciseDate = '';
+  $('exercise-range').value = 'all';
+  openPage('exercise');
+}
+$('exercise-range').onchange = () => renderExerciseChart(exerciseRecords(activeExercise));
+$('exercise-back').onclick = () => {
+  if (history.state?.trainingPage === 'exercise') history.back();
+  else openPage('plans');
+};
+const planSheet = $('plan-sheet');
+let picking = false;
+let sheetTrigger;
+function closePlan() {
+  if (planSheet.classList.contains('closing')) return;
+  if (motionPreference.matches) {
+    planSheet.close();
+    return;
+  }
+  planSheet.classList.add('closing');
+  const animation = planSheet.getAnimations().find(item => item.animationName === 'sheet-out');
+  if (animation) animation.finished.then(() => planSheet.close(), () => planSheet.close());
+  else planSheet.close();
+}
+function renderSheet() {
+  const pick = picking ? entry => {
+    if (editing < 0) applyPlan(entry);
+    else setMovement(entry[0]);
+    closePlan();
+  } : null;
+  $('sheet-list').replaceChildren(...planItems($('sheet-type').value,pick));
+}
+function openPlan(isPicking, trigger) {
+  picking = isPicking;
+  sheetTrigger = trigger;
+  $('sheet-title').textContent = picking ? '选择动作' : '训练计划';
+  $('sheet-type').value = $('plan').value;
+  $('custom-form').hidden = !picking;
+  $('custom-form').reset();
+  renderSheet();
+  planSheet.showModal();
+  $('close-plan').focus();
+}
+$('other-move').onclick = event => openPlan(true,event.currentTarget);
+$('cancel-entry').onclick = () => {
+  resetForm();
+  foldComposer();
+};
+$('movement').onclick = event => openPlan(true,event.currentTarget);
+$('calendar-plan').onclick = event => openPlan(false,event.currentTarget);
+$('sheet-type').onchange = renderSheet;
+$('close-plan').onclick = closePlan;
+planSheet.addEventListener('cancel',event => {
+  event.preventDefault();
+  closePlan();
+});
+planSheet.addEventListener('click',event => {
+  if (event.target !== planSheet) return;
+  const {left,top,right,bottom} = planSheet.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closePlan();
+});
+planSheet.addEventListener('close',() => {
+  planSheet.classList.remove('closing');
+  if (sheetTrigger === $('other-move') && movement) $('movement').focus({preventScroll:true});
+  else sheetTrigger?.focus({preventScroll:true});
+});
+$('custom-form').onsubmit = event => {
+  event.preventDefault();
+  const name = $('custom-movement').value.trim();
+  if (!name) return;
+  setMovement(name);
+  closePlan();
+};
+const daySheet = $('day-sheet');
+
+const wheels = [weightWheel,repsWheel,setsWheel,rpeWheel];
+
+
+function renderDaySummary() {
+  const record = sessions[calendarDate];
+  const exercises = record?.exercises || [];
+  $('day-exercises').replaceChildren(...exercises.map(exerciseRow));
+  $('day-note').textContent = record?.note || '';
+  $('day-note').hidden = !record?.note;
+  $('day-empty').hidden = Boolean(exercises.length || record?.note);
+  $('edit-date').hidden = calendarDate > today;
+  $('edit-date').textContent = (exercises.length || record?.note) ? '编辑训练' : '记录训练';
+}
+function renderWideDay(){
+  const panel=$('wide-day-panel');
+  panel.hidden=!wideDayMedia.matches || $('checkin-page').hidden;
+  if(panel.hidden)return;
+  const shown=calendarDate && calendarDate.startsWith(month+'-');
+  const record=shown?sessions[calendarDate]:null;
+  const exercises=record?.exercises||[];
+  $('wide-day-date').textContent=shown?calendarDate+' 周'+days[dateAt(calendarDate).getUTCDay()]:month;
+  $('wide-day-exercises').replaceChildren(...exercises.map(exerciseRow));
+  $('wide-day-note').textContent=record?.note||'';
+  $('wide-day-note').hidden=!record?.note;
+  $('wide-day-empty').hidden=Boolean(exercises.length||record?.note);
+  $('wide-day-empty').textContent=shown?'当天暂无记录':'选择日期查看当天训练';
+  $('wide-day-edit').hidden=!shown||calendarDate>today;
+  $('wide-day-edit').textContent=(exercises.length || record?.note)?'编辑训练':'记录训练';
+}
+$('wide-day-edit').onclick=()=>{
+  if($('save').disabled||!calendarDate||calendarDate>today||!choose(calendarDate))return;
+  openPage('log');
+};
+wideDayMedia.addEventListener('change',()=>renderCalendar());
+function openDay(iso) {
+  $('calendar').querySelector('[data-selected]')?.removeAttribute('data-selected');
+  $('calendar').querySelector('[data-date="' + iso + '"]').setAttribute('data-selected','');
+  calendarDate = iso;
+  if(wideDayMedia.matches){renderWideDay();return;}
+  $('day-title').textContent = '当天训练';
+  $('day-date').textContent = iso + ' 周' + days[dateAt(iso).getUTCDay()];
+  renderDaySummary();
+  daySheet.showModal();
+  daySheet.scrollTop = 0;
+}
+$('edit-date').onclick = () => {
+  if ($('save').disabled || !choose(calendarDate)) return;
+  daySheet.close();
+  openPage('log');
+};
+function closeDay() {
+  daySheet.close();
+  $('calendar').querySelector('[data-selected]')?.focus({preventScroll:true});
+}
+$('close-day').onclick = closeDay;
+daySheet.addEventListener('cancel',event => {
+  event.preventDefault();
+  closeDay();
+});
+daySheet.addEventListener('click',event => {
+  if (event.target !== daySheet) return;
+  const {left,top,right,bottom} = daySheet.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closeDay();
+});
+function moveMonth(delta) {
+  const date = dateAt(month + '-01');
+  date.setUTCMonth(date.getUTCMonth() + delta);
+  month = date.toISOString().slice(0,7);
+  renderCalendar();
+}
+$('this-month').onclick = () => {
+  month = today.slice(0,7);
+  calendarDate = today;
+  renderCalendar();
+  $('calendar').querySelector('[aria-current=date]')?.focus({preventScroll:true});
+};
+$('prev').onclick = () => moveMonth(-1);
+$('next').onclick = () => moveMonth(1);
+$('go-today').onclick = () => choose(today);
+$('plan').onchange = renderPlan;
+$('note').oninput = () => {
+  $('status').textContent = '';
+  hasChanges = true;
+  renderHomeState();
+};
+function stageExercise() {
+  const entry = {
+    name:movement,weight:weightWheel.value(),reps:repsWheel.value(),sets:setsWheel.value(),
+    rpe:rpeWheel.value(),note:$('exercise-note').value.trim()
+  };
+  const planned = activeCoach?.items.find(item => item.name === movement);
+  if (planned) Object.assign(entry,{planId:activeCoach.planId,planItemId:planned.id,suggestedWeight:planned.suggestedWeight});
+  const isNew = editing < 0;
+  if (isNew) draft.push(entry);
+  else draft[editing] = {...draft[editing],...entry};
+  hasChanges = true;
+  resetForm();
+  renderDraft();
+  $('status').textContent = entry.name + (isNew ? '已添加' : '已更新') + '，待保存。';
+}
+$('exercise-form').onsubmit = event => {
+  event.preventDefault();
+  if (!movement || !entrySheet.open || closingEntry) return;
+  const source = $('add-entry').getBoundingClientRect();
+  const index = editing < 0 ? draft.length : editing;
+  stageExercise();
+  entrySheet.close();
+  const target = $('entries').querySelector('[data-entry="' + index + '"]');
+  target.scrollIntoView({block:'nearest',behavior:'instant'});
+  animateArrival(source,target);
+  target.querySelector('.row-surface').focus({preventScroll:true});
+
+};
+function saveLocalEdit(record) {
+  const next = {...localEdits,[record.date]:record};
+  try {
+    localStorage.setItem(editsKey,JSON.stringify(next));
+  } catch {
+    $('status').textContent = '浏览器保存失败。';
+    return false;
+  }
+  localEdits = next;
+  setCloudStatus('pending','训练记录已保存在本机，等待上传。');
+  sessions = {...sessions,[record.date]:record};
+  hasChanges = false;
+  persistEditorDraft();
+  renderCalendar();
+  $('status').textContent = '已保存到此浏览器，准备上传云端。';
+  return true;
+}
+$('save').onclick = async () => {
+  if (movement) { openComposer(); return; }
+  if (!draft.length && !sessions[selected]) { $('status').textContent = '请先添加至少一个动作。'; return; }
+  if (selected > today) { $('status').textContent = '训练完成后才可保存到日历。'; return; }
+  const record = {...sessions[selected],date:selected,exercises:draft.slice(),note:$('note').value.trim()};
+  if (activeCoach) record.planId = activeCoach.planId;
+  if (!saveLocalEdit(record)) return;
+  calendarDate = record.date;
+  month = record.date.slice(0,7);
+  openPage('checkins');
+  $('calendar-draft-status').textContent = '本机已保存 · 待同步';
+  $('save').disabled = true;
+
+  $('save').textContent = '正在同步...';
+  $('status').textContent = '正在上传 GitHub...';
+  try {
+    if (!cloudPassword) {
+      await connectCloud();
+      if (!cloudPassword) {
+        $('status').textContent = '已保存在本机，连接云端后会自动补传。';
+        return;
+      }
+    }
+    const success = await syncPendingEdits();
+    if (success && !Object.hasOwn(localEdits,record.date)) {
+      $('status').textContent = editorDirty() ? '上次保存已同步，当前修改待保存。' : '✓ 已保存并同步到 GitHub';
+    } else {
+      $('status').textContent = '已保存到本机，云端同步待重试。';
+    }
+  } finally {
+    $('save').disabled = false;
+    renderHomeState();
+  }
+};
+async function requestWithTimeout(url,options,ms){
+  const controller=typeof AbortController==='function'?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),ms):null;
+  try { return await fetch(url,controller?{...options,signal:controller.signal}:options); }
+  finally { if(timer!==null)clearTimeout(timer); }
+}
+async function cloudRequest(path,options={}) {
+  const response = await requestWithTimeout(workerApi+path,{
+    ...options,
+    headers:{'Authorization':'Bearer '+cloudPassword,...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})},
+    cache:'no-store'
+  },20000);
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok) {
+    const error = new Error(payload.error||'HTTP '+response.status);
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+function mergeCloudRecords(data) {
+  if(!Array.isArray(data.sessions))throw new Error('云端数据格式错误');
+  const incoming=Object.create(null);
+  for(const record of data.sessions){
+    if(!record||!/^\d{4}-\d{2}-\d{2}$/.test(record.date)||!Array.isArray(record.exercises))throw new Error('云端记录无效');
+    incoming[record.date]=record;
+  }
+  try{localStorage.setItem(publicCacheKey,JSON.stringify(incoming))}catch{}
+  const merged = {...incoming,...localEdits};
+  const selectedChanged = JSON.stringify(merged[selected]) !== JSON.stringify(sessions[selected]);
+  sessions = merged;
+  if (selectedChanged && !editorDirty() && !$('save').disabled) loadEditorDate(selected);
+  else renderCalendar();
+}
+async function syncPendingEdits(){
+  if(!cloudPassword || (!appVersion && !navigator.onLine))return false;
+  // 等正在执行的同步完成，避免点击保存时被自动刷新跳过。
+  if(cloudSyncPromise) {
+    const previous = await cloudSyncPromise;
+    if(!Object.keys(localEdits).length)return previous;
+    if(!previous)return false;
+    return syncPendingEdits();
+  }
+  const operation=(async()=>{
+    cloudBusy=true;
+    try{
+      const remote=await cloudRequest('/api/history');
+      mergeCloudRecords(remote);
+      // 逐条写入，避免覆盖其他设备的历史记录。
+      const confirmed = [];
+      let updated = remote;
+      while(Object.keys(localEdits).length){
+        const [date,record]=Object.entries(localEdits)[0];
+        await cloudRequest('/api/session',{method:'PUT',body:JSON.stringify(record)});
+        updated=await cloudRequest('/api/history');
+        const saved = updated.sessions?.find(s=>s.date===date);
+        if(!matchesSavedRecord(record,saved)) throw Error('云端回读与本机记录不一致');
+        if(JSON.stringify(localEdits[date])===JSON.stringify(record)){
+          const remaining = {...localEdits};
+          delete remaining[date];
+          localStorage.setItem(publicCacheKey,JSON.stringify(Object.fromEntries(updated.sessions.map(s=>[s.date,s]))));
+          localStorage.setItem(editsKey,JSON.stringify(remaining));
+          localEdits = remaining;
+          confirmed.push(date);
+        }
+      }
+      mergeCloudRecords(updated);
+      for (const date of confirmed) showReceipt(date);
+      setCloudStatus('synced','云端已同步。');
+      return true;
+    }catch(e){
+      setCloudStatus('failed','同步失败，本机记录已保留：'+e.message);
+      if(appVersion && e.status===401){
+        // A server authentication rejection requires the original password again.
+        cloudPassword='';
+        try { localStorage.removeItem(appLoginConfirmedKey); } catch {}
+        showAppLogin();
+      }
+      return false;
+    }finally{cloudBusy=false}
+  })();
+  cloudSyncPromise=operation;
+  try{return await operation}
+  finally{if(cloudSyncPromise===operation)cloudSyncPromise=null}
+}
+async function connectCloud(suppliedPassword){
+  if(cloudBusy)return false;
+  if(appVersion&&typeof suppliedPassword!=='string'){showAppLogin();return false;}
+  const password=typeof suppliedPassword==='string'?suppliedPassword:prompt('请输入云端密码，验证后会在此浏览器保持登录');
+  if(password===null)return false;
+  if(!password){setCloudStatus('failed','密码不能为空');return false;}
+  const previousPassword = cloudPassword;
+  cloudPassword=password;
+  try{
+    const remote=await cloudRequest('/api/history');
+    try {
+      localStorage.setItem(persistentPasswordKey,password);
+      sessionStorage.setItem(workerPasswordKey,password);
+    } catch {
+      $('status').textContent='浏览器禁止保存登录信息，关闭后可能需要重新登录。';
+    }
+    mergeCloudRecords(remote);
+    if(appVersion){try { localStorage.setItem(appLoginConfirmedKey,'1'); } catch {}}
+    $('cloud-connect').textContent='重新验证云端';
+    await syncPendingEdits();
+    return !!cloudPassword;
+  }catch(e){
+    cloudPassword=previousPassword;
+    setCloudStatus('failed','云端连接失败：'+e.message);
+    if(appVersion&&!$('app-login-dialog').hidden)$('app-login-error').textContent=e.message;
+    return false;
+  }
+}
+function showAppLogin(){
+  const dialog=$('app-login-dialog');
+  if(!appVersion||!dialog.hidden)return;
+  if($('sync-dialog').open)$('sync-dialog').close();
+  $('app-login-error').textContent='';
+  $('app-login-password').value='';
+  dialog.hidden=false;
+  document.querySelector('main').inert=true;
+  $('app-login-password').focus();
+}
+const appLoginDialog=$('app-login-dialog');
+function closeAppLogin(){
+  $('app-login-password').value='';
+  appLoginDialog.hidden=true;
+  document.querySelector('main').inert=false;
+}
+$('app-login-cancel').onclick=closeAppLogin;
+$('app-login-form').onsubmit=async(event)=>{
+  event.preventDefault();
+  const input=$('app-login-password'), submit=$('app-login-submit');
+  if(!input.value||submit.disabled)return;
+  submit.disabled=true; $('app-login-cancel').disabled=true; input.disabled=true;
+  $('app-login-error').textContent='正在验证…';
+  try{
+    if(await connectCloud(input.value)){ input.value=''; $('app-login-error').textContent=''; closeAppLogin(); }
+    else if($('app-login-error').textContent==='正在验证…') $('app-login-error').textContent='未连接，请重试。';
+  }finally{submit.disabled=false; $('app-login-cancel').disabled=false; input.disabled=false;}
+};
+const syncDialog = $('sync-dialog');
+const cloudStatusLabels = {disconnected:'云端未连接', pending:'云端待同步', failed:'云端同步失败'};
+function setCloudStatus(state, detail) {
+  const synced = state === 'synced';
+  $('sync-confirmed').hidden = !synced;
+  $('cloud-status').hidden = synced;
+  if (!synced) $('cloud-status').textContent = cloudStatusLabels[state];
+  $('sync-detail').textContent = detail;
+  $('sync-actions').hidden = synced;
+  $('cloud-sync').hidden = !cloudPassword;
+  if (synced && syncDialog.open) $('close-sync').focus();
+}
+$('cloud-status').onclick = () => syncDialog.showModal();
+$('close-sync').onclick = () => syncDialog.close();
+$('cloud-connect').onclick=connectCloud;
+$('cloud-sync').onclick=() => {
+  if (!appVersion && !navigator.onLine) setCloudStatus('pending','当前网络已断开，联网后会自动重试。');
+  else void syncPendingEdits();
+};
+let refreshing = false;
+let lastRefresh = 0;
+async function refreshPublicRecords() {
+  if(document.hidden||refreshing||Date.now()-lastRefresh<10000)return;
+  if(cloudPassword){void syncPendingEdits();return}
+  refreshing = true;
+  lastRefresh = Date.now();
+  try {
+    const response = await requestWithTimeout('./training-history.json',{cache:'no-cache'},15000);
+    if (!response.ok) throw Error('训练记录加载失败');
+    const data = await response.json();
+    if (!Array.isArray(data.sessions)) throw Error('训练记录格式错误');
+    const incoming = Object.create(null);
+    for (const record of data.sessions) {
+      if (!record || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) ||
+          !Array.isArray(record.exercises) || Object.hasOwn(incoming,record.date)) {
+        throw Error('训练记录包含无效或重复日期');
+      }
+      incoming[record.date] = record;
+    }
+    if (needsMigration) {
+      for (const [date, record] of Object.entries(sessions)) {
+        if (!Object.hasOwn(incoming,date) && !Object.hasOwn(localEdits,date)) localEdits[date] = record;
+      }
+      try {
+        localStorage.setItem(editsKey,JSON.stringify(localEdits));
+        needsMigration = false;
+      } catch {}
+    }
+    if (!needsMigration) {
+      try { localStorage.setItem(publicCacheKey,JSON.stringify(incoming)); } catch {}
+    }
+    const merged = {...incoming,...localEdits};
+    const selectedChanged = JSON.stringify(merged[selected]) !== JSON.stringify(sessions[selected]);
+    sessions = merged;
+    if (selectedChanged && !editorDirty() && !$('save').disabled) loadEditorDate(selected);
+    else renderCalendar();
+    if (!cloudPassword) setCloudStatus('disconnected','连接云端后，可同步保存的训练记录。');
+  } catch {
+    if (!cloudPassword) setCloudStatus('failed','暂时无法读取公开训练记录，稍后会自动重试。');
+  } finally {
+    refreshing = false;
+  }
+}
+window.addEventListener('online',refreshPublicRecords);
+window.addEventListener('focus',refreshPublicRecords);
+document.addEventListener('visibilitychange',refreshPublicRecords);
+setInterval(refreshPublicRecords,60000);
+function refreshToday() {
+  const current = chinaDate.format(new Date());
+  if (current === today) return;
+  today = current;
+  publishedCoach = null;
+  void fetchCoach();
+  renderHeaderDate();
+  renderCalendar();
+}
+document.addEventListener('visibilitychange',refreshToday);
+setInterval(refreshToday,30000);
+function openPage(page, fromHistory = false) {
+  if (!fromHistory) {
+    if (page === 'exercise') {
+      history.pushState({...history.state,trainingPage:'exercise',exerciseName:activeExercise},'');
+    } else if (page === 'coach' && history.state?.trainingPage !== 'coach') {
+      history.pushState({...history.state,trainingPage:'coach'},'');
+    } else if (page === 'checkins' && history.state?.trainingPage === 'coach') {
+      history.back();
+      return;
+    } else {
+      history.replaceState({...history.state,trainingPage:page},'');
+    }
+  }
+  $('coach-banner').hidden = page !== 'checkins';
+  persistEditorDraft();
+  const logIsOpen = page === 'log';
+  $('coach-page').hidden = page !== 'coach';
+  if (page === 'coach') renderCoach();
+  $('checkin-page').hidden = page !== 'checkins';
+  renderWideDay();
+  if (page !== 'checkins') revealDraftCancel(false);
+  $('log-page').hidden = !logIsOpen;
+  $('sync-status').hidden = !logIsOpen;
+  $('plan-page').hidden = page !== 'plans';
+  $('exercise-page').hidden = page !== 'exercise';
+  for (const name of ['plans','checkins']) {
+    $('open-' + name).setAttribute('aria-pressed',String(page === name || (name === 'plans' && page === 'exercise')));
+  }
+  $('compose-label').textContent = logIsOpen ? '记录动作' : '记录训练';
+  compose.setAttribute('aria-controls',logIsOpen ? 'entry-sheet' : 'log-page');
+  if (logIsOpen) compose.setAttribute('aria-haspopup','dialog');
+  else compose.removeAttribute('aria-haspopup');
+  renderHeaderDate();
+  if (page === 'plans') renderPlan();
+  if (page === 'exercise') renderExerciseDetail();
+  if (page === 'checkins') renderCalendar();
+  else if (page === 'log') {
+    for (const wheel of wheels) wheel.align();
+  }
+  window.scrollTo({top:0,behavior:'instant'});
+}
+// Keep unfinished actions and notes separately from saved training records.
+function editorSnapshot() {
+  return {
+    date:selected, coach:activeCoach, draft:structuredClone(draft), hasChanges, editing, movement,
+    note:$('note').value, noteOpen:$('session-note').open,
+    exerciseNote:$('exercise-note').value,
+    wheelValues:wheels.map(wheel => wheel.value()), updatedAt:Date.now()
+  };
+}
+const draftSwipe = $('draft-swipe');
+const resumeDraft = $('resume-draft');
+const cancelDraft = $('cancel-draft');
+let draftPointer = null;
+let draftSwiped = false;
+function revealDraftCancel(revealed) {
+  draftSwipe.toggleAttribute('data-revealed',revealed);
+  resumeDraft.setAttribute('aria-expanded',String(revealed));
+  cancelDraft.inert = !revealed;
+}
+resumeDraft.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  draftSwiped = false;
+  draftPointer = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  resumeDraft.setPointerCapture(event.pointerId);
+};
+resumeDraft.onpointerup = event => {
+  if (draftPointer?.id !== event.pointerId) return;
+  const dx = event.clientX - draftPointer.x;
+  const dy = event.clientY - draftPointer.y;
+  draftPointer = null;
+  draftSwiped = Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5;
+  if (draftSwiped) revealDraftCancel(dx < 0);
+};
+resumeDraft.onlostpointercapture = () => { draftPointer = null; };
+resumeDraft.onclick = event => {
+  if (draftSwiped && event.detail) {
+    draftSwiped = false;
+    return;
+  }
+  if (draftSwipe.hasAttribute('data-revealed')) {
+    revealDraftCancel(false);
+    return;
+  }
+  const date = draftSwipe.dataset.date;
+  if (date && choose(date)) openPage('log');
+};
+draftSwipe.onkeydown = event => {
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    revealDraftCancel(true);
+    cancelDraft.focus();
+  } else if (event.key === 'Escape' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    revealDraftCancel(false);
+    resumeDraft.focus();
+  }
+};
+cancelDraft.onclick = () => {
+  const date = draftSwipe.dataset.date;
+  if (!date || !Object.hasOwn(editorDrafts,date) || !confirm('取消 ' + date + ' 的训练草稿？未保存的修改将被丢弃。')) return;
+  const remaining = {...editorDrafts};
+  delete remaining[date];
+  try {
+    localStorage.setItem(draftKey,JSON.stringify(remaining));
+  } catch {
+    $('calendar-draft-status').textContent = '无法取消草稿，请稍后重试。';
+    return;
+  }
+  editorDrafts = remaining;
+  if (date === selected) loadEditorDate(date);
+  $('calendar-draft-status').textContent = '';
+  renderDraftLink();
+  (draftSwipe.hidden ? $('calendar-plan') : resumeDraft).focus({preventScroll:true});
+};
+function renderDraftLink() {
+  const pending = Object.values(editorDrafts).filter(item => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date));
+  pending.sort((a,b) => b.updatedAt - a.updatedAt);
+  const date = pending[0]?.date || '';
+  if (draftSwipe.dataset.date !== date) revealDraftCancel(false);
+  draftSwipe.dataset.date = date;
+  draftSwipe.hidden = !date;
+  if (date) resumeDraft.textContent = '继续填写 ' + date + ' 的草稿';
+}
+function persistEditorDraft() {
+  if (!draftsReady) return true;
+  if (editorDirty()) editorDrafts[selected] = editorSnapshot();
+  else delete editorDrafts[selected];
+  try {
+    localStorage.setItem(draftKey,JSON.stringify(editorDrafts));
+    $('draft-status').textContent = editorDirty() ? '草稿已自动保留，记得保存当天训练。' : '';
+    renderDraftLink();
+    return true;
+  } catch {
+    $('draft-status').textContent = '草稿自动保存失败，请先保存当天训练再退出。';
+    return false;
+  }
+}
+function restoreEditorDraft(iso) {
+  const saved = editorDrafts[iso];
+  $('draft-status').textContent = '';
+  if (!saved || saved.date !== iso || !Array.isArray(saved.draft) ||
+      !Array.isArray(saved.wheelValues) || saved.wheelValues.length !== 4) return;
+  activeCoach = saved.coach || activeCoach;
+  draft = structuredClone(saved.draft);
+  hasChanges = Boolean(saved.hasChanges);
+  editing = Number.isInteger(saved.editing) && saved.editing >= 0 && saved.editing < draft.length ? saved.editing : -1;
+  setMovement(typeof saved.movement === 'string' ? saved.movement : '');
+  wheels.forEach((wheel,index) => wheel.set(saved.wheelValues[index]));
+  $('note').value = saved.note || '';
+  $('session-note').open = Boolean(saved.noteOpen || saved.note);
+  $('exercise-note').value = saved.exerciseNote || '';
+  $('add-entry').textContent = editing < 0 ? '记入当天' : '更新记录';
+  $('draft-status').textContent = '已恢复未保存的草稿，可以继续填写。';
+}
+// Save after handlers finish so every click, wheel change and note is captured.
+for (const event of ['click','input','change','keydown']) {
+  document.addEventListener(event,() => queueMicrotask(persistEditorDraft));
+}
+window.addEventListener('beforeunload',event => {
+  persistEditorDraft();
+  if (!editorDirty()) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+window.addEventListener('pagehide',persistEditorDraft);
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) persistEditorDraft();
+});
+$('open-plans').onclick = () => openPage('plans');
+$('open-checkins').onclick = () => openPage('checkins');
+$('coach-banner').onclick = () => {openPage('coach'); void fetchCoach();};
+$('coach-start').onclick = startCoach;
+$('coach-retry').onclick = fetchCoach;
+window.addEventListener('focus',fetchCoach);
+document.addEventListener('visibilitychange',() => { if (!document.hidden) void fetchCoach(); });
+setInterval(() => { if (!document.hidden) void fetchCoach(); },300000);
+void fetchCoach();
+renderPlan();
+choose(today);
+draftsReady = true;
+renderDraftLink();
+function restorePage() {
+  const saved = history.state?.trainingPage;
+  if (saved === 'exercise' && history.state?.exerciseName) activeExercise = history.state.exerciseName;
+  openPage(['coach','log','plans','exercise'].includes(saved) ? saved : 'checkins',true);
+}
+window.addEventListener('popstate',restorePage);
+restorePage();
+if (cloudPassword) {
+  $('cloud-connect').textContent = '重新验证云端';
+  setCloudStatus('pending','云端记录将在联网后同步。');
+}
+if(appVersion){
+  $('app-version-label').textContent='App v'+appVersion+' · 本机页面';
+  const errorInfo=new URLSearchParams(location.search).get('netError');
+  if(errorInfo){const details=document.createElement('small');details.style.cssText='display:block;font-size:11px;color:#777';details.textContent='网页连接：'+errorInfo.slice(0,100);$('app-version-label').after(details);}
+  $('app-version-label').hidden=false;
+  if(!cloudPassword)showAppLogin();
+}
+
+function setupAppPullRefresh(){
+  if(!appVersion)return;
+  const hint=$('app-pull-status');
+  const label=$('app-version-label');
+  let start=null, gestureReady=false, reloading=false, hintTimer=null;
+  function available(){
+    const loginVisible=!$('app-login-dialog').hidden;
+    return (loginVisible || !$('checkin-page').hidden) &&
+      (window.scrollY||0)<=2 && !document.querySelector('dialog[open]');
+  }
+  function indicate(message){
+    clearTimeout(hintTimer);
+    hint.textContent=message;
+    hint.hidden=!message;
+  }
+  function briefly(message){
+    indicate(message);
+    hintTimer=setTimeout(()=>indicate(''),1600);
+  }
+  function refresh(){
+    if(reloading||!available())return;
+    if(cloudBusy||$('save').disabled){briefly('正在同步，稍后再刷新');return;}
+    if(!$('app-login-dialog').hidden && $('app-login-password').value){briefly('请先完成当前登录');return;}
+    if(!persistEditorDraft()){briefly('草稿未保存，请稍后重试');return;}
+    reloading=true;
+    indicate('正在加载最新版…');
+    const url=new URL(location.href);
+    url.searchParams.delete('_local');
+    url.searchParams.delete('netError');
+    url.searchParams.set('_pageRefresh',String(Date.now()));
+    location.replace(url.toString());
+  }
+  label.setAttribute('role','button');
+  label.setAttribute('tabindex','0');
+  label.setAttribute('aria-label','当前版本，点击刷新网页');
+  label.title='点击刷新网页';
+  label.addEventListener('click',refresh);
+  label.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();refresh();}
+  });
+  window.addEventListener('touchstart',event=>{
+    start=null;gestureReady=false;
+    if(reloading||!available()||event.touches.length!==1||
+       event.target.closest?.('input, textarea, select, [contenteditable], .form-actions'))return;
+    const t=event.touches[0];start={x:t.clientX,y:t.clientY};
+  },{passive:true});
+  window.addEventListener('touchmove',event=>{
+    if(!start||event.touches.length!==1)return;
+    const t=event.touches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);
+    if(!available()||dx>Math.max(24,dy*.6)||dy<0){start=null;gestureReady=false;indicate('');return;}
+    gestureReady=dy>=85;
+    indicate(dy>26?(gestureReady?'松手刷新':'下拉刷新'):'');
+  },{passive:true});
+  window.addEventListener('touchend',()=>{
+    const shouldRefresh=!!start&&gestureReady;
+    start=null;gestureReady=false;
+    if(shouldRefresh)refresh();else if(!reloading)indicate('');
+  },{passive:true});
+  window.addEventListener('touchcancel',()=>{start=null;gestureReady=false;if(!reloading)indicate('');},{passive:true});
+}
+
+setupAppPullRefresh();
+refreshPublicRecords();
+</script>
+</html>
