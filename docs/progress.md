@@ -30,3 +30,8 @@
 - Dec 30 run 52652377167 completed successfully (SDK checksum, build, upload); unsigned artifact 18199612678, archive digest sha256:da6abf6c3d83061eb6d2115390e09901ba78d5cb8c703ad71bd60ddc3e8f4d33 (GitHub metadata, archive not independently downloaded today).
 - Commit acf79867eff2fcde49f77a59a571effbae1edd26 centralizes header and system back handling; confirms leaving an unconfirmed exercise or session, consumes back while saving, preserves default calendar back. Conservative confirmation also applies to unchanged drafts. Source change verified; device gesture behavior not tested.
 - New CI status: []. No new signed HAP. Next verify build and preserve plan metadata when editing existing records; device registration and matching signing materials still outstanding.
+
+## 2027-01-01
+- Verified the Dec 31 unsigned HAP build (run 52881281161, source commit acf79867eff2fcde49f77a59a571effbae1edd26).
+- Completed developer-center debug certificate and device-specific provisioning. Signed the verified unsigned HAP locally, then verified the HAP digests, permission signature, embedded profile, bundle name, debug build mode and compiled ArkTS bytecode using the official OpenHarmony signing tool. Signed HAP delivered privately to the owner; actual physical-device installation and interaction remain unverified.
+- Signing material and device-specific HAP are not committed or published. Keep the existing website and workout data unchanged.
