@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>力量训练记录</title>
@@ -587,6 +588,7 @@ const days = ['日','一','二','三','四','五','六'];
 const key = 'strength-log-v2';
 const publicCacheKey = 'strength-log-public-cache';
 const editsKey = 'strength-log-web-edits';
+const editBasesKey = 'strength-log-web-edit-bases-v1';
 const legacyQueueKey = 'strength-log-github-pending';
 const appVersionQuery=new URLSearchParams(location.search).get('appVersion')||'';
 const appVersion=/^\d+\.\d+\.\d+$/.test(appVersionQuery)?appVersionQuery:'0.1.9';
@@ -610,6 +612,7 @@ let calendarDate = selected;
 let movement = '';
 let sessions = {};
 let localEdits = {};
+let localEditBases = {};
 let needsMigration = false;
 let draft = [];
 let hasChanges = false;
@@ -619,6 +622,7 @@ try {
   needsMigration = cached === null;
   sessions = JSON.parse(cached ?? localStorage.getItem(key) ?? '{}');
   localEdits = JSON.parse(localStorage.getItem(editsKey) || '{}');
+  try{localEditBases=JSON.parse(localStorage.getItem(editBasesKey)||'{}');if(!localEditBases||typeof localEditBases!=='object'||Array.isArray(localEditBases))localEditBases={};}catch{localEditBases={};}
   if (needsMigration) {
     const queue = JSON.parse(localStorage.getItem(legacyQueueKey) || '{}');
     for (const [date, entry] of Object.entries(queue)) {
@@ -1590,13 +1594,17 @@ $('exercise-form').onsubmit = event => {
 };
 function saveLocalEdit(record) {
   const next = {...localEdits,[record.date]:record};
+  const nextBases={...localEditBases};
+  if(!Object.hasOwn(localEdits,record.date))nextBases[record.date]=sessions[record.date]??null;
   try {
+    localStorage.setItem(editBasesKey,JSON.stringify(nextBases));
     localStorage.setItem(editsKey,JSON.stringify(next));
   } catch {
     $('status').textContent = '浏览器保存失败。';
     return false;
   }
   localEdits = next;
+  localEditBases=nextBases;
   setCloudStatus('pending','训练记录已保存在本机，等待上传。');
   sessions = {...sessions,[record.date]:record};
   hasChanges = false;
@@ -1683,6 +1691,12 @@ function validHistory(doc){
   }
   return doc;
 }
+function canonicalRecord(v){
+  if(Array.isArray(v))return v.map(canonicalRecord);
+  if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonicalRecord(v[k])]));
+  return v;
+}
+function sameRecord(a,b){return JSON.stringify(canonicalRecord(a??null))===JSON.stringify(canonicalRecord(b??null));}
 async function cloudRequest(path,options={}){
   if(path==='/api/history')return validHistory(decodeFile(await bridgeRequest('read')).document);
   if(path!=='/api/session'||options.method!=='PUT')throw Error('不支持的同步操作');
@@ -1693,7 +1707,11 @@ async function cloudRequest(path,options={}){
     const doc=validHistory(latest.document);
     const existing=doc.sessions.find(item=>item.date===record.date);
     // Repeated retries do not produce duplicate sessions or duplicate commits.
-    if(existing&&matchesSavedRecord(record,existing))return {ok:true};
+    if(existing&&sameRecord(record,existing))return {ok:true};
+    const knownBase=Object.hasOwn(localEditBases,record.date);
+    if((knownBase&&!sameRecord(existing,localEditBases[record.date]))||(!knownBase&&existing)){
+      throw Error(record.date+' 云端同日记录发生变化，本机修改保留，未覆盖云端');
+    }
     doc.sessions=doc.sessions.filter(item=>item.date!==record.date).concat(record).sort((a,b)=>a.date.localeCompare(b.date));
     try{await bridgeRequest('write',JSON.stringify({sha:latest.sha,content:encodeDocument(doc)}));return {ok:true}}
     catch(e){if(e.status!==409||attempt===2)throw e}
@@ -1709,7 +1727,8 @@ function mergeCloudRecords(data) {
     incoming[record.date]=record;
   }
   if(needsMigration){
-    for(const [date,record] of Object.entries(sessions))if(!Object.hasOwn(incoming,date)&&!Object.hasOwn(localEdits,date))localEdits[date]=record;
+    // Preserve the old local snapshot as backup, but only migrate explicitly queued edits.
+    localStorage.setItem('strength-log-legacy-snapshot-v1',JSON.stringify(sessions));
     localStorage.setItem(editsKey,JSON.stringify(localEdits));needsMigration=false;
   }
   try{localStorage.setItem(publicCacheKey,JSON.stringify(incoming))}catch{}
@@ -1741,14 +1760,19 @@ async function syncPendingEdits(){
         await cloudRequest('/api/session',{method:'PUT',body:JSON.stringify(record)});
         updated=await cloudRequest('/api/history');
         const saved = updated.sessions?.find(s=>s.date===date);
-        if(!matchesSavedRecord(record,saved)) throw Error('云端回读与本机记录不一致');
+        if(!sameRecord(record,saved)) throw Error('云端回读与本机记录不一致');
         if(JSON.stringify(localEdits[date])===JSON.stringify(record)){
           const remaining = {...localEdits};
           delete remaining[date];
           localStorage.setItem(publicCacheKey,JSON.stringify(Object.fromEntries(updated.sessions.map(s=>[s.date,s]))));
           localStorage.setItem(editsKey,JSON.stringify(remaining));
           localEdits = remaining;
+          delete localEditBases[date];
+          try{localStorage.setItem(editBasesKey,JSON.stringify(localEditBases))}catch{}
           confirmed.push(date);
+        }else{
+          localEditBases[date]=saved;
+          localStorage.setItem(editBasesKey,JSON.stringify(localEditBases));
         }
       }
       mergeCloudRecords(updated);
