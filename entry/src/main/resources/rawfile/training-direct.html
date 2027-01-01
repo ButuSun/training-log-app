@@ -410,12 +410,12 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 <section id="app-login-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="app-login-title">
 <form id="app-login-form">
 <p class="login-brand">力量训练 · TRAINING LOG</p>
-<h2 id="app-login-title">连接云端</h2>
-<p>首次验证后在此 App 保持登录，训练保存后自动同步。</p>
-<label for="app-login-password">云端访问密码</label>
-<input id="app-login-password" type="password" autocomplete="current-password" placeholder="请输入云端访问密码" required>
+<h2 id="app-login-title">连接 GitHub</h2>
+<p>首次输入仅限训练仓库读写的 GitHub 令牌，验证成功后由手机系统安全保存，训练记录直接同步至 GitHub。</p>
+<label for="app-login-password">GitHub 专用令牌</label>
+<input id="app-login-password" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
 <p id="app-login-error" role="status"></p>
-<div class="form-actions"><button type="button" id="app-login-cancel">暂不连接</button><button type="submit" class="dark" id="app-login-submit">连接云端</button></div>
+<div class="form-actions"><button type="button" id="app-login-cancel">暂不连接</button><button type="submit" class="dark" id="app-login-submit">连接 GitHub</button></div>
 </form>
 </section>
 <dialog id="sync-dialog" class="sheet" aria-labelledby="sync-title" aria-describedby="sync-detail">
@@ -483,9 +483,9 @@ async function fetchCoach() {
   const request = ++coachRequest;
   const date = today;
   try {
-    const res = await (typeof requestWithTimeout==='function' ? requestWithTimeout('./daily-coach.json',{cache:'no-store'},15000) : fetch('./daily-coach.json',{cache:'no-store'}));
-    if (!res.ok) throw Error('计划暂不可用');
-    const data = await res.json();
+    if(!cloudPassword) return;
+    const data=decodeFile(await bridgeRequest('coach')).document;
+    if(!Array.isArray(data.plans))throw Error('建议格式无效');
     const plan = data.plans.filter(p => p.date === date).at(-1);
     if (request !== coachRequest || today !== date) return;
     coachVersions = data.plans;
@@ -588,25 +588,10 @@ const key = 'strength-log-v2';
 const publicCacheKey = 'strength-log-public-cache';
 const editsKey = 'strength-log-web-edits';
 const legacyQueueKey = 'strength-log-github-pending';
-const workerApi = 'https://butusun-training-api.sunburgerbo.workers.dev';
-const workerPasswordKey = 'strength-log-cloud-password-session';
-const persistentPasswordKey = 'strength-log-cloud-password';
-const appLoginConfirmedKey = 'strength-log-app-login-confirmed-v2';
 const appVersionQuery=new URLSearchParams(location.search).get('appVersion')||'';
-const appVersion=/^\d+\.\d+\.\d+$/.test(appVersionQuery)?appVersionQuery:'';
-let cloudPassword = '';
-try {
-  cloudPassword = localStorage.getItem(persistentPasswordKey) || sessionStorage.getItem(workerPasswordKey) || '';
-  if (cloudPassword) localStorage.setItem(persistentPasswordKey,cloudPassword);
-} catch {
-  try { cloudPassword = sessionStorage.getItem(workerPasswordKey) || ''; } catch {}
-}
-// Older app installs may have an unverified cached password. Ask once without deleting training data.
-if(appVersion){
-  let confirmed=false;
-  try { confirmed=localStorage.getItem(appLoginConfirmedKey)==='1'; } catch {}
-  if(!confirmed) cloudPassword='';
-}
+const appVersion=/^\d+\.\d+\.\d+$/.test(appVersionQuery)?appVersionQuery:'0.1.9';
+// A boolean-style session indicator only. The native secure store owns the actual token.
+let cloudPassword='';
 const draftKey = 'strength-log-editor-drafts-v1';
 let editorDrafts = {};
 let draftsReady = false;
@@ -1660,26 +1645,72 @@ async function requestWithTimeout(url,options,ms){
   try { return await fetch(url,controller?{...options,signal:controller.signal}:options); }
   finally { if(timer!==null)clearTimeout(timer); }
 }
-async function cloudRequest(path,options={}) {
-  const response = await requestWithTimeout(workerApi+path,{
-    ...options,
-    headers:{'Authorization':'Bearer '+cloudPassword,...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})},
-    cache:'no-store'
-  },20000);
-  const payload=await response.json().catch(()=>({}));
-  if(!response.ok) {
-    const error = new Error(payload.error||'HTTP '+response.status);
-    error.status = response.status;
-    throw error;
+async function bridgeRequest(op,input=''){
+  const proxy=window.TrainingGitHub;
+  if(!proxy||typeof proxy.request!=='function')throw Error('原生 GitHub 连接未就绪');
+  const result=await new Promise((resolve,reject)=>{
+    let settled=false;
+    const timer=setTimeout(()=>{settled=true;reject(Error('GitHub 请求超时，记录仍保留'))},45000);
+    try{proxy.request(op,input,raw=>{if(settled)return;settled=true;clearTimeout(timer);try{resolve(JSON.parse(raw))}catch{reject(Error('原生请求结果格式错误'))}})}
+    catch(e){settled=true;clearTimeout(timer);reject(e)}
+  });
+  if(result.status<200||result.status>=300){
+    let message=result.body;try{message=JSON.parse(result.body).message||message}catch{}
+    if(result.status===401)message='GitHub 令牌无效或已过期，请重新连接';
+    else if(result.status===403)message='GitHub 拒绝请求：请确认令牌拥有训练仓库 Contents 读写权限或稍后重试';
+    else if(result.status===404)message='GitHub 未找到训练仓库文件：请确认令牌已授权该仓库';
+    const error=Error(String(message||'请求失败').slice(0,180));error.status=result.status;throw error;
   }
-  return payload;
+  return result.body;
+}
+function decodeFile(raw){
+  const file=JSON.parse(raw);
+  if(!file||file.encoding!=='base64'||typeof file.content!=='string'||!/^[a-f0-9]{40}$/.test(file.sha))throw Error('GitHub 文件内容无效');
+  const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+  return {sha:file.sha,document:JSON.parse(new TextDecoder().decode(bytes))};
+}
+function encodeDocument(doc){
+  const bytes=new TextEncoder().encode(JSON.stringify(doc,null,2)+'\n');
+  let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return btoa(binary);
+}
+function validHistory(doc){
+  if(!doc||!Array.isArray(doc.sessions))throw Error('GitHub 训练记录格式错误');
+  const dates=new Set();
+  for(const item of doc.sessions){
+    if(!item||!/^\d{4}-\d{2}-\d{2}$/.test(item.date)||dates.has(item.date)||!Array.isArray(item.exercises))throw Error('GitHub 训练记录存在无效或重复日期');
+    dates.add(item.date);
+  }
+  return doc;
+}
+async function cloudRequest(path,options={}){
+  if(path==='/api/history')return validHistory(decodeFile(await bridgeRequest('read')).document);
+  if(path!=='/api/session'||options.method!=='PUT')throw Error('不支持的同步操作');
+  const record=JSON.parse(options.body);
+  validHistory({sessions:[record]});
+  for(let attempt=0;attempt<3;attempt++){
+    const latest=decodeFile(await bridgeRequest('read'));
+    const doc=validHistory(latest.document);
+    const existing=doc.sessions.find(item=>item.date===record.date);
+    // Repeated retries do not produce duplicate sessions or duplicate commits.
+    if(existing&&matchesSavedRecord(record,existing))return {ok:true};
+    doc.sessions=doc.sessions.filter(item=>item.date!==record.date).concat(record).sort((a,b)=>a.date.localeCompare(b.date));
+    try{await bridgeRequest('write',JSON.stringify({sha:latest.sha,content:encodeDocument(doc)}));return {ok:true}}
+    catch(e){if(e.status!==409||attempt===2)throw e}
+  }
+  throw Error('训练记录更新冲突，请稍后重试');
 }
 function mergeCloudRecords(data) {
+  validHistory(data);
   if(!Array.isArray(data.sessions))throw new Error('云端数据格式错误');
   const incoming=Object.create(null);
   for(const record of data.sessions){
     if(!record||!/^\d{4}-\d{2}-\d{2}$/.test(record.date)||!Array.isArray(record.exercises))throw new Error('云端记录无效');
     incoming[record.date]=record;
+  }
+  if(needsMigration){
+    for(const [date,record] of Object.entries(sessions))if(!Object.hasOwn(incoming,date)&&!Object.hasOwn(localEdits,date))localEdits[date]=record;
+    localStorage.setItem(editsKey,JSON.stringify(localEdits));needsMigration=false;
   }
   try{localStorage.setItem(publicCacheKey,JSON.stringify(incoming))}catch{}
   const merged = {...incoming,...localEdits};
@@ -1729,7 +1760,6 @@ async function syncPendingEdits(){
       if(appVersion && e.status===401){
         // A server authentication rejection requires the original password again.
         cloudPassword='';
-        try { localStorage.removeItem(appLoginConfirmedKey); } catch {}
         showAppLogin();
       }
       return false;
@@ -1741,29 +1771,22 @@ async function syncPendingEdits(){
 }
 async function connectCloud(suppliedPassword){
   if(cloudBusy)return false;
-  if(appVersion&&typeof suppliedPassword!=='string'){showAppLogin();return false;}
-  const password=typeof suppliedPassword==='string'?suppliedPassword:prompt('请输入云端密码，验证后会在此浏览器保持登录');
-  if(password===null)return false;
-  if(!password){setCloudStatus('failed','密码不能为空');return false;}
-  const previousPassword = cloudPassword;
-  cloudPassword=password;
+  if(typeof suppliedPassword!=='string'){showAppLogin();return false;}
+  const token=suppliedPassword.trim();
+  if(!token){setCloudStatus('failed','令牌不能为空');return false;}
+  const previous=cloudPassword;
   try{
-    const remote=await cloudRequest('/api/history');
-    try {
-      localStorage.setItem(persistentPasswordKey,password);
-      sessionStorage.setItem(workerPasswordKey,password);
-    } catch {
-      $('status').textContent='浏览器禁止保存登录信息，关闭后可能需要重新登录。';
-    }
+    const remote=validHistory(decodeFile(await bridgeRequest('authorize',token)).document);
+    cloudPassword='authorized';
     mergeCloudRecords(remote);
-    if(appVersion){try { localStorage.setItem(appLoginConfirmedKey,'1'); } catch {}}
-    $('cloud-connect').textContent='重新验证云端';
+    $('cloud-connect').textContent='重新连接 GitHub';
+    void fetchCoach();
     await syncPendingEdits();
     return !!cloudPassword;
   }catch(e){
-    cloudPassword=previousPassword;
-    setCloudStatus('failed','云端连接失败：'+e.message);
-    if(appVersion&&!$('app-login-dialog').hidden)$('app-login-error').textContent=e.message;
+    cloudPassword=previous;
+    setCloudStatus('failed','GitHub 连接失败：'+e.message);
+    if(!$('app-login-dialog').hidden)$('app-login-error').textContent=e.message;
     return false;
   }
 }
@@ -1816,47 +1839,11 @@ $('cloud-sync').onclick=() => {
 };
 let refreshing = false;
 let lastRefresh = 0;
-async function refreshPublicRecords() {
+async function refreshPublicRecords(){
   if(document.hidden||refreshing||Date.now()-lastRefresh<10000)return;
+  lastRefresh=Date.now();
   if(cloudPassword){void syncPendingEdits();return}
-  refreshing = true;
-  lastRefresh = Date.now();
-  try {
-    const response = await requestWithTimeout('./training-history.json',{cache:'no-cache'},15000);
-    if (!response.ok) throw Error('训练记录加载失败');
-    const data = await response.json();
-    if (!Array.isArray(data.sessions)) throw Error('训练记录格式错误');
-    const incoming = Object.create(null);
-    for (const record of data.sessions) {
-      if (!record || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) ||
-          !Array.isArray(record.exercises) || Object.hasOwn(incoming,record.date)) {
-        throw Error('训练记录包含无效或重复日期');
-      }
-      incoming[record.date] = record;
-    }
-    if (needsMigration) {
-      for (const [date, record] of Object.entries(sessions)) {
-        if (!Object.hasOwn(incoming,date) && !Object.hasOwn(localEdits,date)) localEdits[date] = record;
-      }
-      try {
-        localStorage.setItem(editsKey,JSON.stringify(localEdits));
-        needsMigration = false;
-      } catch {}
-    }
-    if (!needsMigration) {
-      try { localStorage.setItem(publicCacheKey,JSON.stringify(incoming)); } catch {}
-    }
-    const merged = {...incoming,...localEdits};
-    const selectedChanged = JSON.stringify(merged[selected]) !== JSON.stringify(sessions[selected]);
-    sessions = merged;
-    if (selectedChanged && !editorDirty() && !$('save').disabled) loadEditorDate(selected);
-    else renderCalendar();
-    if (!cloudPassword) setCloudStatus('disconnected','连接云端后，可同步保存的训练记录。');
-  } catch {
-    if (!cloudPassword) setCloudStatus('failed','暂时无法读取公开训练记录，稍后会自动重试。');
-  } finally {
-    refreshing = false;
-  }
+  setCloudStatus('disconnected','连接 GitHub 后，可同步本机保存的训练记录。');
 }
 window.addEventListener('online',refreshPublicRecords);
 window.addEventListener('focus',refreshPublicRecords);
@@ -2062,17 +2049,20 @@ function restorePage() {
 }
 window.addEventListener('popstate',restorePage);
 restorePage();
-if (cloudPassword) {
-  $('cloud-connect').textContent = '重新验证云端';
-  setCloudStatus('pending','云端记录将在联网后同步。');
+$('app-version-label').textContent='App v'+appVersion+' · GitHub 直连';
+$('app-version-label').hidden=false;
+async function restoreGitHubLogin(){
+  try{
+    if(await bridgeRequest('status')==='connected'){
+      cloudPassword='authorized';
+      $('cloud-connect').textContent='重新连接 GitHub';
+      setCloudStatus('pending','正在从 GitHub 同步训练记录…');
+      void syncPendingEdits();
+      void fetchCoach();
+    }else{showAppLogin()}
+  }catch(e){showAppLogin();$('app-login-error').textContent=e.message}
 }
-if(appVersion){
-  $('app-version-label').textContent='App v'+appVersion+' · 本机页面';
-  const errorInfo=new URLSearchParams(location.search).get('netError');
-  if(errorInfo){const details=document.createElement('small');details.style.cssText='display:block;font-size:11px;color:#777';details.textContent='网页连接：'+errorInfo.slice(0,100);$('app-version-label').after(details);}
-  $('app-version-label').hidden=false;
-  if(!cloudPassword)showAppLogin();
-}
+void restoreGitHubLogin();
 
 function setupAppPullRefresh(){
   if(!appVersion)return;
@@ -2101,7 +2091,7 @@ function setupAppPullRefresh(){
     reloading=true;
     indicate('正在加载最新版…');
     const url=new URL(location.href);
-    url.searchParams.delete('_local');
+    url.searchParams.set('_local','1');
     url.searchParams.delete('netError');
     url.searchParams.set('_pageRefresh',String(Date.now()));
     location.replace(url.toString());
@@ -2136,6 +2126,5 @@ function setupAppPullRefresh(){
 }
 
 setupAppPullRefresh();
-refreshPublicRecords();
 </script>
 </html>

@@ -3,15 +3,16 @@ import { preferences } from '@kit.ArkData'
 import { common } from '@kit.AbilityKit'
 import { pasteboard } from '@kit.BasicServicesKit'
 import { Session, Exercise } from '../model/Training'
+import { GitHubBridge } from '../model/GitHubBridge'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.8'
-const LOCAL_URL: string = APP_URL + '&_local=1'
+const APP_URL: string = ROOT + '?appVersion=0.1.9&_local=1'
 
 @Entry
 @Component
 struct Index {
   private controller: webview.WebviewController = new webview.WebviewController()
+  private githubBridge: GitHubBridge = new GitHubBridge()
   @State legacy: Session[] = []
   @State legacyRaw: string = ''
   @State legacyVisible: boolean = false
@@ -20,8 +21,7 @@ struct Index {
   @State loading: boolean = true
   @State failed: boolean = false
   @State pageFailure: string = ''
-  private pageTimer: number = -1
-  private fallbackRequested: boolean = false
+
   @State promptVisible: boolean = false
   @State promptMessage: string = ''
   @State promptValue: string = ''
@@ -62,39 +62,13 @@ struct Index {
     return page === ROOT || page === ROOT.slice(0, -1) || page === ROOT + 'index.html'
   }
 
-  private clearPageTimer(): void {
-    if (this.pageTimer >= 0) {
-      clearTimeout(this.pageTimer)
-      this.pageTimer = -1
-    }
-  }
-
   private isLocalPage(url: string): boolean {
-    return this.allowed(url) && (url === LOCAL_URL || url.startsWith(LOCAL_URL + '&'))
+    return this.allowed(url) && (url === APP_URL || url.startsWith(APP_URL + '&'))
   }
 
-  private showLocalPage(reason: string): void {
-    this.clearPageTimer()
-    if (this.fallbackRequested) return
-    this.fallbackRequested = true
-    this.pageFailure = reason
+  private retryLocal(): void {
     this.failed = false
     this.loading = true
-    setTimeout(() => {
-      try {
-        this.controller.loadUrl(LOCAL_URL + '&netError=' + encodeURIComponent(reason))
-      } catch {
-        this.failed = true
-        this.loading = false
-      }
-    }, 50)
-  }
-
-  private retryOnline(): void {
-    this.clearPageTimer()
-    this.failed = false
-    this.loading = true
-    this.fallbackRequested = false
     this.controller.loadUrl(APP_URL + '&retry=' + Date.now().toString())
   }
 
@@ -170,10 +144,16 @@ struct Index {
           .javaScriptAccess(true)
           .domStorageAccess(true)
           .cacheMode(CacheMode.Online)
+          .javaScriptProxy({
+            object: this.githubBridge,
+            name: 'TrainingGitHub',
+            methodList: ['request'],
+            permission: '{"javascriptProxyPermission":{"urlPermissionList":[{"scheme":"https","host":"butusun.github.io","port":"","path":"/training-log-pages/"}]}}'
+          })
           .fileAccess(false)
           .zoomAccess(false)
           .onLoadIntercept((event) => {
-            if (event && event.data.isMainFrame()) return !this.allowed(event.data.getRequestUrl())
+            if (event && event.data.isMainFrame()) return !this.isLocalPage(event.data.getRequestUrl())
             return false
           })
           .onInterceptRequest((event) => {
@@ -181,7 +161,7 @@ struct Index {
               const response: WebResourceResponse = new WebResourceResponse()
               response.setResponseHeader([{ headerKey: 'Content-Type', headerValue: 'text/html; charset=utf-8' },
                 { headerKey: 'Cache-Control', headerValue: 'no-store' }])
-              response.setResponseData($rawfile('training-fallback.html'))
+              response.setResponseData($rawfile('training-direct.html'))
               response.setResponseEncoding('utf-8')
               response.setResponseMimeType('text/html')
               response.setResponseCode(200)
@@ -190,47 +170,20 @@ struct Index {
             }
             return null
           })
-          .onControllerAttached(() => {
-            this.pageTimer = setTimeout(() => { this.showLocalPage('页面连接超时') }, 5000)
-          })
-          .onPageBegin((event) => {
-            this.clearPageTimer()
-            this.loading = true
-            this.failed = false
-            this.fallbackRequested = event ? this.isLocalPage(event.url) : false
-            if (!this.fallbackRequested) {
-              this.pageTimer = setTimeout(() => { this.showLocalPage('页面连接超时') }, 5000)
-            }
-          })
-          .onPageEnd((event) => {
-            if (this.fallbackRequested && event && !this.isLocalPage(event.url)) return
-            this.clearPageTimer()
-            this.loading = false
-          })
+          .onPageBegin(() => { this.loading = true; this.failed = false })
+          .onPageEnd(() => { this.loading = false })
           .onErrorReceive((event) => {
-            if (!event) return
-            const url: string = event.request.getRequestUrl()
-            if (!event.request.isMainFrame() && !url.startsWith(ROOT + 'coach.js') && !url.startsWith(ROOT + 'coach.css')) return
-            const reason: string = '网络错误 ' + event.error.getErrorCode()
-            if (this.isLocalPage(url)) {
-              this.pageFailure = reason
+            if (event && event.request.isMainFrame()) {
+              this.pageFailure = '页面错误 ' + event.error.getErrorCode()
               this.failed = true
               this.loading = false
-            } else {
-              this.showLocalPage(reason)
             }
           })
           .onHttpErrorReceive((event) => {
-            if (!event) return
-            const url: string = event.request.getRequestUrl()
-            if (!event.request.isMainFrame() && !url.startsWith(ROOT + 'coach.js') && !url.startsWith(ROOT + 'coach.css')) return
-            const reason: string = 'HTTP ' + event.response.getResponseCode()
-            if (this.isLocalPage(url)) {
-              this.pageFailure = reason
+            if (event && event.request.isMainFrame()) {
+              this.pageFailure = 'HTTP ' + event.response.getResponseCode()
               this.failed = true
               this.loading = false
-            } else {
-              this.showLocalPage(reason)
             }
           })
           .onAlert((event) => {
@@ -272,14 +225,10 @@ struct Index {
       }
       if (this.failed) {
         Column({ space: 12 }) {
-          Text('暂时无法打开训练网站').fontSize(19).fontWeight(FontWeight.Bold)
+          Text('暂时无法打开训练页面').fontSize(19).fontWeight(FontWeight.Bold)
           Text('请检查网络。已保存的本机数据不会因此被删除。').fontSize(14).fontColor('#595959').textAlign(TextAlign.Center)
           Text(this.pageFailure).fontSize(13).fontColor('#595959')
-          Button('重新加载').backgroundColor('#171717').onClick(() => { this.retryOnline() })
-          Button('打开本机页面').backgroundColor('#EDEDED').fontColor('#171717').onClick(() => {
-            this.fallbackRequested = false
-            this.showLocalPage(this.pageFailure)
-          })
+          Button('重新加载').backgroundColor('#171717').onClick(() => { this.retryLocal() })
         }.padding(24).width('90%').backgroundColor(Color.White).borderRadius(14)
       }
       if (this.legacyVisible) {
