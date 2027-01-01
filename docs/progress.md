@@ -38,3 +38,16 @@
 - Owner confirmed physical Mate X6 installation at 15:23 Beijing time: HDC reported `install bundle successfully`. Launch, interaction, and foldable layout tests still await owner feedback. Reuse the existing authorized debug signing identity for updates.
 - Owner requested matching the original monochrome website after first install. Commit 9e74b133efd0a2991320880c0dae9a3b2198a59a restores black/white palette, top controls, compact coach banner, cloud-completed calendar marks, pending local indicators, and monochrome icons. Version 0.1.1, versionCode 101; original app bundle, preferences, and save implementation retained. Build 53106826732 succeeded; artifact 18387934778 verified, signed locally with the same debug signing identity and verified via signing tool. Privately delivered update; physical upgrade and rendering await feedback.
 - Cloud writing is not implemented in the native app. Existing website uses authenticated Worker GET /api/history and per-session PUT /api/session with readback. Website upload has a prior unresolved auth/Worker issue. Do not embed GitHub secrets or claim end-to-end sync before a real record is confirmed.
+
+### Cloud-write acceptance gate (not implemented yet)
+Use only synthetic local fixtures; never submit a fabricated workout to the live service.
+
+```json
+{"date":"2099-01-02","type":"A","planId":"fixture-plan","note":"base","exercises":[{"name":"fixture-movement","weight":6.25,"reps":8,"sets":3,"rpe":7,"note":"","planId":"fixture-plan","planItemId":"fixture-item","suggestedWeight":5}]}
+```
+
+Before enabling uploads:
+- Edit only the repetition count to 9. Verify that 6.25 survives exactly and all unchanged session/exercise plan attribution survives the editor, persistence, app restart, serialization, and read-back. An intentionally replaced movement must not inherit incorrect attribution.
+- Make a local note edit from the fixture base, then simulate a remote edit of the same date. Detect the changed base before PUT; retain both versions and require explicit resolution. A client-side comparison by itself is not an atomic concurrency guard; verify the server-side conditional update or equivalent.
+- Simulate authentication failure, interrupted network, and HTTP success followed by mismatched read-back. Keep the original pending draft and its base across restart; never mark it synced until the authenticated read-back confirms its complete record. Only the matching verified draft may clear from the queue.
+- Keep the old local preferences and existing browser queue intact. Use the existing authenticated server interface only after verifying the real browser upload path, and keep repository credentials server-side. Public-mirror equality is not evidence of device upload.
