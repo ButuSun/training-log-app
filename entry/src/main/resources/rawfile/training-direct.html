@@ -615,6 +615,8 @@ let localEdits = {};
 let localEditBases = {};
 let needsMigration = false;
 let draft = [];
+let editorBaseKnown=false;
+let editorBase=null;
 let hasChanges = false;
 let editing = -1;
 try {
@@ -1149,6 +1151,8 @@ function loadEditorDate(iso, moveMonth = false) {
     calendarDate = iso;
   }
   const record = sessions[iso];
+  editorBaseKnown=true;
+  editorBase=record?structuredClone(record):null;
   activeCoach = coachVersions.find(p => p.date === iso && p.planId === record?.planId) || null;
   draft = (record?.exercises || []).slice();
   $('note').value = record?.note || '';
@@ -1595,7 +1599,10 @@ $('exercise-form').onsubmit = event => {
 function saveLocalEdit(record) {
   const next = {...localEdits,[record.date]:record};
   const nextBases={...localEditBases};
-  if(!Object.hasOwn(localEdits,record.date))nextBases[record.date]=sessions[record.date]??null;
+  if(!Object.hasOwn(localEdits,record.date)){
+    if(editorBaseKnown&&record.date===selected)nextBases[record.date]=editorBase?structuredClone(editorBase):null;
+    else delete nextBases[record.date];
+  }
   try {
     localStorage.setItem(editBasesKey,JSON.stringify(nextBases));
     localStorage.setItem(editsKey,JSON.stringify(next));
@@ -1617,7 +1624,7 @@ $('save').onclick = async () => {
   if (movement) { openComposer(); return; }
   if (!draft.length && !sessions[selected]) { $('status').textContent = '请先添加至少一个动作。'; return; }
   if (selected > today) { $('status').textContent = '训练完成后才可保存到日历。'; return; }
-  const record = {...sessions[selected],date:selected,exercises:draft.slice(),note:$('note').value.trim()};
+  const record = {...(editorBaseKnown?editorBase:undefined),date:selected,exercises:draft.slice(),note:$('note').value.trim()};
   if (activeCoach) record.planId = activeCoach.planId;
   if (!saveLocalEdit(record)) return;
   calendarDate = record.date;
@@ -1933,6 +1940,7 @@ function openPage(page, fromHistory = false) {
 function editorSnapshot() {
   return {
     date:selected, coach:activeCoach, draft:structuredClone(draft), hasChanges, editing, movement,
+    editorBaseKnown, editorBase:editorBase?structuredClone(editorBase):null,
     note:$('note').value, noteOpen:$('session-note').open,
     exerciseNote:$('exercise-note').value,
     wheelValues:wheels.map(wheel => wheel.value()), updatedAt:Date.now()
@@ -2033,6 +2041,8 @@ function restoreEditorDraft(iso) {
       !Array.isArray(saved.wheelValues) || saved.wheelValues.length !== 4) return;
   activeCoach = saved.coach || activeCoach;
   draft = structuredClone(saved.draft);
+  editorBaseKnown=saved.editorBaseKnown===true&&Object.hasOwn(saved,'editorBase');
+  editorBase=editorBaseKnown&&saved.editorBase?structuredClone(saved.editorBase):null;
   hasChanges = Boolean(saved.hasChanges);
   editing = Number.isInteger(saved.editing) && saved.editing >= 0 && saved.editing < draft.length ? saved.editing : -1;
   setMovement(typeof saved.movement === 'string' ? saved.movement : '');
