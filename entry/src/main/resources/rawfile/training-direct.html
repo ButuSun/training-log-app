@@ -414,7 +414,7 @@ header small,.wheel-label,#home-count,#home-save-state,.entry-meta{font-variant-
 <h2 id="app-login-title">连接 GitHub</h2>
 <p>首次输入仅限训练仓库读写的 GitHub 令牌，验证成功后由手机系统安全保存，训练记录直接同步至 GitHub。</p>
 <label for="app-login-password">GitHub 专用令牌</label>
-<input id="app-login-password" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+<input id="app-login-password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
 <p id="app-login-error" role="status"></p>
 <div class="form-actions"><button type="button" id="app-login-cancel">暂不连接</button><button type="submit" class="dark" id="app-login-submit">连接 GitHub</button></div>
 </form>
@@ -1710,7 +1710,7 @@ async function cloudRequest(path,options={}){
     if(existing&&sameRecord(record,existing))return {ok:true};
     const knownBase=Object.hasOwn(localEditBases,record.date);
     if((knownBase&&!sameRecord(existing,localEditBases[record.date]))||(!knownBase&&existing)){
-      throw Error(record.date+' 云端同日记录发生变化，本机修改保留，未覆盖云端');
+      const error=Error(record.date+' 云端同日记录发生变化，本机修改保留，未覆盖云端');error.trainingConflict=true;throw error;
     }
     doc.sessions=doc.sessions.filter(item=>item.date!==record.date).concat(record).sort((a,b)=>a.date.localeCompare(b.date));
     try{await bridgeRequest('write',JSON.stringify({sha:latest.sha,content:encodeDocument(doc)}));return {ok:true}}
@@ -1753,11 +1753,13 @@ async function syncPendingEdits(){
       const remote=await cloudRequest('/api/history');
       mergeCloudRecords(remote);
       // 逐条写入，避免覆盖其他设备的历史记录。
-      const confirmed = [];
+      const confirmed = [], conflicts=[];
       let updated = remote;
-      while(Object.keys(localEdits).length){
-        const [date,record]=Object.entries(localEdits)[0];
-        await cloudRequest('/api/session',{method:'PUT',body:JSON.stringify(record)});
+      // Each queued day is attempted once per round, a conflicting date cannot block other dates.
+      for(const date of Object.keys(localEdits)){
+        const record=localEdits[date];if(!record)continue;
+        try{await cloudRequest('/api/session',{method:'PUT',body:JSON.stringify(record)})}
+        catch(e){if(e.trainingConflict){conflicts.push(date);continue}throw e}
         updated=await cloudRequest('/api/history');
         const saved = updated.sessions?.find(s=>s.date===date);
         if(!sameRecord(record,saved)) throw Error('云端回读与本机记录不一致');
@@ -1777,6 +1779,8 @@ async function syncPendingEdits(){
       }
       mergeCloudRecords(updated);
       for (const date of confirmed) showReceipt(date);
+      if(conflicts.length){setCloudStatus('failed','同日记录冲突：'+conflicts.join('、')+'，本机修改保留，其他日期可继续同步。');return false;}
+      if(Object.keys(localEdits).length){setCloudStatus('pending','新修改已保存在本机，等待下轮同步。');return true;}
       setCloudStatus('synced','云端已同步。');
       return true;
     }catch(e){
