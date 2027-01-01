@@ -1,3 +1,4 @@
+import { vibrator } from '@kit.SensorServiceKit'
 import { http } from '@kit.NetworkKit'
 import { asset } from '@kit.AssetStoreKit'
 import { util } from '@kit.ArkTS'
@@ -35,6 +36,29 @@ interface PutBody {
 }
 
 export class GitHubBridge {
+  private lastTick: number = 0
+  private softSupported: boolean | undefined = undefined
+
+  // No user-supplied pattern, duration or effect crosses the WebView boundary.
+  pickerTick(): void {
+    const now: number = Date.now()
+    if (now - this.lastTick < 32) return
+    this.lastTick = now
+    try {
+      if (this.softSupported === undefined) {
+        this.softSupported = vibrator.isSupportEffectSync('haptic.effect.soft')
+      }
+      if (this.softSupported) {
+        vibrator.startVibration({ type: 'preset', effectId: 'haptic.effect.soft', count: 1 },
+          { usage: 'touch' }).catch(() => {})
+      } else {
+        vibrator.startVibration({ type: 'time', duration: 8 }, { usage: 'touch' }).catch(() => {})
+      }
+    } catch (err) {
+      // Feedback is optional; never block the picker.
+    }
+  }
+
   private photos: TrainingPhotos = new TrainingPhotos()
   setContext(context: common.UIAbilityContext): void { this.photos.setContext(context) }
   private encode(value: string): Uint8Array {
@@ -73,15 +97,16 @@ export class GitHubBridge {
   private async network(url: string, token: string, method: http.RequestMethod, content: string = ''): Promise<BridgeReply> {
     const request = http.createHttp()
     try {
-      const options: http.HttpRequestOptions = {
-        method: method,
-        header: {
+      const headers: Record<string, string> = {
           'Accept': 'application/vnd.github+json',
-          'Authorization': 'Bearer ' + token,
           'X-GitHub-Api-Version': '2022-11-28',
           'User-Agent': 'ButuSun-TrainingLog',
           'Content-Type': 'application/json'
-        },
+      }
+      if (token) headers['Authorization'] = 'Bearer ' + token
+      const options: http.HttpRequestOptions = {
+        method: method,
+        header: headers,
         usingCache: false,
         connectTimeout: 15000,
         readTimeout: 20000,
@@ -154,6 +179,7 @@ export class GitHubBridge {
   }
 
   private async execute(op: string, input: string): Promise<BridgeReply> {
+    if (op === 'coach') return this.network(COACH + '?ref=main', '', http.RequestMethod.GET)
     if(op==='photoPick'){
       const p: PhotoPickRequest=JSON.parse(input) as PhotoPickRequest
       if(!p||!this.validDay(p.date)||!['album','camera'].includes(p.mode))return this.reply(400,'照片选择参数无效')
@@ -198,7 +224,6 @@ export class GitHubBridge {
     if(op==='photoIndexWrite')return this.indexWrite(input,token)
     if(op==='photoEnsure')return this.ensurePhoto(input,token)
     if (op === 'read') return this.network(HISTORY + '?ref=main', token, http.RequestMethod.GET)
-    if (op === 'coach') return this.network(COACH + '?ref=main', token, http.RequestMethod.GET)
     if (op === 'write') {
       const data: WriteRecord = JSON.parse(input) as WriteRecord
       if (!data || !/^[a-f0-9]{40}$/.test(data.sha) || typeof data.content !== 'string' ||

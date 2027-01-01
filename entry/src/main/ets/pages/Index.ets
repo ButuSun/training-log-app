@@ -6,7 +6,7 @@ import { Session, Exercise } from '../model/Training'
 import { GitHubBridge } from '../model/GitHubBridge'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const APP_URL: string = ROOT + '?appVersion=0.1.11&_local=1'
+const APP_URL: string = ROOT + '?appVersion=0.1.12&_local=1'
 
 @Entry
 @Component
@@ -157,7 +157,7 @@ struct Index {
             object: this.githubBridge,
             controller: this.controller,
             name: 'TrainingGitHub',
-            methodList: ['request'],
+            methodList: ['request', 'pickerTick'],
             permission: '{"javascriptProxyPermission":{"urlPermissionList":[{"scheme":"https","host":"butusun.github.io","port":"","path":"/training-log-pages/"}]}}'
           })
           .fileAccess(false)
