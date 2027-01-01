@@ -4,8 +4,11 @@ import { http } from '@kit.NetworkKit'
 import { Exercise, Session, History, PlanItem, CoachPlan, CoachFeed, CoachItem, dayKey, monthCells, mergeHistory, volume, PLAN_A, PLAN_B } from '../model/Training'
 
 const ROOT: string = 'https://butusun.github.io/training-log-pages/'
-const GREEN: string = '#176D55'
-const GRAY: string = '#64716C'
+const INK: string = '#171717'
+const GRAY: string = '#595959'
+const CANVAS: string = '#F5F5F5'
+const SOFT: string = '#EBEBEB'
+const EDGE: string = '#DEDEDE'
 
 @Entry
 @Component
@@ -90,9 +93,27 @@ struct Index {
     const key = dayKey(new Date(this.year, this.month, day))
     return day > 0 && mergeHistory(this.remote, this.local).some((s: Session): boolean => s.date === key && s.exercises.length > 0)
   }
+  private isSelectedDay(day: number): boolean {
+    return day > 0 && dayKey(new Date(this.year, this.month, day)) === this.selected
+  }
+  private isPendingDay(day: number): boolean {
+    return day > 0 && this.local.some((s: Session): boolean => s.date === dayKey(new Date(this.year, this.month, day)))
+  }
+  private completedDay(day: number): boolean {
+    return this.hasDate(day) && !this.isPendingDay(day)
+  }
+  private monthCount(): number {
+    const monthPrefix = dayKey(new Date(this.year,this.month,1)).slice(0,7)
+    return this.remote.filter((s: Session): boolean => s.date.startsWith(monthPrefix) && s.exercises.length > 0 &&
+      !this.local.some((l: Session): boolean => l.date === s.date)).length
+  }
   private currentCoach(): CoachPlan | undefined {
     const plans = this.coach.filter((p: CoachPlan): boolean => p.date === this.selected)
     return plans.sort((a: CoachPlan,b: CoachPlan): number => b.version-a.version)[0]
+  }
+  private todayCoach(): CoachPlan | undefined {
+    const date = dayKey(new Date())
+    return this.coach.filter((p: CoachPlan): boolean => p.date === date).sort((a:CoachPlan,b:CoachPlan):number => b.version-a.version)[0]
   }
   private coachText(): string { return this.currentCoach()?.summary ?? '这一天暂无每日建议。可查看 A/B 训练计划。' }
   private moveMonth(delta: number): void {
@@ -159,37 +180,53 @@ struct Index {
   }
 
   @Builder action(label: string, onTap: () => void) {
-    Button(label).fontSize(15).height(44).backgroundColor(GREEN).fontColor(Color.White).onClick(onTap)
+    Button(label).fontSize(15).height(44).backgroundColor(INK).fontColor(Color.White).onClick(onTap)
   }
   @Builder header(label: string) {
     Row({space: 12}) {
-      Button('返回').height(38).backgroundColor('#E5EAE7').fontColor(GREEN).onClick(() => {
+      Button('返回').height(38).backgroundColor(SOFT).fontColor(INK).onClick(() => {
         this.leavePage()
       })
-      Text(label).fontSize(25).fontWeight(FontWeight.Bold)
+      Text(label).fontSize(25).fontWeight(FontWeight.Bold).fontColor(INK)
       Blank()
     }.width('100%')
   }
   @Builder calendar() {
     Column({space: 16}) {
       Row() {
-        Text('训练日历').fontSize(32).fontWeight(FontWeight.Bold)
+        Text('力量训练').fontSize(22).fontWeight(FontWeight.Bold).fontColor(INK)
         Blank()
-        Button('刷新').enabled(this.network !== '正在读取云端…').fontColor(GREEN).backgroundColor('#E7F1ED').onClick(() => { if (this.ready) this.refresh() })
+        Column({space: 2}) {
+          Text(dayKey(new Date())).fontSize(13).fontColor(INK)
+          Text(this.network).fontSize(11).fontColor(GRAY)
+        }.alignItems(HorizontalAlign.End)
       }.width('100%')
-      Text(this.network).fontSize(12).fontColor(GRAY).width('100%')
-      Column({space: 8}) {
-        Text(this.currentCoach()?.headline ?? '每日训练建议').fontSize(18).fontWeight(FontWeight.Bold).width('100%')
-        Text(this.coachText()).fontSize(14).fontColor(GRAY).maxLines(3).textOverflow({overflow:TextOverflow.Ellipsis}).width('100%')
-        Text('查看建议与计划 ›').fontSize(14).fontColor(GREEN).width('100%')
-      }.padding(18).width('100%').backgroundColor('#DFEFE8').borderRadius(20).onClick(() => {this.page = 'coach'})
+      Row({space: 6}) {
+        Button('日历').layoutWeight(1).height(42).borderRadius(12).backgroundColor(INK).fontColor(Color.White)
+        Button('＋ 记录训练').layoutWeight(2).height(42).borderRadius(12).backgroundColor(SOFT).fontColor(INK).enabled(this.ready).onClick(() => { this.begin() })
+        Button('计划').layoutWeight(1).height(42).borderRadius(12).backgroundColor(SOFT).fontColor(INK).onClick(() => { this.page = 'coach' })
+      }.padding(5).width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(16)
+      Row({space: 8}) {
+        Text('今日建议').fontSize(13).fontWeight(FontWeight.Medium).fontColor(INK)
+        Text(this.todayCoach()?.headline ?? '查看每日训练建议').fontSize(13).fontColor(GRAY).maxLines(1).textOverflow({overflow:TextOverflow.Ellipsis}).layoutWeight(1)
+        Text('›').fontSize(20).fontColor(INK)
+      }.padding(14).width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(14).onClick(() => {this.selected = dayKey(new Date()); this.page = 'coach'})
       Column({space: 10}) {
         Row() {
-          Button('‹').backgroundColor('#E5EAE7').fontColor(GREEN).onClick(() => this.moveMonth(-1))
+          Text('训练日历').fontSize(20).fontWeight(FontWeight.Bold).fontColor(INK)
           Blank()
-          Text(`${this.year}年${this.month+1}月`).fontSize(20).fontWeight(FontWeight.Medium)
+          Button('查看计划').height(36).borderRadius(10).backgroundColor(Color.White).fontColor(INK).border({width:1,color:EDGE}).onClick(() => {this.page = 'coach'})
+        }.width('100%')
+        Divider().color(EDGE)
+        Row() {
+          Button('‹').backgroundColor(SOFT).fontColor(INK).onClick(() => this.moveMonth(-1))
           Blank()
-          Button('›').backgroundColor('#E5EAE7').fontColor(GREEN).onClick(() => this.moveMonth(1))
+          Column({space: 3}) {
+            Text(`${this.year}年${this.month+1}月`).fontSize(19).fontWeight(FontWeight.Medium).fontColor(INK)
+            Text(`本月打卡 ${this.monthCount()} 次`).fontSize(12).fontColor(GRAY)
+          }
+          Blank()
+          Button('›').backgroundColor(SOFT).fontColor(INK).onClick(() => this.moveMonth(1))
         }.width('100%')
         Grid() {
           ForEach(this.weekdays, (day: string) => {
@@ -198,46 +235,50 @@ struct Index {
           ForEach(monthCells(this.year,this.month), (day: number) => {
             GridItem() {
               Column({space: 1}) {
-                Text(day === 0 ? '' : String(day)).fontSize(16).fontColor(day > 0 && dayKey(new Date(this.year,this.month,day)) === this.selected ? Color.White : '#25342D')
-                Text(this.hasDate(day) ? '●' : ' ').fontSize(8).fontColor('#65B99A')
-              }.width('100%').height(42).justifyContent(FlexAlign.Center)
-                .backgroundColor(day > 0 && dayKey(new Date(this.year,this.month,day)) === this.selected ? GREEN : Color.White)
-                .borderRadius(12).onClick(() => {if (day > 0) this.selected = dayKey(new Date(this.year,this.month,day))})
+                Text(day === 0 ? '' : String(day)).fontSize(16).fontColor(this.completedDay(day) ? Color.White : INK)
+                Text(this.isPendingDay(day) ? '·' : this.completedDay(day) ? '✓' : ' ').fontSize(11).fontColor(this.completedDay(day) ? Color.White : GRAY)
+              }.width('100%').height(48).justifyContent(FlexAlign.Center)
+                .backgroundColor(this.completedDay(day) ? INK : this.isSelectedDay(day) ? SOFT : Color.White)
+                .border({width:this.isSelectedDay(day) ? 1 : 0,color:INK})
+                .borderRadius(10).onClick(() => {if (day > 0) this.selected = dayKey(new Date(this.year,this.month,day))})
             }
           }, (day: number,index: number): string => String(index)+'-'+String(day))
-        }.columnsTemplate('1fr 1fr 1fr 1fr 1fr 1fr 1fr').rowsGap(4).height(36 + Math.ceil(monthCells(this.year,this.month).length/7)*46)
-      }.padding(14).backgroundColor(Color.White).borderRadius(20).width('100%')
+        }.columnsTemplate('1fr 1fr 1fr 1fr 1fr 1fr 1fr').rowsGap(4).height(36 + Math.ceil(monthCells(this.year,this.month).length/7)*52)
+      }.padding(16).backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(20).width('100%')
       Column({space: 8}) {
-        Text(this.selected).fontSize(20).fontWeight(FontWeight.Bold).width('100%')
+        Text(this.selected).fontSize(20).fontWeight(FontWeight.Bold).fontColor(INK).width('100%')
         Text(this.record() ? `${this.record()?.exercises.length} 项动作 · ${volume(this.record() as Session)} kg` : '暂无训练记录').fontSize(14).fontColor(GRAY).width('100%')
         Text(this.local.some((s:Session):boolean=>s.date===this.selected) ? '本机版本 · 未上传' : '云端记录仅供读取').fontSize(12).fontColor(GRAY).width('100%')
-        Button(this.record() ? '查看 / 编辑训练' : '开始训练').width('100%').height(48).backgroundColor(GREEN).enabled(this.ready).onClick(() => this.begin())
+        Button(this.record() ? '查看 / 编辑训练' : '开始训练').width('100%').height(48).borderRadius(12).backgroundColor(INK).fontColor(Color.White).enabled(this.ready).onClick(() => this.begin())
       }.width('100%').padding(16).borderRadius(20).backgroundColor(Color.White)
-      Text(this.status).fontSize(12).fontColor(GRAY).width('100%')
+      Row() {
+        Text(this.status).fontSize(12).fontColor(GRAY).layoutWeight(1)
+        Button('刷新云端').height(36).backgroundColor(SOFT).fontColor(INK).borderRadius(10).enabled(this.network !== '正在读取云端…' && this.ready).onClick(() => {this.refresh()})
+      }.width('100%')
     }.width('100%')
   }
   @Builder coachPage() {
     Column({space: 14}) {
       this.header('每日建议')
       Text(this.selected).fontSize(14).fontColor(GRAY).width('100%')
-      Text(this.coachText()).fontSize(16).lineHeight(25).width('100%').padding(16).backgroundColor(Color.White).borderRadius(16)
+      Text(this.coachText()).fontSize(16).fontColor(INK).lineHeight(25).width('100%').padding(16).backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(16)
       if (this.currentCoach()) {
         ForEach(this.currentCoach()?.items ?? [], (item: CoachItem) => {
           Column({space:5}) {
-            Text(item.name).fontSize(18).fontWeight(FontWeight.Bold).width('100%')
+            Text(item.name).fontSize(18).fontWeight(FontWeight.Bold).fontColor(INK).width('100%')
             Text(`${item.suggestedWeight ?? '自定'} kg · ${item.reps} 次 × ${item.sets} 组`).fontSize(14).fontColor(GRAY).width('100%')
-            Text(item.technicalNote).fontSize(14).width('100%')
-          }.padding(14).width('100%').backgroundColor(Color.White).borderRadius(14)
+            Text(item.technicalNote).fontSize(14).fontColor(INK).width('100%')
+          }.padding(14).width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(14)
         })
       }
-      Text('A/B 基础计划').fontSize(20).fontWeight(FontWeight.Bold).width('100%')
+      Text('A/B 基础计划').fontSize(20).fontWeight(FontWeight.Bold).fontColor(INK).width('100%')
       Row({space: 8}) {
-        Button('计划 A').layoutWeight(1).backgroundColor(this.selectedPlan==='A'?GREEN:'#83978E').onClick(()=>{this.selectedPlan='A'})
-        Button('计划 B').layoutWeight(1).backgroundColor(this.selectedPlan==='B'?GREEN:'#83978E').onClick(()=>{this.selectedPlan='B'})
+        Button('计划 A').layoutWeight(1).backgroundColor(this.selectedPlan==='A'?INK:SOFT).fontColor(this.selectedPlan==='A'?Color.White:INK).borderRadius(12).onClick(()=>{this.selectedPlan='A'})
+        Button('计划 B').layoutWeight(1).backgroundColor(this.selectedPlan==='B'?INK:SOFT).fontColor(this.selectedPlan==='B'?Color.White:INK).borderRadius(12).onClick(()=>{this.selectedPlan='B'})
       }.width('100%')
       ForEach(this.plan(), (item: PlanItem) => {
-        Row() { Text(item.name).fontSize(17); Blank(); Text(`${item.reps} 次 × ${item.sets} 组`).fontColor(GRAY) }
-          .padding(14).width('100%').backgroundColor(Color.White).borderRadius(12)
+        Row() { Text(item.name).fontSize(17).fontColor(INK); Blank(); Text(`${item.reps} 次 × ${item.sets} 组`).fontColor(GRAY) }
+          .padding(14).width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(12)
       })
     }.width('100%')
   }
@@ -245,23 +286,23 @@ struct Index {
     Column({space: 14}) {
       this.header('训练记录')
       Text(this.selected).fontColor(GRAY).width('100%')
-      Text(`总容量 ${volume({date:this.selected,exercises:this.entries,note:''})} kg`).fontSize(25).fontWeight(FontWeight.Bold).width('100%')
+      Text(`总容量 ${volume({date:this.selected,exercises:this.entries,note:''})} kg`).fontSize(25).fontWeight(FontWeight.Bold).fontColor(INK).width('100%')
       ForEach(this.entries, (item: Exercise,index: number) => {
         Row({space: 10}) {
           Column({space:5}) {
-            Text(item.name).fontSize(18).fontWeight(FontWeight.Bold).width('100%')
+            Text(item.name).fontSize(18).fontWeight(FontWeight.Bold).fontColor(INK).width('100%')
             Text(`${item.weight} kg × ${item.reps} 次 × ${item.sets} 组`).fontSize(14).fontColor(GRAY).width('100%')
             if (item.rpe !== null) { Text('RPE '+item.rpe).fontSize(12).fontColor(GRAY).width('100%') }
           }.layoutWeight(1).onClick(()=>this.openExercise(index))
-          Button('编辑').fontColor(GREEN).backgroundColor('#E7F1ED').onClick(()=>this.openExercise(index))
-          Button('删除').fontColor('#A53232').backgroundColor('#F7E9E9').onClick(()=>{
+          Button('编辑').fontColor(INK).backgroundColor(SOFT).onClick(()=>this.openExercise(index))
+          Button('删除').fontColor('#7D2828').backgroundColor('#F4E8E8').onClick(()=>{
             AlertDialog.show({title:'删除动作',message:'确定删除 '+item.name+'？保存训练后才会生效。',primaryButton:{value:'取消',action:()=>{}},secondaryButton:{value:'删除',action:()=>{this.entries=this.entries.filter((_:Exercise,i:number):boolean=>i!==index)}}})
           })
-        }.padding(14).width('100%').backgroundColor(Color.White).borderRadius(14)
+        }.padding(14).width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(14)
       }, (item: Exercise,index: number):string=>String(index)+JSON.stringify(item))
-      Button('＋ 添加动作').width('100%').height(46).backgroundColor('#E4EFE9').fontColor(GREEN).onClick(()=>this.openExercise(-1))
-      TextArea({text:this.sessionNote,placeholder:'本次训练备注'}).height(90).onChange((value:string)=>{this.sessionNote=value})
-      Button(this.saving ? '保存中…' : '保存训练').enabled(!this.saving && this.ready).height(48).width('100%').backgroundColor(GREEN).onClick(()=>{this.save()})
+      Button('＋ 添加动作').width('100%').height(46).backgroundColor(SOFT).fontColor(INK).onClick(()=>this.openExercise(-1))
+      TextArea({text:this.sessionNote,placeholder:'本次训练备注'}).height(90).backgroundColor(CANVAS).fontColor(INK).onChange((value:string)=>{this.sessionNote=value})
+      Button(this.saving ? '保存中…' : '保存训练').enabled(!this.saving && this.ready).height(48).width('100%').backgroundColor(INK).fontColor(Color.White).onClick(()=>{this.save()})
       Text(this.status).fontSize(12).fontColor(GRAY).width('100%')
     }.width('100%')
   }
@@ -276,18 +317,18 @@ struct Index {
   @Builder exercisePage() {
     Column({space: 16}) {
       this.header(this.editing>=0?'编辑动作':'添加动作')
-      TextInput({text:this.movement,placeholder:'动作名称'}).onChange((value:string)=>{this.movement=value})
+      TextInput({text:this.movement,placeholder:'动作名称'}).backgroundColor(CANVAS).fontColor(INK).onChange((value:string)=>{this.movement=value})
       Row() {
         this.picker('重量 kg',this.weights,Math.min(200,Math.round(this.weight/2.5)),(i:number)=>{this.weight=i*2.5})
         this.picker('次数',this.counts,this.reps-1,(i:number)=>{this.reps=i+1})
         this.picker('组数',this.counts,this.sets-1,(i:number)=>{this.sets=i+1})
         this.picker('RPE',this.rpes,Math.round(this.rpe),(i:number)=>{this.rpe=i})
-      }.width('100%').backgroundColor(Color.White).borderRadius(16)
-      TextInput({text:String(this.weight),placeholder:'精确重量 kg'}).type(InputType.Normal).onChange((v:string)=>{
+      }.width('100%').backgroundColor(Color.White).border({width:1,color:EDGE}).borderRadius(16)
+      TextInput({text:String(this.weight),placeholder:'精确重量 kg'}).backgroundColor(CANVAS).fontColor(INK).type(InputType.Normal).onChange((v:string)=>{
         const n=Number(v); if (v.length>0 && Number.isFinite(n) && n>=0 && n<=500) this.weight=n
       })
-      TextArea({text:this.exerciseNote,placeholder:'动作备注'}).height(90).onChange((v:string)=>{this.exerciseNote=v})
-      Button('确认动作').width('100%').height(48).backgroundColor(GREEN).enabled(this.movement.trim().length>0).onClick(()=>this.addExercise())
+      TextArea({text:this.exerciseNote,placeholder:'动作备注'}).height(90).backgroundColor(CANVAS).fontColor(INK).onChange((v:string)=>{this.exerciseNote=v})
+      Button('确认动作').width('100%').height(48).backgroundColor(INK).fontColor(Color.White).enabled(this.movement.trim().length>0).onClick(()=>this.addExercise())
     }.width('100%')
   }
   build() {
@@ -298,6 +339,6 @@ struct Index {
         else if (this.page === 'session') { this.sessionPage() }
         else { this.exercisePage() }
       }.constraintSize({maxWidth:720}).width('100%').padding(18)
-    }.width('100%').height('100%').backgroundColor('#F3F5F7').align(Alignment.Top)
+    }.width('100%').height('100%').backgroundColor(CANVAS).align(Alignment.Top)
   }
 }
